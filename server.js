@@ -185,6 +185,7 @@ app.put('/api/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req
     evento(EVENTOS.datos);
   }
   if (b.paso === 3) { cambios.pasoMax = Math.max(v.pasoMax || 1, cambios.pasoMax || 1, 3); evento('Llegó a la pantalla de pago'); }
+  if (b.accion === 'rechazo') { cambios.pasoMax = Math.max(v.pasoMax || 1, 3); evento('El banco rechazó el pago (pasarela de prueba)'); }
   if (b.accion === 'pagar') {
     if (!(cambios.propietario || v.propietario)) return res.status(400).json({ error: 'Faltan tus datos' });
     Object.assign(cambios, { estado: 'pagado', pasoMax: 3, medioPago: ['webpay', 'transfer'].includes(b.medioPago) ? b.medioPago : 'webpay', poliza: 'BS-SOAP-' + String(now).slice(-8), pagadoEn: now });

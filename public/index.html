@@ -245,7 +245,7 @@ h1,h2{text-wrap:balance}
         </div>
         <label class="check" id="tycWrap"><input type="checkbox" id="tyc" aria-describedby="tycMsg"><span>Leí las condiciones de la póliza SOAP<small>Cubre muerte e incapacidad hasta UF 600 y gastos médicos hasta UF 600 por persona. No cubre daños al vehículo.</small></span></label>
         <p class="msg err" id="tycMsg"></p>
-        <div class="actions"><button class="btn ghost" type="button" id="back2">Volver</button><button class="btn acc" type="button" id="payBtn">Pagar</button></div>
+        <div class="actions"><button class="btn ghost" type="button" id="back2">Volver</button><button class="btn acc" type="button" id="payBtn">Ir a pagar</button></div>
         <p class="hint" style="margin-top:10px">Sitio de demostración: no se realiza ningún cobro.</p>
       </section>
 
@@ -325,7 +325,15 @@ h1,h2{text-wrap:balance}
         <button class="chip" type="button" data-p="FJPL73">Taxi <span class="num">FJPL73</span></button>
         <button class="chip" type="button" data-p="RSTV11">Con SOAP vigente <span class="num">RSTV11</span></button>
       </div>
-      <p class="hint">Cualquier otra patente pasa al ingreso manual. RUT para autocompletar: 12.345.678-5.</p>
+      <p class="hint">Cualquier otra patente pasa al ingreso manual.</p>
+      <p><b>Para tus datos,</b> usa una de estas personas (en el paso 2):</p>
+      <div class="chips">
+        <button class="chip" type="button" data-rut="12.345.678-5" data-mail="camila.fuentes@example.com" data-cel="9123 4567">Camila Fuentes <span class="num">12.345.678-5</span></button>
+        <button class="chip" type="button" data-rut="11.111.111-1" data-mail="juanpablo.soto@example.com" data-cel="9876 5432">Juan Pablo Soto <span class="num">11.111.111-1</span></button>
+        <button class="chip" type="button" data-rut="16.543.210-K" data-mail="valentina.munoz@example.com" data-cel="9555 0101">Valentina Muñoz <span class="num">16.543.210-K</span></button>
+        <button class="chip" type="button" data-rut="15.999.888-6" data-mail="diego.paredes@example.com" data-cel="9444 2020">Diego Paredes <span class="num">15.999.888-6</span></button>
+      </div>
+      <p class="hint">Un RUT inventado no pasa: revisamos el dígito verificador. Para pagar se abre una pasarela de prueba con una tarjeta ficticia.</p>
     </div>
     <p class="hint">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas.</p>
   </footer>
@@ -495,6 +503,15 @@ dialog::backdrop{background:rgba(8,9,11,.6)}
 .cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 14px;margin-bottom:16px}
 .cks label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
 .cks input{accent-color:var(--acc);width:18px;height:18px}
+#dPago{width:min(480px,96vw)}
+.pg-monto{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;margin-bottom:18px}
+.pg-monto small{display:block;color:var(--mut);font-size:13px}
+.pg-monto b{font-size:26px;font-weight:600;color:var(--brand)}
+.pg-card{border-radius:12px;padding:18px 20px;margin-bottom:18px;color:#fff;background:linear-gradient(135deg,#133a63,#1f5a96);display:grid;gap:10px;min-height:150px}
+.pg-card span{font-size:13px;opacity:.85}.pg-card b{font-size:22px;font-weight:500;letter-spacing:.06em}.pg-card small{font-size:13px;opacity:.85}
+#dPago .inp[readonly]{background:var(--alu);color:var(--mut)}
+#dPago .actions .btn{flex:1 1 auto}
+@media(max-width:560px){#dPago{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}}
 .cert{border:2px solid var(--ink);border-radius:12px;padding:20px;position:relative;overflow:hidden}
 .cert::after{content:"DEMO SIN VALIDEZ";position:absolute;right:-40px;top:22px;transform:rotate(35deg);background:var(--brand);color:#fff;font-weight:700;font-size:12px;padding:4px 50px}
 dialog.wide{width:min(920px,96vw)}
@@ -654,6 +671,29 @@ table.t tfoot td{padding:11px 12px;background:var(--alu)}
   </form>
 </dialog>
 
+<dialog id="dPago" aria-labelledby="pgT">
+  <div class="pg">
+    <div class="dh"><div><h3 id="pgT">Pago seguro</h3><p class="hint" style="margin-top:4px">Pasarela de prueba: usa la tarjeta ficticia, no se cobra nada.</p></div><button class="x" type="button" id="pgX" aria-label="Cancelar el pago">×</button></div>
+    <div class="db">
+      <div class="pg-monto"><span>Bolívar Seguros<small>SOAP · patente <span id="pgPat"></span></small></span><b class="num" id="pgMonto"></b></div>
+      <div id="pgTarjeta">
+        <div class="pg-card" aria-hidden="true"><span>Tarjeta de prueba</span><b class="num">4111 1111 1111 1111</b><small>Vence 12/30</small></div>
+        <div class="fld"><label for="pgNum">Número de tarjeta</label><input class="inp num" id="pgNum" value="4111 1111 1111 1111" readonly></div>
+        <div class="row2">
+          <div class="fld"><label for="pgExp">Vencimiento</label><input class="inp num" id="pgExp" value="12/30" readonly></div>
+          <div class="fld"><label for="pgCvv">Código de seguridad</label><input class="inp num" id="pgCvv" value="123" readonly></div>
+        </div>
+      </div>
+      <div id="pgTransfer" hidden>
+        <p class="lbl" style="margin:0 0 8px">Elige tu banco</p>
+        <div class="pay" role="radiogroup" aria-label="Banco"><label><input type="radio" name="pgBanco" value="uno" checked>Banco de prueba Uno</label><label><input type="radio" name="pgBanco" value="dos">Banco de prueba Dos</label></div>
+      </div>
+      <p class="msg" id="pgMsg" aria-live="polite"></p>
+      <div class="actions" style="margin-top:14px"><button class="btn acc" type="button" id="pgPagar">Pagar</button><button class="btn ghost" type="button" id="pgRechazo">Simular pago rechazado</button></div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="dPol" aria-labelledby="dpT">
   <div class="dh"><h3 id="dpT">Póliza SOAP</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="db"><div class="cert" id="certBody"></div></div>
@@ -690,7 +730,7 @@ const PADRON = {
   FJPL73:{tipo:'taxi',marca:'Hyundai',modelo:'Accent 1.4',anio:2018,motor:'G4LCHU889012'},
   RSTV11:{tipo:'auto',marca:'Kia',modelo:'Morning 1.0',anio:2019,motor:'G3LAKP110934',soapVigente:true}
 };
-const RUTS = {'12345678':{nom:'Camila Andrea',ap1:'Fuentes',ap2:'Rojas'},'11111111':{nom:'Juan Pablo',ap1:'Soto',ap2:'Díaz'},'16543210':{nom:'Valentina',ap1:'Muñoz',ap2:''}};
+const RUTS = {'12345678':{nom:'Camila Andrea',ap1:'Fuentes',ap2:'Rojas'},'11111111':{nom:'Juan Pablo',ap1:'Soto',ap2:'Díaz'},'16543210':{nom:'Valentina',ap1:'Muñoz',ap2:'Lagos'},'15999888':{nom:'Diego Andrés',ap1:'Paredes',ap2:'Silva'}};
 const ESTADOS = {cotizado:'Cotizó',datos:'Dejó datos',seguimiento:'En seguimiento',pagado:'Pagado',perdido:'Perdido',ya_tiene_soap:'Ya tenía SOAP'};
 
 /* ---------- Utilidades ---------- */
@@ -825,10 +865,11 @@ function refreshPrice(){
   $('tkBase').textContent=clp(p.base); $('tkTotal').textContent=clp(p.total);
   $('tkDiscRow').hidden = !p.desc; $('tkDisc').textContent='−'+clp(p.desc); $('tkDiscLbl').textContent='Descuento '+(p.cot.convenio||p.cot.nombre||'convenio')+' ('+pctTxt(p.pct)+')';
   $('mbarPrice').textContent=clp(p.total); $('mbarSub').textContent = p.desc ? 'Incluye '+pctTxt(p.pct)+' de descuento' : 'Vigente hasta el '+fday(S.config.vigenciaHasta); $('mbar').classList.toggle('on', Q.step<4);
-  $('payBtn').textContent = 'Pagar ' + clp(p.total);
+  $('payBtn').textContent = 'Ir a pagar ' + clp(p.total);
 }
 function setStep(n,quiet){
   Q.step=n;
+  if(!quiet) $('resume').hidden=true;
   ['s1','s2','s3','s4'].forEach((id,i)=>$(id).hidden = (i+1)!==n);
   document.querySelectorAll('#steps li').forEach(li=>{ const s=Number(li.dataset.s); li.className = s<n?'done':s===n?'on':''; });
   $('steps').hidden = n===4;
@@ -843,7 +884,7 @@ function invalid(id,bad){ const el=$(id); if(bad) el.setAttribute('aria-invalid'
 
 /* Paso 1 */
 $('pat').addEventListener('input', e=>{ const v=e.target.value.toUpperCase(); if(v!==e.target.value) e.target.value=v; msg('patMsg',''); invalid('pat',false); });
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(Q.step!==1){ resetQ(); setStep(1,true); } $('pat').value=b.dataset.p; $('s1').scrollIntoView({behavior:'smooth',block:'start'}); buscar(); }));
+document.querySelectorAll('.chip[data-p]').forEach(b=>b.addEventListener('click',()=>{ if(Q.step!==1){ resetQ(); setStep(1,true); } $('pat').value=b.dataset.p; $('s1').scrollIntoView({behavior:'smooth',block:'start'}); buscar(); }));
 $('f1').addEventListener('submit', e=>{ e.preventDefault(); buscar(); });
 async function buscar(){
   const p = normPat($('pat').value);
@@ -921,6 +962,19 @@ function guardarDatos(){
 }
 
 /* Paso 2 */
+document.querySelectorAll('.chip[data-rut]').forEach(b=>b.addEventListener('click',()=>{
+  if(Q.step===1){
+    if(Q.veh && Q.veh.tipo && !$('go2Wrap').hidden) setStep(2,true);
+    else { $('s1').scrollIntoView({behavior:'smooth',block:'start'}); toast('Primero busca una patente: puedes usar una de las de arriba.'); return; }
+  }
+  if(Q.step>2){ toast('Tus datos ya están listos: sigue con el pago.'); return; }
+  $('nom').value=''; $('ap1').value=''; $('ap2').value='';
+  $('rut').value=b.dataset.rut; $('rut').dispatchEvent(new Event('blur'));
+  $('mail').value=b.dataset.mail; $('cel').value=b.dataset.cel;
+  ['nom','ap1','mail','cel'].forEach(id=>{ invalid(id,false); msg(id+'Msg',''); });
+  saveDraft(); $('s2').scrollIntoView({behavior:'smooth',block:'start'});
+  toast('Datos listos: marca la autorización y continúa al pago.');
+}));
 $('rut').addEventListener('input',()=>{ invalid('rut',false); msg('rutMsg',''); });
 $('rut').addEventListener('blur',()=>{ const v=$('rut').value.trim(); if(!v) return; const r=rutParse(v); if(!r){ msg('rutMsg','Revisa el RUT: debe tener entre 7 y 9 dígitos con su dígito verificador.','err'); invalid('rut',true); return; } $('rut').value=rutFmt(r); if(!r.ok){ msg('rutMsg','El dígito verificador no calza con el número. Revísalo (lo demás se mantiene).','err'); invalid('rut',true); return; } const f=RUTS[r.body]; if(f && !$('nom').value && !$('ap1').value){ $('nom').value=f.nom; $('ap1').value=f.ap1; $('ap2').value=f.ap2; $('nomTag').hidden=false; msg('rutMsg','Completamos tu nombre: revísalo y corrígelo si hace falta.','ok'); } else msg('rutMsg','RUT válido.','ok'); });
 ['nom','ap1','mail','cel'].forEach(id=>$(id).addEventListener('input',()=>{ invalid(id,false); msg(id+'Msg',''); if(id==='nom') $('nomTag').hidden=true; }));
@@ -953,19 +1007,43 @@ function renderReview(){
 $('back2').addEventListener('click',()=>setStep(2));
 $('tyc').addEventListener('change',()=>{ invalid('tycWrap',false); msg('tycMsg',''); });
 document.querySelectorAll('input[name=pago]').forEach(r=>r.addEventListener('change',()=>{ Q.pago=r.value; saveDraft(); }));
-$('payBtn').addEventListener('click', async ()=>{
+$('payBtn').addEventListener('click', ()=>{
   if(!$('tyc').checked){ invalid('tycWrap',true); msg('tycMsg','Confirma que leíste las condiciones para emitir la póliza.','err'); $('tyc').focus(); return; }
-  const b=$('payBtn'); b.disabled=true; b.textContent='Procesando pago…';
-  await new Promise(r=>setTimeout(r,900));
+  msg('tycMsg','');
+  const p=price()||{total:0}, tarjeta = Q.pago!=='transfer';
+  $('pgMonto').textContent=clp(p.total); $('pgPat').textContent=fmtPat(Q.pat);
+  $('pgTarjeta').hidden=!tarjeta; $('pgTransfer').hidden=tarjeta;
+  $('pgPagar').textContent = tarjeta ? 'Pagar '+clp(p.total) : 'Confirmar transferencia';
+  $('pgPagar').disabled=false; $('pgRechazo').disabled=false; msg('pgMsg','');
+  $('dPago').showModal(); setTimeout(()=>$('pgPagar').focus(),50);
+});
+let PAGANDO=false;
+function cerrarPago(){ if(!PAGANDO) $('dPago').close(); }
+$('pgX').addEventListener('click',cerrarPago);
+$('dPago').addEventListener('cancel',e=>{ if(PAGANDO) e.preventDefault(); });
+async function pasarela(aprobar){
+  PAGANDO=true; $('pgPagar').disabled=true; $('pgRechazo').disabled=true;
+  msg('pgMsg', aprobar ? 'Procesando el pago…' : 'Consultando con el banco…', 'info');
+  await new Promise(r=>setTimeout(r,1300));
   await ventaBusy;
+  if(!aprobar){
+    try{ await api('/api/cotizaciones/'+Q.ventaId,{method:'PUT',headers:{'X-Token':Q.token},body:{accion:'rechazo'}}); }catch(e){}
+    PAGANDO=false; $('dPago').close();
+    msg('tycMsg','El banco rechazó el pago y no se hizo ningún cargo. Puedes intentarlo de nuevo o elegir otro medio.','err');
+    $('payBtn').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   let v=null;
   try{ v = await api('/api/cotizaciones/'+Q.ventaId,{method:'PUT',headers:{'X-Token':Q.token},body:{accion:'pagar',medioPago:Q.pago}}); }
-  catch(e){ if(e.status===409 && e.data && e.data.venta) v=e.data.venta; else { b.disabled=false; refreshPrice(); toast(e.message||'No se pudo completar el pago. Intenta de nuevo.'); return; } }
-  b.disabled=false; Q.ultima=v; Q.poliza=v.poliza; Q.tyc=true;
+  catch(e){ if(e.status===409 && e.data && e.data.venta) v=e.data.venta; else { PAGANDO=false; $('pgPagar').disabled=false; $('pgRechazo').disabled=false; msg('pgMsg',e.message||'No se pudo completar el pago. Intenta de nuevo.','err'); return; } }
+  PAGANDO=false; $('dPago').close();
+  Q.ultima=v; Q.poliza=v.poliza; Q.tyc=true;
   $('polNum').textContent='Póliza N° '+Q.poliza;
-  $('doneTxt').textContent='Vigente hasta el '+fday(S.config.vigenciaHasta)+'. Guarda el número: puedes volver a ver tu póliza cuando quieras con la patente y tu RUT.';
+  $('doneTxt').textContent='Pago aprobado. Vigente hasta el '+fday(S.config.vigenciaHasta)+'. Guarda el número: puedes volver a ver tu póliza cuando quieras con la patente y tu RUT.';
   setStep(4); clearDraft(true);
-});
+}
+$('pgPagar').addEventListener('click',()=>pasarela(true));
+$('pgRechazo').addEventListener('click',()=>pasarela(false));
 $('verPol').addEventListener('click',()=>showPol({...(Q.ultima||{}), poliza:Q.poliza, patente:Q.pat, vehiculo:(Q.ultima&&Q.ultima.vehiculo)||vehOut(Q.veh), propietario:{nombres:Q.owner.nom,ap1:Q.owner.ap1,rut:Q.owner.rut}}));
 $('otroVeh').addEventListener('click',()=>{ const keep={...Q.owner}, wa=Q.wa; resetQ(); Q.owner=keep; Q.wa=wa; fillOwner(); $('cons').checked=false; setStep(1); $('pat').focus(); toast('Mantuvimos tus datos personales para el siguiente vehículo.'); });
 function showPol(v){
@@ -1340,7 +1418,7 @@ $('lDel').addEventListener('click',async ()=>{
 });
 
 /* Cerrar diálogos */
-document.querySelectorAll('dialog').forEach(d=>{ d.addEventListener('click',e=>{ if(e.target===d || e.target.closest('[data-close]')) d.close(); }); });
+document.querySelectorAll('dialog').forEach(d=>{ d.addEventListener('click',e=>{ if((e.target===d || e.target.closest('[data-close]')) && !(d.id==='dPago' && PAGANDO)) d.close(); }); });
 
 /* Arranque */
 fillTipoSelect(); refreshPrice(); setStep(1,true); route(); if(!$('v-cot').hidden) offerResume();
