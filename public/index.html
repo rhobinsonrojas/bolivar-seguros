@@ -49,17 +49,18 @@ h1,h2{text-wrap:balance}
 .logo i{width:32px;height:32px;flex:none;display:inline-block;background:var(--logo) center/contain no-repeat}
 .logo span{color:var(--mut);font-weight:400}
 .canal{font-size:13px;padding:6px 12px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-weight:500;flex-basis:100%;order:3}
-.hero{position:relative;padding:44px 0 36px;margin-bottom:28px}
-.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(180deg,#eef4fa,#f7fafd);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hero h1{font-size:clamp(28px,4vw,42px);max-width:20ch;letter-spacing:-.015em}
-.hero p{color:var(--mut);font-size:18px;max-width:58ch;margin:12px 0 0}
+.hero{position:relative;padding:52px 0 48px;margin-bottom:28px;color:#fff}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='9 6 13 22'%3E%3Cpath d='M10 7h6.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%231d5290'/%3E%3Cpath d='M10 17.75h7.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%23184677'/%3E%3C/svg%3E") no-repeat right max(22px,calc(50vw - 580px)) center/auto 118%,var(--brand)}
+.hero h1{font-size:clamp(36px,4.6vw,54px);line-height:1.05;font-weight:600;letter-spacing:-.025em;color:#fff;max-width:14ch}
+.hero .bienv{display:inline-block;margin:16px 0 0;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;line-height:1.35;max-width:46ch}
 .trust{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px}
-.trust li{font-size:15px;padding-left:12px;border-left:2px solid var(--brand);line-height:1.4}
+.trust li{font-size:15px;padding-left:12px;border-left:2px solid #9cc3ea;line-height:1.4;color:#dbe7f3}
 @media(max-width:640px){
   .top{min-height:60px;padding:10px 0}.top nav{display:none}
   .logo{font-size:18px}.logo i{width:28px;height:28px}
-  .hero{padding:22px 0 20px;margin-bottom:18px}.hero h1{font-size:27px}.hero p{font-size:16px;margin-top:8px}.trust{display:none}
+  .hero{padding:30px 0 30px;margin-bottom:20px}.hero h1{font-size:38px;max-width:9ch}.hero .bienv{font-size:14px;margin-top:12px}.trust{display:none}
 }
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 16px;flex-wrap:wrap}
@@ -85,8 +86,8 @@ h1,h2{text-wrap:balance}
 
   <section class="hero">
     <div>
-      <h1 id="heroTitle">Tu SOAP en línea, con el precio a la vista</h1>
-      <p id="heroSub">Escribe la patente y conoce el precio antes de dar tus datos.</p>
+      <h1 id="heroTitle">Tu SOAP en minutos</h1>
+      <p class="bienv" id="heroSub" hidden></p>
     </div>
     <ul class="trust">
       <li>Precio sin registrarte</li>
@@ -122,12 +123,12 @@ h1,h2{text-wrap:balance}
   .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
   .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
   @media(max-width:560px){.row2,.row3{grid-template-columns:minmax(0,1fr)}}
-  .plate{display:flex;align-items:stretch;border:3px solid var(--ink);border-radius:8px;background:#fff;color:#0d0e10;max-width:420px;overflow:hidden}
-  .plate .cl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.12em;padding:6px 4px;background:#0d0e10;color:#fff;display:flex;align-items:center;justify-content:center}
-  .plate input{flex:1;border:0;background:transparent;font:600 clamp(34px,7vw,50px)/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.12em;font-variant-numeric:tabular-nums;text-transform:uppercase;padding:14px 16px;color:#0d0e10;width:100%}
+  .plate{display:flex;flex-direction:column;align-items:stretch;border:2px solid #0d0e10;border-radius:12px;background:#fff;color:#0d0e10;max-width:440px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #0d0e10;padding:8px 6px 6px}
+  .plate .cl{font-size:11px;font-weight:600;letter-spacing:.42em;text-indent:.42em;text-align:center;color:#0d0e10;line-height:1;padding-top:2px}
+  .plate input{flex:1;border:0;background:transparent;font:600 clamp(40px,10vw,56px)/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.08em;text-indent:.08em;text-align:center;font-variant-numeric:tabular-nums;text-transform:uppercase;padding:6px 8px 8px;color:#0d0e10;width:100%}
   .plate input::placeholder{color:#b9bcc2}
   .plate input:focus{outline:none}
-  .plate:focus-within{box-shadow:0 0 0 4px #9cc3ea}
+  .plate:focus-within{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #0d0e10,0 0 0 4px #9cc3ea}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .chip{min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--mut)}
   .chip:hover{border-color:var(--brand);color:var(--brand)}
@@ -178,13 +179,11 @@ h1,h2{text-wrap:balance}
 
       <!-- Paso 1 -->
       <section class="card" id="s1" aria-labelledby="s1t">
-        <h2 id="s1t">¿Cuál es la patente?</h2>
-        <p class="sub">Te mostramos el precio al instante, sin pedirte nada más.</p>
+        <h2 id="s1t">¿Cuál es tu patente?</h2>
         <form id="f1" novalidate>
-          <label class="lbl" for="pat">Patente del vehículo</label>
-          <div class="plate" style="margin-top:6px"><span class="cl" aria-hidden="true">CHILE</span><input id="pat" name="pat" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="BBCC12" aria-describedby="patMsg patHint"></div>
+          <label class="sr" for="pat">Patente del vehículo</label>
+          <div class="plate" style="margin-top:16px"><span class="cl" aria-hidden="true">CHILE</span><input id="pat" name="pat" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="BB·CC·12" aria-describedby="patMsg patHint"></div>
           <p class="msg" id="patMsg" aria-live="polite"></p>
-          <p class="hint" id="patHint">Con o sin guion, da lo mismo.</p>
           <div class="actions"><button class="btn acc" type="submit" id="btnBuscar">Ver mi precio</button></div>
         </form>
 
@@ -837,7 +836,7 @@ function applyCot(){
   if(off && S.loaded){ tag.hidden=false; tag.textContent = est==='programada' ? 'Esta campaña parte el '+fday(found.desde)+': por ahora te mostramos el precio directo' : est==='terminada' ? 'Esta campaña terminó el '+fday(found.hasta)+': te mostramos el precio directo' : 'Este enlace no está activo: te mostramos el precio directo'; }
   else if(COT.codigo!=='web'){ const cor=corById(COT.corredorId); tag.hidden=false; tag.textContent=[COT.convenio||COT.nombre, cor?('Corredor: '+cor.nombre):'', COT.hasta?('válido hasta el '+fday(COT.hasta)):''].filter(Boolean).join(' · '); }
   else tag.hidden=true;
-  $('heroSub').textContent = COT.bienvenida ? COT.bienvenida + '. Escribe la patente y conoce el precio.' : 'Escribe la patente y conoce el precio antes de dar tus datos.';
+  $('heroSub').textContent = COT.bienvenida || ''; $('heroSub').hidden = !COT.bienvenida;
   fillTipoSelect(); refreshPrice();
 }
 function tiposPermitidos(){ return S.tarifas.filter(t=>t.activo!==false && (!COT.tipos || !COT.tipos.length || COT.tipos.includes(t.id))); }
@@ -891,7 +890,7 @@ async function buscar(){
   $('yaSoap').hidden=true;
   if(!p){ msg('patMsg','Escribe la patente para ver el precio.','err'); invalid('pat',true); $('pat').focus(); return; }
   if(!patOk(p)){ msg('patMsg','Esa patente no tiene un formato chileno conocido (ej.: BBCC12, AB1234 o JKT45). Revísala; no borramos lo que escribiste.','err'); invalid('pat',true); return; }
-  $('pat').value = p; Q.pat = p; invalid('pat',false);
+  $('pat').value = fmtPat(p); Q.pat = p; invalid('pat',false);
   let vigente=false; try{ vigente = (await api('/api/patente/'+p)).vigente; }catch(e){}
   const pad = PADRON[p];
   if(vigente || (pad && pad.soapVigente)){
@@ -1063,7 +1062,7 @@ $('wa').addEventListener('change',saveDraft);
 function fillOwner(){ const o=Q.owner; $('rut').value=o.rut||''; $('nom').value=o.nom||''; $('ap1').value=o.ap1||''; $('ap2').value=o.ap2||''; $('mail').value=o.mail||''; $('cel').value=(o.cel||'').replace(/^\+569/,'').replace(/^(\d{4})(\d)/,'$1 $2'); $('wa').checked=!!Q.wa; }
 function restore(d){
   Q.pat=d.pat||''; Q.veh=d.veh||null; Q.fuente=d.fuente||''; Q.ventaId=d.ventaId||null; Q.token=d.token||''; Q.ventaPat=d.ventaPat||d.pat||''; Q.folio=d.folio||''; Q.pago=d.pago||'webpay'; Q.wa=!!d.wa;
-  $('pat').value=Q.pat; const f=d.form||{}; $('rut').value=f.rut||''; $('nom').value=f.nom||''; $('ap1').value=f.ap1||''; $('ap2').value=f.ap2||''; $('mail').value=f.mail||''; $('cel').value=f.cel||''; $('wa').checked=Q.wa;
+  $('pat').value=fmtPat(Q.pat||''); const f=d.form||{}; $('rut').value=f.rut||''; $('nom').value=f.nom||''; $('ap1').value=f.ap1||''; $('ap2').value=f.ap2||''; $('mail').value=f.mail||''; $('cel').value=f.cel||''; $('wa').checked=Q.wa;
   const r=document.querySelector('input[name=pago][value="'+Q.pago+'"]'); if(r) r.checked=true;
   if(Q.veh && Q.veh.tipo){ showVeh(); $('go2Wrap').hidden=false; } else if(Q.veh){ $('vehForm').hidden=false; fillVehForm(); }
   if(d.step>=3 && f.rut){ const rr=rutParse(f.rut); Q.owner={rut:rr?rutFmt(rr):f.rut,nom:f.nom,ap1:f.ap1,ap2:f.ap2,mail:f.mail,cel:'+569'+(f.cel||'').replace(/\D/g,'')}; }
