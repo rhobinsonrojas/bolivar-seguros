@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bolívar Seguros · Cotizador SOAP (demo)</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133a63'/%3E%3Cpath d='M10 7h6.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%239cc3ea'/%3E%3Cpath d='M10 17.75h7.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="description" content="Demo de un cotizador de SOAP: escribe tu patente y ve el precio al instante. Aseguradora ficticia, no cobra ni emite pólizas reales.">
-<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Geist;src:url(/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url(/fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141517);--alu:light-dark(#e9eaec,#1b1c1f);--card:light-dark(#ffffff,#212327);--ink:light-dark(#0d0e10,#f1f2f4);--mut:light-dark(#5b5f66,#a7abb3);--line:light-dark(#d8dade,#34373d);--acc:#ff4f00;--acc-ink:light-dark(#b83a00,#ff8a55);--acc-soft:light-dark(#fff0e8,#3a2216);--ok:light-dark(#0a7d38,#43c477);--ok-soft:light-dark(#e6f5ec,#15301f);--warn:light-dark(#9a5d00,#f0b14a);--warn-soft:light-dark(#fdf3e1,#33280f);--bad:light-dark(#b3242b,#ff7a7f);--bad-soft:light-dark(#fbe7e7,#3a1a1c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/IBMPlexSans-Variable.woff2) format("woff2");font-weight:100 700;font-display:swap}
+:root{color-scheme:light;--bg:#ffffff;--alu:#f3f5f8;--card:#ffffff;--ink:#1b2733;--mut:#5d6b79;--line:#dde3ea;--brand:#133a63;--brand-2:#1f5a96;--brand-soft:#eaf1f8;--acc:#133a63;--acc-ink:#133a63;--acc-soft:#eaf1f8;--ok:#1e7a4c;--ok-soft:#e6f3ec;--warn:#8a5a00;--warn-soft:#fbf1dc;--bad:#b42a2a;--bad-soft:#fbeaea;--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133a63'/%3E%3Cpath d='M10 7h6.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%239cc3ea'/%3E%3Cpath d='M10 17.75h7.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%23fff'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0;font-weight:600;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:600;letter-spacing:-.005em;color:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
-.num{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+.btn:hover{background:#0e2d4d}
 .btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:8px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.acc{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--brand);background:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:6px}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,62 +31,73 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.demo{background:var(--ink);color:var(--bg);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px clamp(16px,4vw,40px)}
+.demo{background:var(--alu);color:var(--mut);border-bottom:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px clamp(16px,4vw,40px)}
 .demo b{font-weight:600}
 .demo nav{display:flex;gap:6px}
-.demo nav a{color:var(--bg);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);min-height:32px;display:inline-flex;align-items:center}
-.demo nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.demo nav a{color:var(--mut);text-decoration:none;padding:4px 8px;min-height:32px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.demo nav a[aria-current=page]{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
 </style>
 <div class="demo" role="note">
-  <span><b>Demo</b> · Bolívar Seguros es una aseguradora ficticia. No cobra ni emite pólizas reales; usa datos de prueba.</span>
-  <nav aria-label="Vistas del prototipo"><a href="#cotizar" id="navCot">Cotizador cliente</a><a href="#crm" id="navCrm">CRM interno</a></nav>
+  <span><b>Demo.</b> Bolívar Seguros es una aseguradora ficticia: no cobra ni emite pólizas reales.</span>
+  <nav aria-label="Vistas del prototipo"><a href="#cotizar" id="navCot">Cotizador</a><a href="#crm" id="navCrm">CRM interno</a></nav>
 </div>
 
 <!-- ===================== COTIZADOR ===================== -->
 <style>
 #v-cot{padding:0 clamp(16px,4vw,40px) 120px;max-width:1240px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
-.logo{font-weight:700;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-.logo i{width:28px;height:28px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
-.logo i::after{content:"";position:absolute;inset:7px 7px 7px 12px;border-radius:2px;background:#fff}
-.logo span{color:var(--mut);font-weight:500}
-.canal{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--acc-soft);color:var(--acc-ink);font-weight:500}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:40px 0 28px;align-items:end}
-.hero h1{font-size:clamp(34px,5vw,52px)}
-.hero p{color:var(--mut);font-size:17px;max-width:46ch;margin:14px 0 0}
-.trust{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.trust li{display:flex;gap:10px;align-items:baseline;font-size:15px}
-.trust li::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--acc);transform:translateY(-1px)}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:28px;gap:18px}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;min-height:76px;padding:14px 0;border-bottom:1px solid var(--line)}
+.top nav{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;font-size:15px}
+.top nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+.top nav a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
+.logo{font-weight:600;font-size:21px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--brand)}
+.logo i{width:32px;height:32px;flex:none;display:inline-block;background:var(--logo) center/contain no-repeat}
+.logo span{color:var(--mut);font-weight:400}
+.canal{font-size:13px;padding:6px 12px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-weight:500;flex-basis:100%;order:3}
+.hero{padding:44px 0 32px}
+.hero h1{font-size:clamp(30px,4vw,40px);max-width:22ch}
+.hero p{color:var(--mut);font-size:18px;max-width:58ch;margin:12px 0 0}
+.trust{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px}
+.trust li{font-size:15px;padding-left:12px;border-left:2px solid var(--brand);line-height:1.4}
+@media(max-width:760px){.hero{padding:28px 0 24px}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 16px;flex-wrap:wrap}
-.steps li{flex:1 1 120px;font-size:13px;color:var(--mut);padding-top:10px;border-top:3px solid var(--line)}
+.steps li{flex:1 1 0;font-size:13px;color:var(--mut);padding-top:10px;border-top:3px solid var(--line)}
 .steps li b{display:block;color:var(--ink);font-weight:600;font-size:14px}
-.steps li.on{border-color:var(--acc)}.steps li.done{border-color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
-.card h2{font-size:24px;margin-bottom:6px}
+.steps li.on{border-color:var(--brand)}.steps li.done{border-color:#9cc3ea}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px)}
+.card h2{font-size:23px;margin-bottom:6px}
 .card .sub{color:var(--mut);margin:0 0 20px}
 </style>
 <main id="v-cot">
   <header class="top">
     <div class="logo"><i aria-hidden="true"></i>Bolívar <span>Seguros</span></div>
+    <nav aria-label="Secciones"><a href="#coberturas" data-ir="coberturas">Coberturas</a><a href="#faq" data-ir="faq">Preguntas frecuentes</a></nav>
     <span class="canal" id="canalTag" hidden></span>
   </header>
 
   <section class="hero">
     <div>
-      <h1 id="heroTitle">Tu SOAP en 2 minutos, con el precio a la vista</h1>
-      <p id="heroSub">Escribe tu patente y te mostramos el precio al tiro. Sin registrarte, sin llamadas y sin casillas marcadas por nosotros.</p>
+      <h1 id="heroTitle">Contrata tu SOAP en línea</h1>
+      <p id="heroSub">Escribe la patente y conoce el precio antes de entregar tus datos. El pago es en línea y la póliza se emite en el momento.</p>
     </div>
     <ul class="trust">
-      <li>Precio antes de pedirte cualquier dato personal</li>
-      <li>Coberturas Ley Jacinta: hasta UF 600 por persona</li>
-      <li>Si cierras la página, retomas donde quedaste</li>
+      <li>Precio antes de pedir tus datos</li>
+      <li>Coberturas de la Ley Jacinta</li>
+      <li>Tu avance queda guardado</li>
     </ul>
   </section>
 
   <style>
+  .faq{max-width:760px;margin:64px 0 0;scroll-margin-top:24px}
+  .faq h2{font-size:23px;margin-bottom:12px}
+  .faq details{border-top:1px solid var(--line);padding:4px 0}
+  .faq details:last-child{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center;color:var(--brand)}
+  .faq details p{margin:0 0 16px;color:var(--ink);max-width:68ch}
+  .pie{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:10px;max-width:760px}
+  .pie .logo{font-size:17px}.pie .logo i{width:26px;height:26px}
+  .pie p{margin:0;font-size:14px;color:var(--mut)}
   .resume{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:15px}
   .fld{display:grid;gap:6px;margin-bottom:16px}
   .fld label,.lbl{font-weight:600;font-size:14px}
@@ -101,14 +112,15 @@ button,input,select,textarea{font:inherit;color:inherit}
   .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
   .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
   @media(max-width:560px){.row2,.row3{grid-template-columns:minmax(0,1fr)}}
-  .plate{display:flex;align-items:stretch;border:3px solid var(--ink);border-radius:12px;background:#fff;color:#0d0e10;max-width:420px;overflow:hidden}
+  .plate{display:flex;align-items:stretch;border:3px solid var(--ink);border-radius:8px;background:#fff;color:#0d0e10;max-width:420px;overflow:hidden}
   .plate .cl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.12em;padding:6px 4px;background:#0d0e10;color:#fff;display:flex;align-items:center;justify-content:center}
-  .plate input{flex:1;border:0;background:transparent;font:700 clamp(34px,7vw,52px)/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding:14px 16px;color:#0d0e10;width:100%}
+  .plate input{flex:1;border:0;background:transparent;font:600 clamp(34px,7vw,50px)/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.12em;font-variant-numeric:tabular-nums;text-transform:uppercase;padding:14px 16px;color:#0d0e10;width:100%}
   .plate input::placeholder{color:#b9bcc2}
   .plate input:focus{outline:none}
-  .plate:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent)}
+  .plate:focus-within{box-shadow:0 0 0 4px #9cc3ea}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;cursor:pointer;font-size:13px}
+  .chip{min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--mut)}
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
   .chip .num{font-weight:700}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center}
   .veh{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -149,9 +161,9 @@ button,input,select,textarea{font:inherit;color:inherit}
         <span class="actions" style="margin:0"><button class="btn sm acc" id="resumeGo" type="button">Seguir donde quedé</button><button class="btn sm ghost" id="resumeNo" type="button">Empezar de nuevo</button></span>
       </div>
       <ol class="steps" id="steps">
-        <li data-s="1"><b>1 · Tu vehículo</b>Patente y precio</li>
-        <li data-s="2"><b>2 · Tus datos</b>Para emitir la póliza</li>
-        <li data-s="3"><b>3 · Pago</b>Revisa y paga</li>
+        <li data-s="1"><b>1. Tu vehículo</b>Patente y precio</li>
+        <li data-s="2"><b>2. Tus datos</b>Para emitir la póliza</li>
+        <li data-s="3"><b>3. Pago</b>Revisa y paga</li>
       </ol>
 
       <!-- Paso 1 -->
@@ -244,37 +256,48 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
 
     <style>
-    .ticket{position:sticky;top:16px;background:var(--ink);color:var(--bg);border-radius:18px;padding:24px;overflow:hidden}
-    .ticket .k{font-size:13px;opacity:.7}
-    .ticket .price{font:700 clamp(44px,6vw,60px)/1 "Geist Mono",monospace;margin:8px 0 2px;letter-spacing:-.02em}
-    .ticket .price.empty{opacity:.35}
+    .ticket{position:sticky;top:16px;background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:10px;padding:24px;overflow:hidden}
+    .ticket .tk-h{display:flex;flex-direction:column;gap:2px}.ticket .tk-h b{font-size:15px}
+    .ticket .k{font-size:13px;color:var(--mut)}
+    .ticket .price{font:600 clamp(42px,5vw,54px)/1 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--brand);margin:14px 0 4px;letter-spacing:-.01em}
+    .ticket .price.empty{color:#b9c3cd}
     .ticket .vline{font-size:15px;min-height:22px}
-    .ticket hr{border:0;border-top:1px dashed color-mix(in srgb,var(--bg) 30%,transparent);margin:18px 0}
+    .ticket hr{border:0;border-top:1px solid var(--line);margin:18px 0}
     .ticket ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
     .ticket li{display:flex;justify-content:space-between;gap:10px}
-    .ticket li span:last-child{font-family:"Geist Mono",monospace;font-weight:500}
-    .ticket .disc{color:light-dark(#ffb38c,#b83a00)}
-    .ticket .vig{margin-top:14px;font-size:13px;opacity:.75}
-    .mbar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;z-index:5}
-    .mbar b{font:700 24px "Geist Mono",monospace}
+    .ticket li span:last-child{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:500}
+    .ticket .disc{color:var(--ok)}
+    .ticket .vig{margin-top:14px;font-size:13px;color:var(--mut)}
+    .mbar{position:fixed;left:0;right:0;bottom:0;background:var(--brand);color:#fff;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;z-index:5}
+    .mbar b{font:600 24px "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
     @media(max-width:900px){.ticket{position:static}.mbar.on{display:flex}}
     </style>
     <aside aria-label="Resumen de tu SOAP">
       <div class="ticket">
-        <div class="k">Tu SOAP <span id="tkVig"></span></div>
+        <div class="tk-h"><b>Tu SOAP</b><span class="k" id="tkVig"></span></div>
         <div class="price empty num" id="tkPrice" aria-live="polite">$ —</div>
         <div class="vline" id="tkVeh">Escribe tu patente para ver el precio</div>
         <hr>
         <ul id="tkLines"><li><span>Precio Bolívar</span><span id="tkBase">—</span></li><li class="disc" id="tkDiscRow" hidden><span id="tkDiscLbl">Descuento convenio</span><span id="tkDisc"></span></li><li><span><b>Total</b></span><span id="tkTotal">—</span></li></ul>
         <hr>
-        <div class="k" style="margin-bottom:8px">Coberturas por persona (Ley 18.490 y Ley Jacinta)</div>
+        <div class="k" id="coberturas" style="margin-bottom:8px;scroll-margin-top:24px">Coberturas por persona (Ley 18.490 y Ley Jacinta)</div>
         <ul><li><span>Muerte</span><span>UF 600</span></li><li><span>Incapacidad permanente total</span><span>UF 600</span></li><li><span>Incapacidad permanente parcial</span><span>hasta UF 400</span></li><li><span>Gastos médicos y hospitalarios</span><span>hasta UF 600</span></li></ul>
         <div class="vig" id="tkNote">Iguales en todas las aseguradoras: lo que cambia es el precio y la atención.</div>
       </div>
     </aside>
   </div>
   <div class="mbar" id="mbar" aria-hidden="true"><span>Tu SOAP</span><b id="mbarPrice"></b></div>
-  <p class="hint" style="margin-top:40px;max-width:80ch">Prototipo: el padrón y la búsqueda por RUT son simulados (prueba las patentes sugeridas, o cualquier otra para el ingreso manual; RUT de prueba 12.345.678-5). Las tarifas son de ejemplo y se editan en el CRM. Lo que escribas queda guardado en la base de este demo; el CRM pide contraseña. No escribas datos reales.</p>
+  <section class="faq" id="faq" aria-labelledby="faqT">
+    <h2 id="faqT">Preguntas frecuentes</h2>
+    <details><summary>¿Qué cubre el SOAP?</summary><p>Cubre a las personas lesionadas o fallecidas en un accidente de tránsito en que participe tu vehículo. Desde el 9 de febrero de 2026 paga hasta UF 600 por muerte o incapacidad permanente total, hasta UF 400 por incapacidad parcial y hasta UF 600 en gastos médicos, por persona. No cubre daños al vehículo.</p></details>
+    <details><summary>¿Hasta cuándo dura?</summary><p>El SOAP de los vehículos particulares vence el 31 de marzo de cada año. El que contratas hoy queda vigente hasta el 31 de marzo de 2027.</p></details>
+    <details><summary>Si la cobertura es igual, ¿por qué cambia el precio?</summary><p>La póliza es una sola para todas las compañías: la elabora la CMF y está depositada con el código POL320260028. Lo que cambia entre aseguradoras es el precio y la atención.</p></details>
+  </section>
+  <footer class="pie">
+    <div class="logo"><i aria-hidden="true"></i>Bolívar <span>Seguros</span></div>
+    <p>Bolívar Seguros es una marca ficticia creada para un prototipo. No es una compañía de seguros, no está fiscalizada por la CMF y no emite pólizas reales.</p>
+    <p class="hint">El padrón, la búsqueda por RUT y el pago son simulados. Patentes de prueba: KXTR52, LBHT31, JKT45, FJPL73 y RSTV11; cualquier otra pasa al ingreso manual. RUT de prueba: 12.345.678-5. No escribas datos reales.</p>
+  </footer>
 </main>
 
 <!-- ===================== CRM ===================== -->
@@ -289,8 +312,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .side .logo{font-size:18px;padding:0 8px 16px}
 @media(max-width:860px){.side .logo{display:none}}
 .tab{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px;font-weight:500;white-space:nowrap;flex:none}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.tab .cnt{font-size:12px;font-family:"Geist Mono",monospace;opacity:.7}
+.tab[aria-selected=true]{background:var(--brand-soft);color:var(--brand);font-weight:600;box-shadow:inset 3px 0 0 var(--brand)}
+.tab .cnt{font-size:12px;font-family:"IBM Plex Sans",system-ui,sans-serif;opacity:.7}
 .mode{margin-top:auto;font-size:12px;color:var(--mut);padding:12px 8px 0}
 @media(max-width:860px){.mode{display:none}}
 .pane{padding:clamp(16px,3vw,32px);max-width:1240px}
@@ -300,19 +323,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .box h3{font-size:16px;margin-bottom:14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
-.kpi .v{font:700 clamp(28px,3vw,36px)/1.1 "Geist Mono",monospace;margin-top:4px}
+.kpi .v{font:600 clamp(24px,2.4vw,30px)/1.15 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
 .kpi .l{font-size:13px;color:var(--mut)}
-.kpi.hl{background:var(--ink);color:var(--bg);border-color:var(--ink)}.kpi.hl .l{color:inherit;opacity:.7}
+.kpi.hl{background:var(--brand);color:#fff;border-color:var(--brand)}.kpi.hl .l{color:inherit;opacity:.8}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
 @media(max-width:980px){.g2{grid-template-columns:minmax(0,1fr)}}
 .bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px;font-size:14px}
 .bar .t{height:26px;border-radius:6px;background:var(--alu);overflow:hidden}
-.bar .t i{display:block;height:100%;background:var(--ink);border-radius:6px}
-.bar.acc .t i{background:var(--acc)}
-.bar .n{font-family:"Geist Mono",monospace;font-size:13px;text-align:right;min-width:72px}
+.bar .t i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.bar.acc .t i{background:var(--ok)}
+.bar .n{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;text-align:right;min-width:72px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{border:0;background:transparent;padding:0 14px;min-height:40px;cursor:pointer;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff}
 table.t{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
 table.t th,table.t td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 table.t th{font-size:12px;color:var(--mut);font-weight:600;background:var(--card);position:sticky;top:0}
@@ -335,7 +358,7 @@ table.t td.r,table.t th.r{text-align:right}
 .cc h3{font-size:18px;margin:6px 0 4px}
 .cc .meta{font-size:14px;color:var(--mut);margin:0 0 12px}
 .cc dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.cc dt{font-size:12px;color:var(--mut)}.cc dd{margin:0;font:600 16px "Geist Mono",monospace}
+.cc dt{font-size:12px;color:var(--mut)}.cc dd{margin:0;font:600 16px "IBM Plex Sans",system-ui,sans-serif}
 .cc .acts{display:flex;flex-wrap:wrap;gap:8px}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .recup li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -440,7 +463,7 @@ dialog::backdrop{background:rgba(8,9,11,.6)}
 .cks label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
 .cks input{accent-color:var(--acc);width:18px;height:18px}
 .cert{border:2px solid var(--ink);border-radius:12px;padding:20px;position:relative;overflow:hidden}
-.cert::after{content:"DEMO · SIN VALIDEZ";position:absolute;right:-40px;top:22px;transform:rotate(35deg);background:var(--acc);color:#fff;font-weight:700;font-size:12px;padding:4px 50px}
+.cert::after{content:"DEMO SIN VALIDEZ";position:absolute;right:-40px;top:22px;transform:rotate(35deg);background:var(--brand);color:#fff;font-weight:700;font-size:12px;padding:4px 50px}
 dialog.wide{width:min(920px,96vw)}
 .sh{font-size:16px;font-weight:600;margin:22px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
 .db > .sh:first-child{margin-top:0;padding-top:0;border-top:0}
@@ -458,7 +481,7 @@ table.mini .r{text-align:right}
 table.mini tbody tr:last-child td{border-bottom:0}
 table.mini .inp{min-height:38px;padding:6px 10px;width:120px;text-align:right;font-size:15px}
 table.mini select.inp{width:auto;text-align:left}
-table.mini small{color:var(--mut);display:block;font-size:12px;font-family:Geist,system-ui,sans-serif}
+table.mini small{color:var(--mut);display:block;font-size:12px;font-family:inherit}
 details.more{margin:0 0 14px;border:1px solid var(--line);border-radius:10px;padding:2px 12px}
 details.more summary{cursor:pointer;font-weight:600;font-size:14px;min-height:42px;display:flex;align-items:center;gap:6px}
 details.more[open]{padding-bottom:12px}
@@ -741,7 +764,7 @@ function applyCot(){
   if(off && S.loaded){ tag.hidden=false; tag.textContent = est==='programada' ? 'Esta campaña parte el '+fday(found.desde)+': por ahora te mostramos el precio directo' : est==='terminada' ? 'Esta campaña terminó el '+fday(found.hasta)+': te mostramos el precio directo' : 'Este enlace no está activo: te mostramos el precio directo'; }
   else if(COT.codigo!=='web'){ const cor=corById(COT.corredorId); tag.hidden=false; tag.textContent=[COT.convenio||COT.nombre, cor?('Corredor: '+cor.nombre):'', COT.hasta?('válido hasta el '+fday(COT.hasta)):''].filter(Boolean).join(' · '); }
   else tag.hidden=true;
-  $('heroSub').textContent = COT.bienvenida ? COT.bienvenida + '. Escribe tu patente y te mostramos el precio al tiro.' : 'Escribe tu patente y te mostramos el precio al tiro. Sin registrarte, sin llamadas y sin casillas marcadas por nosotros.';
+  $('heroSub').textContent = COT.bienvenida ? COT.bienvenida + '. Escribe la patente y conoce el precio antes de entregar tus datos.' : 'Escribe la patente y conoce el precio antes de entregar tus datos. El pago es en línea y la póliza se emite en el momento.';
   fillTipoSelect(); refreshPrice();
 }
 function tiposPermitidos(){ return S.tarifas.filter(t=>t.activo!==false && (!COT.tipos || !COT.tipos.length || COT.tipos.includes(t.id))); }
@@ -761,7 +784,7 @@ function price(){
 }
 function refreshPrice(){
   const p = price();
-  $('tkVig').textContent = '· vigente hasta el ' + fday(S.config.vigenciaHasta);
+  $('tkVig').textContent = 'Vigente hasta el ' + fday(S.config.vigenciaHasta);
   const pe=$('tkPrice');
   if(!p){ pe.textContent='$ —'; pe.classList.add('empty'); $('tkVeh').textContent = Q.veh ? 'Elige el tipo de vehículo' : 'Escribe tu patente para ver el precio'; $('tkBase').textContent='—'; $('tkTotal').textContent='—'; $('tkDiscRow').hidden=true; $('mbar').classList.remove('on'); return; }
   pe.textContent=clp(p.total); pe.classList.remove('empty');
@@ -1286,6 +1309,7 @@ document.querySelectorAll('dialog').forEach(d=>{ d.addEventListener('click',e=>{
 
 /* Arranque */
 fillTipoSelect(); refreshPrice(); setStep(1,true); route(); if(!$('v-cot').hidden) offerResume();
+document.querySelectorAll('[data-ir]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const t=$(a.dataset.ir); if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); if(t.tagName==='DIV') t.closest('.ticket')?.focus?.(); } }));
 cargarCatalogo();
 }
 </script>
