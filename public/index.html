@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bolívar Seguros · Cotizador SOAP (demo)</title>
+<title>SOAP en línea: precio al instante con tu patente | Bolívar Seguros</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23133a63'/%3E%3Cpath d='M10 7h6.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%239cc3ea'/%3E%3Cpath d='M10 17.75h7.25a4.75 4.75 0 0 1 0 9.5H10z' fill='%23fff'/%3E%3C/svg%3E">
-<meta name="description" content="Demo de un cotizador de SOAP: escribe tu patente y ve el precio al instante. Aseguradora ficticia, no cobra ni emite pólizas reales.">
+<meta name="description" content="Cotiza tu SOAP con la patente y conoce el precio antes de dar tus datos. Coberturas de la Ley Jacinta, pago en línea y póliza al instante.">
+<meta name="theme-color" content="#133a63">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Bolívar Seguros">
+<meta property="og:title" content="SOAP en línea: precio al instante con tu patente">
+<meta property="og:description" content="Conoce el precio antes de dar tus datos. Pago en línea y póliza al instante.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué cubre el SOAP?", "acceptedAnswer": {"@type": "Answer", "text": "Cubre a las personas lesionadas o fallecidas en un accidente de tránsito en que participe tu vehículo. Desde el 9 de febrero de 2026 paga hasta UF 600 por muerte o incapacidad permanente total, hasta UF 400 por incapacidad parcial y hasta UF 600 en gastos médicos, por persona. No cubre daños al vehículo."}}, {"@type": "Question", "name": "¿Hasta cuándo dura?", "acceptedAnswer": {"@type": "Answer", "text": "El SOAP de los vehículos particulares vence el 31 de marzo de cada año. El que contratas hoy queda vigente hasta el 31 de marzo de 2027."}}, {"@type": "Question", "name": "Si la cobertura es igual, ¿por qué cambia el precio?", "acceptedAnswer": {"@type": "Answer", "text": "La póliza es una sola para todas las compañías: la elabora la CMF y está depositada con el código POL320260028. Lo que cambia entre aseguradoras es el precio y la atención."}}]}</script>
 <link rel="preload" href="/fonts/IBMPlexSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"IBM Plex Sans";src:url(/fonts/IBMPlexSans-Variable.woff2) format("woff2");font-weight:100 700;font-display:swap}
@@ -30,22 +37,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 </head>
 <body>
 
-<style>
-.demo{background:var(--alu);color:var(--mut);border-bottom:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:8px clamp(16px,4vw,40px)}
-.demo b{font-weight:600}
-.demo nav{display:flex;gap:6px}
-.demo nav a{color:var(--mut);text-decoration:none;padding:4px 8px;min-height:32px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
-.demo nav a[aria-current=page]{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
-</style>
-<div class="demo" role="note">
-  <span><b>Demo.</b> Bolívar Seguros es una aseguradora ficticia: no cobra ni emite pólizas reales.</span>
-  <nav aria-label="Vistas del prototipo"><a href="#cotizar" id="navCot">Cotizador</a><a href="#crm" id="navCrm">CRM interno</a></nav>
-</div>
-
 <!-- ===================== COTIZADOR ===================== -->
 <style>
-#v-cot{padding:0 clamp(16px,4vw,40px) 120px;max-width:1240px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;min-height:76px;padding:14px 0;border-bottom:1px solid var(--line)}
+#v-cot{padding:0 clamp(18px,4vw,40px) 96px;max-width:1240px;margin:0 auto}
+h1,h2{text-wrap:balance}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;min-height:72px;padding:12px 0}
 .top nav{display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center;font-size:15px}
 .top nav a{color:var(--ink);text-decoration:none;padding:6px 0}
 .top nav a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:4px}
@@ -53,21 +49,32 @@ button,input,select,textarea{font:inherit;color:inherit}
 .logo i{width:32px;height:32px;flex:none;display:inline-block;background:var(--logo) center/contain no-repeat}
 .logo span{color:var(--mut);font-weight:400}
 .canal{font-size:13px;padding:6px 12px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-weight:500;flex-basis:100%;order:3}
-.hero{padding:44px 0 32px}
-.hero h1{font-size:clamp(30px,4vw,40px);max-width:22ch}
+.hero{position:relative;padding:44px 0 36px;margin-bottom:28px}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(180deg,#eef4fa,#f7fafd);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(28px,4vw,42px);max-width:20ch;letter-spacing:-.015em}
 .hero p{color:var(--mut);font-size:18px;max-width:58ch;margin:12px 0 0}
 .trust{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px}
 .trust li{font-size:15px;padding-left:12px;border-left:2px solid var(--brand);line-height:1.4}
-@media(max-width:760px){.hero{padding:28px 0 24px}}
+@media(max-width:640px){
+  .top{min-height:60px;padding:10px 0}.top nav{display:none}
+  .logo{font-size:18px}.logo i{width:28px;height:28px}
+  .hero{padding:22px 0 20px;margin-bottom:18px}.hero h1{font-size:27px}.hero p{font-size:16px;margin-top:8px}.trust{display:none}
+}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 16px;flex-wrap:wrap}
 .steps li{flex:1 1 0;font-size:13px;color:var(--mut);padding-top:10px;border-top:3px solid var(--line)}
+.steps li small{display:block;font-size:13px}
 .steps li b{display:block;color:var(--ink);font-weight:600;font-size:14px}
 .steps li.on{border-color:var(--brand)}.steps li.done{border-color:#9cc3ea}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px)}
 .card h2{font-size:23px;margin-bottom:6px}
 .card .sub{color:var(--mut);margin:0 0 20px}
+@media(max-width:640px){
+  .steps{gap:4px;margin-bottom:12px}.steps li{padding-top:7px;font-size:12px}.steps li b{font-size:13px}.steps li small{display:none}
+  .card{padding:20px 16px;border-radius:8px}.card h2{font-size:21px}.card .sub{font-size:15px;margin-bottom:16px}
+  .card .actions .btn{flex:1 1 auto}
+}
 </style>
 <main id="v-cot">
   <header class="top">
@@ -78,24 +85,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 
   <section class="hero">
     <div>
-      <h1 id="heroTitle">Contrata tu SOAP en línea</h1>
-      <p id="heroSub">Escribe la patente y conoce el precio antes de entregar tus datos. El pago es en línea y la póliza se emite en el momento.</p>
+      <h1 id="heroTitle">Tu SOAP en línea, con el precio a la vista</h1>
+      <p id="heroSub">Escribe la patente y conoce el precio antes de dar tus datos.</p>
     </div>
     <ul class="trust">
-      <li>Precio antes de pedir tus datos</li>
+      <li>Precio sin registrarte</li>
       <li>Coberturas de la Ley Jacinta</li>
-      <li>Tu avance queda guardado</li>
+      <li>Póliza al instante</li>
     </ul>
   </section>
 
   <style>
-  .faq{max-width:760px;margin:64px 0 0;scroll-margin-top:24px}
+  .faq{max-width:760px;margin:56px 0 0;scroll-margin-top:24px}
+  @media(max-width:640px){.faq{margin-top:36px}.faq h2{font-size:21px}}
   .faq h2{font-size:23px;margin-bottom:12px}
   .faq details{border-top:1px solid var(--line);padding:4px 0}
   .faq details:last-child{border-bottom:1px solid var(--line)}
   .faq summary{cursor:pointer;font-weight:600;min-height:52px;display:flex;align-items:center;color:var(--brand)}
   .faq details p{margin:0 0 16px;color:var(--ink);max-width:68ch}
-  .pie{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:10px;max-width:760px}
+  .pie{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:16px;max-width:760px}
+  .pie nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}.pie nav a{color:var(--brand);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+  .probar{background:var(--alu);border-radius:8px;padding:16px;display:grid;gap:10px}.probar p{color:var(--ink)}
   .pie .logo{font-size:17px}.pie .logo i{width:26px;height:26px}
   .pie p{margin:0;font-size:14px;color:var(--mut)}
   .resume{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--acc-soft);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:15px}
@@ -105,7 +115,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .inp{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
   .inp:focus{border-color:var(--ink)}
   .inp[aria-invalid=true]{border-color:var(--bad);background:var(--bad-soft)}
-  .pre{display:flex;align-items:stretch}.pre span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--alu);font-size:15px}.pre .inp{border-radius:0 10px 10px 0}
+  .pre{display:flex;align-items:stretch}.pre span{display:flex;align-items:center;white-space:nowrap;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--alu);font-size:15px}.pre .inp{border-radius:0 10px 10px 0}
   .msg{font-size:14px;margin:0;min-height:0}
   .msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.info{color:var(--mut)}
   .hint{font-size:14px;color:var(--mut);margin:0}
@@ -126,7 +136,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .veh{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .veh-h{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;background:var(--alu);font-size:14px}
   .veh-h b{font-weight:600}
-  .veh dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:0;padding:16px}
+  .veh dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:0;padding:16px}
   @media(max-width:560px){.veh dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .veh dt{font-size:12px;color:var(--mut)}.veh dd{margin:0;font-weight:600}
   .linkbtn{background:none;border:0;padding:6px 0;color:var(--acc-ink);font-weight:600;cursor:pointer;text-decoration:underline;min-height:36px}
@@ -160,28 +170,21 @@ button,input,select,textarea{font:inherit;color:inherit}
         <span id="resumeTxt">Tienes una cotización guardada.</span>
         <span class="actions" style="margin:0"><button class="btn sm acc" id="resumeGo" type="button">Seguir donde quedé</button><button class="btn sm ghost" id="resumeNo" type="button">Empezar de nuevo</button></span>
       </div>
-      <ol class="steps" id="steps">
-        <li data-s="1"><b>1. Tu vehículo</b>Patente y precio</li>
-        <li data-s="2"><b>2. Tus datos</b>Para emitir la póliza</li>
-        <li data-s="3"><b>3. Pago</b>Revisa y paga</li>
+      <ol class="steps" id="steps" aria-label="Pasos">
+        <li data-s="1"><b>1. Vehículo</b><small>Patente y precio</small></li>
+        <li data-s="2"><b>2. Tus datos</b><small>Para la póliza</small></li>
+        <li data-s="3"><b>3. Pago</b><small>Revisa y paga</small></li>
       </ol>
 
       <!-- Paso 1 -->
       <section class="card" id="s1" aria-labelledby="s1t">
         <h2 id="s1t">¿Cuál es la patente?</h2>
-        <p class="sub">La buscamos en el padrón y te mostramos el precio. No te pedimos nada más todavía.</p>
+        <p class="sub">Te mostramos el precio al instante, sin pedirte nada más.</p>
         <form id="f1" novalidate>
           <label class="lbl" for="pat">Patente del vehículo</label>
           <div class="plate" style="margin-top:6px"><span class="cl" aria-hidden="true">CHILE</span><input id="pat" name="pat" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="BBCC12" aria-describedby="patMsg patHint"></div>
           <p class="msg" id="patMsg" aria-live="polite"></p>
-          <p class="hint" id="patHint">Con o sin guiones, mayúsculas o minúsculas: da lo mismo.</p>
-          <div class="chips" aria-label="Patentes de prueba">
-            <button class="chip" type="button" data-p="KXTR52">Station wagon <span class="num">KXTR52</span></button>
-            <button class="chip" type="button" data-p="LBHT31">Auto <span class="num">LBHT31</span></button>
-            <button class="chip" type="button" data-p="JKT45">Moto <span class="num">JKT45</span></button>
-            <button class="chip" type="button" data-p="FJPL73">Taxi <span class="num">FJPL73</span></button>
-            <button class="chip" type="button" data-p="RSTV11">Ya tiene SOAP <span class="num">RSTV11</span></button>
-          </div>
+          <p class="hint" id="patHint">Con o sin guion, da lo mismo.</p>
           <div class="actions"><button class="btn acc" type="submit" id="btnBuscar">Ver mi precio</button></div>
         </form>
 
@@ -204,13 +207,13 @@ button,input,select,textarea{font:inherit;color:inherit}
           <div class="actions"><button class="btn" type="submit">Usar estos datos</button></div>
         </form>
 
-        <div class="actions" id="go2Wrap" hidden style="margin-top:20px"><button class="btn acc" type="button" id="go2">Continuar con mis datos</button><span class="hint">Paso 2 de 3 · menos de 1 minuto</span></div>
+        <div class="actions" id="go2Wrap" hidden style="margin-top:20px"><button class="btn acc" type="button" id="go2">Continuar con mis datos</button><span class="hint">Toma menos de un minuto</span></div>
       </section>
 
       <!-- Paso 2 -->
       <section class="card" id="s2" hidden aria-labelledby="s2t">
         <h2 id="s2t">Tus datos para la póliza</h2>
-        <p class="sub">Los usamos solo para emitir tu SOAP y enviártelo. Si el RUT está en nuestros registros, completamos tu nombre.</p>
+        <p class="sub">Solo para emitir tu póliza. Con tu RUT completamos tu nombre.</p>
         <form id="f2" novalidate>
           <div class="fld"><label for="rut">RUT del propietario</label><input class="inp num" id="rut" inputmode="text" autocomplete="off" placeholder="12.345.678-5" aria-describedby="rutMsg"><p class="msg" id="rutMsg" aria-live="polite"></p></div>
           <div class="row2">
@@ -224,7 +227,7 @@ button,input,select,textarea{font:inherit;color:inherit}
           </div>
           <label class="check"><input type="checkbox" id="wa"><span>Enviarme la póliza también por WhatsApp<small>Opcional. No te escribiremos para otra cosa.</small></span></label>
           <label class="check" id="consWrap"><input type="checkbox" id="cons" aria-describedby="consMsg"><span>Autorizo usar estos datos para emitir y enviar mi SOAP<small>Obligatorio para emitir la póliza.</small></span></label>
-          <details class="terms"><summary>Qué hacemos con tus datos (resumen)</summary><p>Solo emitimos la póliza, te la enviamos y la registramos en el sistema de SOAP. No los usamos para publicidad sin tu permiso y puedes pedir que los borremos. (Texto de ejemplo para el prototipo.)</p></details>
+          <details class="terms"><summary>Qué hacemos con tus datos (resumen)</summary><p>Solo emitimos la póliza, te la enviamos y la registramos en el sistema de SOAP. No los usamos para publicidad sin tu permiso y puedes pedir que los borremos.</p></details>
           <p class="msg err" id="consMsg"></p>
           <div class="actions"><button class="btn ghost" type="button" id="back1">Volver</button><button class="btn acc" type="submit">Continuar al pago</button></div>
         </form>
@@ -233,7 +236,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <!-- Paso 3 -->
       <section class="card" id="s3" hidden aria-labelledby="s3t">
         <h2 id="s3t">Revisa y paga</h2>
-        <p class="sub">Si algo no está bien, vuelve atrás: nada de lo que escribiste se borra.</p>
+        <p class="sub">Si algo no calza, vuelve atrás: no se borra nada.</p>
         <dl class="review" id="review"></dl>
         <p class="lbl" style="margin:0 0 8px">Medio de pago</p>
         <div class="pay" role="radiogroup" aria-label="Medio de pago">
@@ -243,13 +246,14 @@ button,input,select,textarea{font:inherit;color:inherit}
         <label class="check" id="tycWrap"><input type="checkbox" id="tyc" aria-describedby="tycMsg"><span>Leí las condiciones de la póliza SOAP<small>Cubre muerte e incapacidad hasta UF 600 y gastos médicos hasta UF 600 por persona. No cubre daños al vehículo.</small></span></label>
         <p class="msg err" id="tycMsg"></p>
         <div class="actions"><button class="btn ghost" type="button" id="back2">Volver</button><button class="btn acc" type="button" id="payBtn">Pagar</button></div>
-        <p class="hint" style="margin-top:10px">Pago simulado: no se cobra nada.</p>
+        <p class="hint" style="margin-top:10px">Sitio de demostración: no se realiza ningún cobro.</p>
       </section>
 
       <!-- Confirmación -->
       <section class="card done-hero" id="s4" hidden aria-labelledby="s4t">
         <h2 class="big" id="s4t">Listo, tu SOAP está activo</h2>
         <div class="pol num" id="polNum"></div>
+        <p class="hint" style="margin:-4px 0 14px">Póliza de demostración, sin validez legal.</p>
         <p id="doneTxt" style="margin:0 0 18px;color:var(--mut)"></p>
         <div class="actions"><button class="btn" type="button" id="verPol">Ver mi póliza</button><button class="btn ghost" type="button" id="otroVeh">Contratar otro vehículo</button></div>
       </section>
@@ -270,23 +274,39 @@ button,input,select,textarea{font:inherit;color:inherit}
     .ticket .vig{margin-top:14px;font-size:13px;color:var(--mut)}
     .mbar{position:fixed;left:0;right:0;bottom:0;background:var(--brand);color:#fff;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;z-index:5}
     .mbar b{font:600 24px "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-    @media(max-width:900px){.ticket{position:static}.mbar.on{display:flex}}
+    .ticket-col{position:sticky;top:16px;display:grid;gap:16px}
+    .ticket-col .ticket{position:static}
+    .cob{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;scroll-margin-top:20px}
+    .cob h2{font-size:18px}.cob > .hint{margin:4px 0 14px}
+    .cob dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+    .cob dl div{background:var(--brand-soft);border-radius:8px;padding:12px}
+    .cob dt{font-size:13px;color:var(--mut)}.cob dd{margin:2px 0 0;font-weight:600;font-size:17px;color:var(--brand);font-variant-numeric:tabular-nums}
+    @media(max-width:900px){.ticket-col{position:static}.mbar.on{display:flex}}
+    @media(max-width:900px){.ticket-col .ticket{display:none}}
+    .mbar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
     </style>
-    <aside aria-label="Resumen de tu SOAP">
+    <aside aria-label="Resumen de tu SOAP" class="ticket-col">
       <div class="ticket">
         <div class="tk-h"><b>Tu SOAP</b><span class="k" id="tkVig"></span></div>
         <div class="price empty num" id="tkPrice" aria-live="polite">$ —</div>
         <div class="vline" id="tkVeh">Escribe tu patente para ver el precio</div>
         <hr>
-        <ul id="tkLines"><li><span>Precio Bolívar</span><span id="tkBase">—</span></li><li class="disc" id="tkDiscRow" hidden><span id="tkDiscLbl">Descuento convenio</span><span id="tkDisc"></span></li><li><span><b>Total</b></span><span id="tkTotal">—</span></li></ul>
-        <hr>
-        <div class="k" id="coberturas" style="margin-bottom:8px;scroll-margin-top:24px">Coberturas por persona (Ley 18.490 y Ley Jacinta)</div>
-        <ul><li><span>Muerte</span><span>UF 600</span></li><li><span>Incapacidad permanente total</span><span>UF 600</span></li><li><span>Incapacidad permanente parcial</span><span>hasta UF 400</span></li><li><span>Gastos médicos y hospitalarios</span><span>hasta UF 600</span></li></ul>
-        <div class="vig" id="tkNote">Iguales en todas las aseguradoras: lo que cambia es el precio y la atención.</div>
+        <ul id="tkLines"><li><span>Precio</span><span id="tkBase">—</span></li><li class="disc" id="tkDiscRow" hidden><span id="tkDiscLbl">Descuento convenio</span><span id="tkDisc"></span></li><li><span><b>Total</b></span><span id="tkTotal">—</span></li></ul>
       </div>
+      <section class="cob" id="coberturas" aria-labelledby="cobT">
+        <h2 id="cobT">Qué cubre tu SOAP</h2>
+        <p class="hint">Por persona, con la Ley Jacinta.</p>
+        <dl>
+          <div><dt>Muerte</dt><dd>UF 600</dd></div>
+          <div><dt>Incapacidad total</dt><dd>UF 600</dd></div>
+          <div><dt>Incapacidad parcial</dt><dd>hasta UF 400</dd></div>
+          <div><dt>Gastos médicos</dt><dd>hasta UF 600</dd></div>
+        </dl>
+        <p class="hint" id="tkNote">No cubre daños al vehículo. La cobertura es igual en todas las aseguradoras.</p>
+      </section>
     </aside>
   </div>
-  <div class="mbar" id="mbar" aria-hidden="true"><span>Tu SOAP</span><b id="mbarPrice"></b></div>
+  <div class="mbar" id="mbar" aria-hidden="true"><span>Tu SOAP<small id="mbarSub" style="display:block;opacity:.85;font-size:13px"></small></span><b id="mbarPrice"></b></div>
   <section class="faq" id="faq" aria-labelledby="faqT">
     <h2 id="faqT">Preguntas frecuentes</h2>
     <details><summary>¿Qué cubre el SOAP?</summary><p>Cubre a las personas lesionadas o fallecidas en un accidente de tránsito en que participe tu vehículo. Desde el 9 de febrero de 2026 paga hasta UF 600 por muerte o incapacidad permanente total, hasta UF 400 por incapacidad parcial y hasta UF 600 en gastos médicos, por persona. No cubre daños al vehículo.</p></details>
@@ -295,17 +315,28 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
   <footer class="pie">
     <div class="logo"><i aria-hidden="true"></i>Bolívar <span>Seguros</span></div>
-    <p>Bolívar Seguros es una marca ficticia creada para un prototipo. No es una compañía de seguros, no está fiscalizada por la CMF y no emite pólizas reales.</p>
-    <p class="hint">El padrón, la búsqueda por RUT y el pago son simulados. Patentes de prueba: KXTR52, LBHT31, JKT45, FJPL73 y RSTV11; cualquier otra pasa al ingreso manual. RUT de prueba: 12.345.678-5. No escribas datos reales.</p>
+    <nav aria-label="Pie"><a href="#coberturas" data-ir="coberturas">Coberturas</a><a href="#faq" data-ir="faq">Preguntas frecuentes</a><a href="#crm" id="navCrm">Acceso equipo</a></nav>
+    <div class="probar">
+      <p><b>¿Quieres verlo funcionar?</b> Usa una de estas patentes:</p>
+      <div class="chips">
+        <button class="chip" type="button" data-p="KXTR52">Station wagon <span class="num">KXTR52</span></button>
+        <button class="chip" type="button" data-p="LBHT31">Auto <span class="num">LBHT31</span></button>
+        <button class="chip" type="button" data-p="JKT45">Moto <span class="num">JKT45</span></button>
+        <button class="chip" type="button" data-p="FJPL73">Taxi <span class="num">FJPL73</span></button>
+        <button class="chip" type="button" data-p="RSTV11">Con SOAP vigente <span class="num">RSTV11</span></button>
+      </div>
+      <p class="hint">Cualquier otra patente pasa al ingreso manual. RUT para autocompletar: 12.345.678-5.</p>
+    </div>
+    <p class="hint">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas.</p>
   </footer>
 </main>
 
 <!-- ===================== CRM ===================== -->
 <style>
 #v-crm{background:var(--alu);min-height:100vh}
-.login{min-height:calc(100vh - 44px);display:grid;place-items:center;padding:24px}
+.login{min-height:100dvh;display:grid;place-items:center;padding:24px}
 .login form{width:min(400px,100%);padding:28px}
-.crm{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 44px)}
+.crm{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100dvh}
 @media(max-width:860px){.crm{grid-template-columns:minmax(0,1fr)}}
 .side{background:var(--card);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 @media(max-width:860px){.side{flex-direction:row;overflow-x:auto;scrollbar-width:none;border-right:0;border-bottom:1px solid var(--line);padding:10px}.side::-webkit-scrollbar{display:none}}
@@ -373,6 +404,7 @@ table.t td.r,table.t th.r{text-align:right}
       <p class="hint" style="margin-bottom:18px">Aquí están las ventas, los precios y las comisiones. Solo entra el equipo.</p>
       <div class="fld"><label for="loginPass">Contraseña</label><input class="inp" id="loginPass" type="password" autocomplete="current-password" required><p class="msg err" id="loginMsg"></p></div>
       <button class="btn acc" type="submit" style="width:100%">Entrar</button>
+      <p style="margin:16px 0 0;text-align:center"><a class="linkbtn" href="#cotizar">Volver al sitio</a></p>
     </form>
   </section>
   <div class="crm" id="crmApp" hidden>
@@ -384,6 +416,7 @@ table.t td.r,table.t th.r{text-align:right}
       <button class="tab" role="tab" data-t="corredores" aria-selected="false">Corredores <span class="cnt" id="cntCor"></span></button>
       <button class="tab" role="tab" data-t="precios" aria-selected="false">Listas de precios <span class="cnt" id="cntListas"></span></button>
       <div class="mode" id="modeTxt">Conectando…</div>
+      <a class="tab" href="#cotizar" id="navCot" style="color:var(--mut);text-decoration:none">Ver el sitio</a>
       <button class="tab" type="button" id="logoutBtn" style="color:var(--mut)">Cerrar sesión</button>
     </nav>
     <div>
@@ -436,7 +469,7 @@ table.t td.r,table.t th.r{text-align:right}
           <div class="actions" style="margin:0"><button class="btn ghost" type="button" id="newLista">Nueva lista</button><button class="btn ghost" type="button" id="discPrecios" hidden>Descartar cambios</button><button class="btn acc" type="button" id="savePrecios">Guardar cambios</button></div></div>
         <div class="box" style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:end">
           <div class="fld" style="margin:0"><label for="vigHasta">Vigencia de las pólizas hasta</label><input class="inp" type="date" id="vigHasta" style="width:auto"></div>
-          <p class="hint" style="margin:0 0 12px;max-width:60ch" id="precNote">Valores de ejemplo para el prototipo.</p>
+          <p class="hint" style="margin:0 0 12px;max-width:60ch" id="precNote"></p>
         </div>
         <div class="scroll"><table class="t mx static"><thead id="prech"></thead><tbody id="prectb"></tbody></table></div>
         <p class="hint" style="margin-top:10px">El precio que paga el cliente sale en este orden: precios propios de la campaña, la lista que eligió la campaña, la lista de su corredor y, al final, la lista general. Después se aplica el descuento de la campaña.</p>
@@ -631,7 +664,7 @@ table.t tfoot td{padding:11px 12px;background:var(--alu)}
 <script src="/precios.js"></script>
 <script>
 {
-/* ---------- Datos de referencia del prototipo ---------- */
+/* ---------- Datos de referencia ---------- */
 const DEFAULT_TARIFAS = [
   {id:'auto',nombre:'Automóvil',grupo:'Particulares',precio:8490,orden:1,activo:true},
   {id:'sw',nombre:'Station wagon',grupo:'Particulares',precio:8490,orden:2,activo:true},
@@ -764,7 +797,7 @@ function applyCot(){
   if(off && S.loaded){ tag.hidden=false; tag.textContent = est==='programada' ? 'Esta campaña parte el '+fday(found.desde)+': por ahora te mostramos el precio directo' : est==='terminada' ? 'Esta campaña terminó el '+fday(found.hasta)+': te mostramos el precio directo' : 'Este enlace no está activo: te mostramos el precio directo'; }
   else if(COT.codigo!=='web'){ const cor=corById(COT.corredorId); tag.hidden=false; tag.textContent=[COT.convenio||COT.nombre, cor?('Corredor: '+cor.nombre):'', COT.hasta?('válido hasta el '+fday(COT.hasta)):''].filter(Boolean).join(' · '); }
   else tag.hidden=true;
-  $('heroSub').textContent = COT.bienvenida ? COT.bienvenida + '. Escribe la patente y conoce el precio antes de entregar tus datos.' : 'Escribe la patente y conoce el precio antes de entregar tus datos. El pago es en línea y la póliza se emite en el momento.';
+  $('heroSub').textContent = COT.bienvenida ? COT.bienvenida + '. Escribe la patente y conoce el precio.' : 'Escribe la patente y conoce el precio antes de dar tus datos.';
   fillTipoSelect(); refreshPrice();
 }
 function tiposPermitidos(){ return S.tarifas.filter(t=>t.activo!==false && (!COT.tipos || !COT.tipos.length || COT.tipos.includes(t.id))); }
@@ -791,7 +824,7 @@ function refreshPrice(){
   $('tkVeh').textContent = fmtPat(Q.pat)+' · '+[Q.veh.marca,Q.veh.modelo,Q.veh.anio].filter(Boolean).join(' ');
   $('tkBase').textContent=clp(p.base); $('tkTotal').textContent=clp(p.total);
   $('tkDiscRow').hidden = !p.desc; $('tkDisc').textContent='−'+clp(p.desc); $('tkDiscLbl').textContent='Descuento '+(p.cot.convenio||p.cot.nombre||'convenio')+' ('+pctTxt(p.pct)+')';
-  $('mbarPrice').textContent=clp(p.total); $('mbar').classList.add('on');
+  $('mbarPrice').textContent=clp(p.total); $('mbarSub').textContent = p.desc ? 'Incluye '+pctTxt(p.pct)+' de descuento' : 'Vigente hasta el '+fday(S.config.vigenciaHasta); $('mbar').classList.toggle('on', Q.step<4);
   $('payBtn').textContent = 'Pagar ' + clp(p.total);
 }
 function setStep(n,quiet){
@@ -799,6 +832,7 @@ function setStep(n,quiet){
   ['s1','s2','s3','s4'].forEach((id,i)=>$(id).hidden = (i+1)!==n);
   document.querySelectorAll('#steps li').forEach(li=>{ const s=Number(li.dataset.s); li.className = s<n?'done':s===n?'on':''; });
   $('steps').hidden = n===4;
+  if(n===4) $('mbar').classList.remove('on');
   if(n===3) renderReview();
   if(quiet) return;
   saveDraft();
@@ -809,7 +843,7 @@ function invalid(id,bad){ const el=$(id); if(bad) el.setAttribute('aria-invalid'
 
 /* Paso 1 */
 $('pat').addEventListener('input', e=>{ const v=e.target.value.toUpperCase(); if(v!==e.target.value) e.target.value=v; msg('patMsg',''); invalid('pat',false); });
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ $('pat').value=b.dataset.p; buscar(); }));
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(Q.step!==1){ resetQ(); setStep(1,true); } $('pat').value=b.dataset.p; $('s1').scrollIntoView({behavior:'smooth',block:'start'}); buscar(); }));
 $('f1').addEventListener('submit', e=>{ e.preventDefault(); buscar(); });
 async function buscar(){
   const p = normPat($('pat').value);
@@ -824,20 +858,20 @@ async function buscar(){
     $('yaSoap').innerHTML = '<b>Esta patente ya tiene SOAP vigente con Bolívar hasta el '+esc(hasta)+'.</b> No necesitas comprar otro. Te lo avisamos antes de pedirte datos.'
       +'<form id="polForm" class="actions" novalidate style="align-items:flex-end"><div class="fld" style="margin:0;flex:1 1 200px"><label for="polRut">Para ver la póliza, escribe el RUT del propietario</label><input class="inp" id="polRut" inputmode="text" autocomplete="off" placeholder="12.345.678-5"></div><button class="btn sm" type="submit">Ver mi póliza</button><button class="btn sm ghost" type="button" id="yaOtra">Cotizar otra patente</button></form><p class="msg" id="polMsg"></p>';
     $('yaSoap').hidden=false; $('vehBox').hidden=true; $('vehForm').hidden=true; $('go2Wrap').hidden=true; Q.veh=null; refreshPrice();
-    $('polForm').addEventListener('submit',async ev=>{ ev.preventDefault(); msg('polMsg',''); if(pad && pad.soapVigente && !vigente){ msg('polMsg','Esta patente es de prueba: su póliza no existe en la base del demo.','info'); return; } try{ showPol(await api('/api/poliza',{method:'POST',body:{patente:p,rut:$('polRut').value}})); }catch(e){ msg('polMsg',e.message||'No encontramos esa póliza.','err'); } });
+    $('polForm').addEventListener('submit',async ev=>{ ev.preventDefault(); msg('polMsg',''); if(pad && pad.soapVigente && !vigente){ msg('polMsg','No encontramos una póliza con esa patente y ese RUT.','err'); return; } try{ showPol(await api('/api/poliza',{method:'POST',body:{patente:p,rut:$('polRut').value}})); }catch(e){ msg('polMsg',e.message||'No encontramos esa póliza.','err'); } });
     $('yaOtra').addEventListener('click',()=>{ $('pat').value=''; $('yaSoap').hidden=true; $('pat').focus(); });
     registrarCot({estado:'ya_tiene_soap', vehiculo: pad ? {...vehOut(pad),fuente:'padron'} : null});
     return;
   }
-  if(pad){ Q.veh = {tipo:pad.tipo,marca:pad.marca,modelo:pad.modelo,anio:pad.anio,motor:pad.motor}; Q.fuente='padron'; showVeh(); msg('patMsg','Encontramos tu vehículo.','ok'); }
-  else { Q.veh = {tipo:'',marca:'',modelo:'',anio:'',motor:''}; Q.fuente='manual'; $('vehBox').hidden=true; $('vehForm').hidden=false; $('vehFormNote').textContent='No encontramos esta patente en el padrón de prueba. Completa estos 4 datos y te mostramos el precio.'; fillVehForm(); msg('patMsg',''); $('go2Wrap').hidden=true; $('vTipo').focus(); refreshPrice(); saveDraft(); return; }
+  if(pad){ Q.veh = {tipo:pad.tipo,marca:pad.marca,modelo:pad.modelo,anio:pad.anio,motor:pad.motor}; Q.fuente='padron'; showVeh(); msg('patMsg',''); }
+  else { Q.veh = {tipo:'',marca:'',modelo:'',anio:'',motor:''}; Q.fuente='manual'; $('vehBox').hidden=true; $('vehForm').hidden=false; $('vehFormNote').textContent='No encontramos esta patente. Completa estos 4 datos y te mostramos el precio.'; fillVehForm(); msg('patMsg',''); $('go2Wrap').hidden=true; $('vTipo').focus(); refreshPrice(); saveDraft(); return; }
   afterVeh();
 }
 function vehOut(v){ const t=tarifa(v.tipo); return {tipo:v.tipo,tipoNombre:t?t.nombre:v.tipo,marca:v.marca,modelo:v.modelo,anio:Number(v.anio)||null,motor:v.motor||''}; }
 function showVeh(){
   const v=Q.veh, t=tarifa(v.tipo);
-  $('vehSrc').innerHTML = Q.fuente==='padron' ? '<b>Datos del padrón</b> · puedes corregirlos' : '<b>Datos que ingresaste</b>';
-  $('vehDl').innerHTML = [['Tipo',t?t.nombre:'—'],['Marca',v.marca],['Modelo',v.modelo],['Año',v.anio],['N° de motor',v.motor||'—'],['Patente',fmtPat(Q.pat)]].map(([k,x])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd></div>').join('');
+  $('vehSrc').innerHTML = Q.fuente==='padron' ? '<b>Encontramos tu vehículo</b>' : '<b>Tu vehículo</b>';
+  $('vehDl').innerHTML = [['Vehículo',[v.marca,v.modelo].filter(Boolean).join(' ')||'—'],['Tipo',t?t.nombre:'—'],['Año',v.anio||'—'],['N° de motor',v.motor||'—']].map(([k,x])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd></div>').join('');
   $('vehBox').hidden=false; $('vehForm').hidden=true;
 }
 function fillVehForm(){ const v=Q.veh||{}; fillTipoSelect(); $('vTipo').value=v.tipo||''; $('vMarca').value=v.marca||''; $('vModelo').value=v.modelo||''; $('vAnio').value=v.anio||''; $('vMotor').value=v.motor||''; }
@@ -857,6 +891,7 @@ function afterVeh(){
   refreshPrice(); const p=price();
   if(p && !p.allowed){ msg('patMsg','Este convenio no incluye '+p.tipoNombre.toLowerCase()+': te mostramos el precio directo.','info'); }
   $('go2Wrap').hidden=false; saveDraft();
+  if(matchMedia('(max-width:900px)').matches) setTimeout(()=>$('go2Wrap').scrollIntoView({behavior:'smooth',block:'center'}),80);
   registrarCot({estado:'cotizado'});
 }
 $('go2').addEventListener('click',()=>{ setStep(2); setTimeout(()=>$('rut').focus({preventScroll:true}),350); });
@@ -920,15 +955,15 @@ $('tyc').addEventListener('change',()=>{ invalid('tycWrap',false); msg('tycMsg',
 document.querySelectorAll('input[name=pago]').forEach(r=>r.addEventListener('change',()=>{ Q.pago=r.value; saveDraft(); }));
 $('payBtn').addEventListener('click', async ()=>{
   if(!$('tyc').checked){ invalid('tycWrap',true); msg('tycMsg','Confirma que leíste las condiciones para emitir la póliza.','err'); $('tyc').focus(); return; }
-  const b=$('payBtn'); b.disabled=true; b.textContent='Procesando pago simulado…';
+  const b=$('payBtn'); b.disabled=true; b.textContent='Procesando pago…';
   await new Promise(r=>setTimeout(r,900));
   await ventaBusy;
   let v=null;
   try{ v = await api('/api/cotizaciones/'+Q.ventaId,{method:'PUT',headers:{'X-Token':Q.token},body:{accion:'pagar',medioPago:Q.pago}}); }
   catch(e){ if(e.status===409 && e.data && e.data.venta) v=e.data.venta; else { b.disabled=false; refreshPrice(); toast(e.message||'No se pudo completar el pago. Intenta de nuevo.'); return; } }
   b.disabled=false; Q.ultima=v; Q.poliza=v.poliza; Q.tyc=true;
-  $('polNum').textContent='Póliza N° '+Q.poliza+' · simulada';
-  $('doneTxt').textContent='Póliza enviada a '+Q.owner.mail+(Q.wa?' y por WhatsApp':'')+' (en este demo el envío es simulado). Vigente hasta el '+fday(S.config.vigenciaHasta)+'. Guarda el número por si te la piden en el permiso de circulación.';
+  $('polNum').textContent='Póliza N° '+Q.poliza;
+  $('doneTxt').textContent='Vigente hasta el '+fday(S.config.vigenciaHasta)+'. Guarda el número: puedes volver a ver tu póliza cuando quieras con la patente y tu RUT.';
   setStep(4); clearDraft(true);
 });
 $('verPol').addEventListener('click',()=>showPol({...(Q.ultima||{}), poliza:Q.poliza, patente:Q.pat, vehiculo:(Q.ultima&&Q.ultima.vehiculo)||vehOut(Q.veh), propietario:{nombres:Q.owner.nom,ap1:Q.owner.ap1,rut:Q.owner.rut}}));
@@ -1095,7 +1130,7 @@ function rCots(){
   $('cotCards').querySelectorAll('[data-open-cot]').forEach(b=>b.addEventListener('click',()=>{ location.hash = b.dataset.openCot==='web'?'cotizar':'cot-'+b.dataset.openCot; }));
   $('cotCards').querySelectorAll('[data-edit-cot]').forEach(b=>b.addEventListener('click',()=>openCotForm(S.cotizadores.find(c=>c.id===b.dataset.editCot))));
   $('cotCards').querySelectorAll('[data-dup-cot]').forEach(b=>b.addEventListener('click',()=>openCotForm(S.cotizadores.find(c=>c.id===b.dataset.dupCot),true)));
-  $('cotCards').querySelectorAll('[data-copy-cot]').forEach(b=>b.addEventListener('click',async ()=>{ const tail = b.dataset.copyCot==='web'?'#cotizar':'#cot-'+b.dataset.copyCot; try{ await navigator.clipboard.writeText(tail); toast('Copiado «'+tail+'»: agrégalo al final del enlace del prototipo.'); }catch(e){ toast('Agrega «'+tail+'» al final del enlace del prototipo.'); } }));
+  $('cotCards').querySelectorAll('[data-copy-cot]').forEach(b=>b.addEventListener('click',async ()=>{ const tail = b.dataset.copyCot==='web'?'#cotizar':'#cot-'+b.dataset.copyCot; try{ await navigator.clipboard.writeText(tail); toast('Copiado «'+tail+'»: agrégalo al final de la dirección del sitio.'); }catch(e){ toast('Agrega «'+tail+'» al final de la dirección del sitio.'); } }));
   const en=$('emptyNewCot'); if(en) en.addEventListener('click',()=>openCotForm(null));
 }
 ['fcEst','fcCor'].forEach(id=>$(id).addEventListener('input',rCots));
@@ -1236,7 +1271,7 @@ function usoTxt(l){ if(l.activo===false) return 'Inactiva'; const u=listaUso(l),
 function setDirty(v){ PREC_DIRTY=v; $('discPrecios').hidden=!v; }
 function rPrecios(force){
   const vig=$('vigHasta'); if(document.activeElement!==vig) vig.value=S.config.vigenciaHasta||'';
-  $('precNote').textContent = (S.tarifasDb?'Precios guardados en la base del prototipo.':'Mostrando valores de ejemplo: aún no se han guardado precios.')+' Al guardar, el cotizador y las campañas los usan de inmediato.';
+  $('precNote').textContent = (S.tarifasDb?'Precios guardados.':'Aún no se han guardado precios.')+' Al guardar, el cotizador y las campañas los usan de inmediato.';
   if(!force && (PREC_DIRTY || $('prectb').contains(document.activeElement))) return;
   const sold=id=>S.ventas.filter(v=>v.estado==='pagado'&&v.vehiculo&&v.vehiculo.tipo===id).length;
   $('prech').innerHTML='<tr><th>Tipo de vehículo</th><th>Activo</th><th class="r">General<small>Base de todo</small></th>'+S.listas.map(l=>'<th class="r"><button class="linkbtn" type="button" data-edit-lista="'+esc(l.id)+'" aria-label="Editar la lista '+esc(l.nombre)+'">'+esc(l.nombre)+'</button><small>'+esc(usoTxt(l))+'</small></th>').join('')+'</tr>';
