@@ -252,7 +252,7 @@ app.delete('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
 
 /* ---------- Página ---------- */
 app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /\n'));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: 'index.html' }));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: 'index.html', setHeaders: (res, f) => { if (f.endsWith('.html') || f.endsWith('precios.js')) res.set('Cache-Control', 'no-cache'); } }));
 app.use('/api', (req, res) => res.status(404).json({ error: 'No existe' }));
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Error del servidor' }); });
 
