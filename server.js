@@ -1,0 +1,272 @@
+/* Bolívar Seguros · cotizador SOAP y CRM (prototipo)
+   Servidor Express: sirve la página, guarda las cotizaciones y protege el CRM con contraseña. */
+const express = require('express');
+const crypto = require('crypto');
+const path = require('path');
+const { crearStore, COLECCIONES } = require('./lib/store');
+const Precios = require('./public/precios.js');
+
+const app = express();
+const store = crearStore();
+const PORT = Number(process.env.PORT) || 3000;
+const SECRETO = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const CLAVE_CRM = process.env.CRM_PASSWORD || '';
+const HORAS_SESION = 12;
+
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '200kb' }));
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'X-Frame-Options': 'DENY',
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+  });
+  next();
+});
+
+/* ---------- Catálogo en memoria (precios, listas, campañas, corredores) ---------- */
+let CAT = null;
+async function catalogo() {
+  if (CAT) return CAT;
+  const [tarifas, listas, cotizadores, corredores, config] = await Promise.all(['tarifas', 'listas', 'cotizadores', 'corredores', 'config'].map(c => store.listar(c)));
+  tarifas.sort((a, b) => (a.orden || 99) - (b.orden || 99));
+  const cfg = config.find(c => c.id === 'general') || { vigenciaHasta: '2027-03-31' };
+  const motor = Precios.crear({
+    tarifa: id => tarifas.find(t => t.id === id),
+    listaById: id => id ? listas.find(l => l.id === id) : null,
+    corById: id => corredores.find(r => r.id === id)
+  });
+  CAT = { tarifas, listas, cotizadores, corredores, config: cfg, motor };
+  return CAT;
+}
+const invalidar = () => { CAT = null; };
+const WEB = { id: 'web', codigo: 'web', nombre: 'Bolívar directo (web)', canal: 'directo', convenio: '', corredorId: '', precioModo: 'general', descuentoPct: 0, comisionModo: 'corredor', tipos: [], activo: true };
+
+function campanaVigente(cat, codigo) {
+  const web = cat.cotizadores.find(c => c.codigo === 'web') || WEB;
+  const c = codigo && codigo !== 'web' ? cat.cotizadores.find(x => x.codigo === codigo) : web;
+  return c && cat.motor.estadoCamp(c) === 'activa' ? c : web;
+}
+/* El precio y la comisión siempre los calcula el servidor. */
+function precioServidor(cat, codigo, tipoId) {
+  const cot = campanaVigente(cat, codigo);
+  const permitido = !cot.tipos || !cot.tipos.length || cot.tipos.includes(tipoId);
+  const c = permitido ? cot : (cat.cotizadores.find(x => x.codigo === 'web') || WEB);
+  const q = cat.motor.cotizar(c, tipoId);
+  if (!q) return null;
+  const cor = cat.corredores.find(r => r.id === c.corredorId);
+  return {
+    cotizador: cot.codigo, cotizadorNombre: cot.nombre, canal: cot.canal, convenio: cot.convenio || '',
+    corredorId: c.corredorId || '', corredorNombre: cor ? cor.nombre : '',
+    base: q.base, descuentoPct: q.pct, descuento: q.desc, total: q.total, listaId: q.listaId, origenPrecio: q.origen,
+    comision: { modo: q.regla.modo, valor: q.regla.valor, origen: q.regla.origen }, comisionPct: q.regla.modo === 'pct' ? q.regla.valor : 0, comisionMonto: q.com
+  };
+}
+
+/* ---------- Utilidades ---------- */
+const PATENTE = /^([A-Z]{4}\d{2}|[A-Z]{2}\d{4}|[A-Z]{3}\d{2}|[A-Z]{2}\d{3})$/;
+const normPat = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const rutLimpio = s => String(s || '').toUpperCase().replace(/[^0-9K]/g, '');
+const txt = (s, max = 120) => String(s ?? '').trim().slice(0, max);
+const token = () => crypto.randomBytes(18).toString('base64url');
+const igual = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+const nuevoId = () => 'v' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
+const folioDe = t => 'BS-' + t.toString(36).toUpperCase().slice(-6);
+const EVENTOS = { cotizado: 'Cotizó en la web', datos: 'Dejó sus datos', pagado: 'Pagó y se emitió la póliza', ya_tiene_soap: 'Intentó cotizar una patente con SOAP vigente' };
+
+function limitador(max, ventanaMs) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const k = req.ip, now = Date.now();
+    const arr = (hits.get(k) || []).filter(t => now - t < ventanaMs);
+    if (arr.length >= max) return res.status(429).json({ error: 'Demasiados intentos. Espera unos minutos.' });
+    arr.push(now); hits.set(k, arr); next();
+  };
+}
+const asincrono = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+
+/* Lo que el cliente puede ver de su propia cotización. */
+function publica(v, conDatos) {
+  const out = { id: v.id, folio: v.folio, patente: v.patente, cotizador: v.cotizador, vehiculo: v.vehiculo, base: v.base, descuento: v.descuento, descuentoPct: v.descuentoPct, total: v.total, origenPrecio: v.origenPrecio, estado: v.estado, pasoMax: v.pasoMax, poliza: v.poliza || '', pagadoEn: v.pagadoEn || null, medioPago: v.medioPago || '' };
+  if (conDatos) { out.propietario = v.propietario || null; out.waOptIn = !!v.waOptIn; }
+  return out;
+}
+function leerVehiculo(cat, v) {
+  if (!v || typeof v !== 'object') return null;
+  const t = cat.tarifas.find(x => x.id === v.tipo && x.activo !== false);
+  if (!t) return null;
+  const anio = Number(v.anio);
+  return { tipo: t.id, tipoNombre: t.nombre, marca: txt(v.marca, 60), modelo: txt(v.modelo, 60), anio: anio >= 1950 && anio <= new Date().getFullYear() + 1 ? anio : null, motor: txt(v.motor, 40), fuente: ['padron', 'manual', 'padron_corregido'].includes(v.fuente) ? v.fuente : 'manual' };
+}
+function leerPropietario(p) {
+  if (!p || typeof p !== 'object') return null;
+  const rut = rutLimpio(p.rut);
+  if (rut.length < 7 || rut.length > 9) return null;
+  const email = txt(p.email, 120), cel = String(p.celular || '').replace(/[^\d+]/g, '').slice(0, 15);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !txt(p.nombres) || !txt(p.ap1)) return null;
+  return { rut: txt(p.rut, 14), nombres: txt(p.nombres, 80), ap1: txt(p.ap1, 60), ap2: txt(p.ap2, 60), email, celular: cel };
+}
+
+/* ---------- API pública (cotizador) ---------- */
+app.get('/api/salud', (req, res) => res.json({ ok: true, almacen: store.tipo }));
+
+app.get('/api/catalogo', asincrono(async (req, res) => {
+  const cat = await catalogo();
+  res.set('Cache-Control', 'no-store');
+  res.json({
+    tarifas: cat.tarifas,
+    listas: cat.listas.filter(l => l.activo !== false).map(l => ({ id: l.id, nombre: l.nombre, activo: l.activo, precios: l.precios || {} })),
+    cotizadores: cat.cotizadores.map(c => ({ id: c.id, codigo: c.codigo, nombre: c.nombre, canal: c.canal, convenio: c.convenio || '', corredorId: c.corredorId || '', bienvenida: c.bienvenida || '', desde: c.desde || '', hasta: c.hasta || '', precioModo: c.precioModo || 'corredor', listaId: c.listaId || '', preciosPropios: c.preciosPropios || {}, descuentoPct: c.descuentoPct || 0, tipos: c.tipos || [], activo: c.activo !== false })),
+    corredores: cat.corredores.map(r => ({ id: r.id, nombre: r.nombre, listaId: r.listaId || '', activo: r.activo !== false })),
+    config: { vigenciaHasta: cat.config.vigenciaHasta }
+  });
+}));
+
+/* ¿La patente ya tiene SOAP con Bolívar? Solo responde sí o no. */
+app.get('/api/patente/:p', limitador(120, 60 * 60e3), asincrono(async (req, res) => {
+  const p = normPat(req.params.p);
+  if (!PATENTE.test(p)) return res.status(400).json({ error: 'Patente no válida' });
+  const ventas = await store.listar('ventas');
+  const cat = await catalogo();
+  res.json({ vigente: ventas.some(v => v.patente === p && v.estado === 'pagado'), hasta: cat.config.vigenciaHasta });
+}));
+
+/* Ver la póliza: hay que saber la patente y el RUT del propietario. */
+app.post('/api/poliza', limitador(20, 15 * 60e3), asincrono(async (req, res) => {
+  const p = normPat(req.body.patente), rut = rutLimpio(req.body.rut);
+  const ventas = await store.listar('ventas');
+  const v = ventas.find(x => x.patente === p && x.estado === 'pagado' && x.propietario && rutLimpio(x.propietario.rut) === rut);
+  if (!v) return res.status(404).json({ error: 'No encontramos una póliza con esa patente y ese RUT.' });
+  const cat = await catalogo();
+  res.json({ ...publica(v, false), propietario: { nombres: v.propietario.nombres, ap1: v.propietario.ap1 }, vigenciaHasta: cat.config.vigenciaHasta });
+}));
+
+/* Crear una cotización. Devuelve un token: solo con él se puede seguir editándola. */
+app.post('/api/cotizaciones', limitador(60, 60 * 60e3), asincrono(async (req, res) => {
+  const cat = await catalogo(), b = req.body || {};
+  const patente = normPat(b.patente);
+  if (!PATENTE.test(patente)) return res.status(400).json({ error: 'Patente no válida' });
+  const estado = b.estado === 'ya_tiene_soap' ? 'ya_tiene_soap' : 'cotizado';
+  const vehiculo = leerVehiculo(cat, b.vehiculo);
+  if (estado === 'cotizado' && !vehiculo) return res.status(400).json({ error: 'Falta el tipo de vehículo' });
+  const precio = vehiculo ? precioServidor(cat, b.cotizador, vehiculo.tipo) : { ...precioServidor(cat, b.cotizador, cat.tarifas[0].id), base: 0, descuento: 0, total: 0, comisionMonto: 0 };
+  const now = Date.now(), id = nuevoId();
+  const venta = { ...precio, patente, vehiculo, estado, pasoMax: 1, propietario: null, waOptIn: false, consentimiento: false, folio: folioDe(now), token: token(), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: EVENTOS[estado] }], notas: [], ejemplo: false };
+  await store.guardar('ventas', id, venta);
+  res.status(201).json({ ...publica({ ...venta, id }, true), token: venta.token });
+}));
+
+/* Retomar una cotización desde otro dispositivo (el enlace lleva id y token). */
+app.get('/api/cotizaciones/:id', limitador(60, 15 * 60e3), asincrono(async (req, res) => {
+  const v = await store.obtener('ventas', String(req.params.id));
+  if (!v || !v.token || !igual(v.token, req.query.t || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
+  res.json(publica(v, true));
+}));
+
+/* Avanzar una cotización: cambiar el vehículo, dejar los datos o pagar (simulado). */
+app.put('/api/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req, res) => {
+  const v = await store.obtener('ventas', String(req.params.id));
+  if (!v || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
+  if (v.estado === 'pagado') return res.status(409).json({ error: 'Esta póliza ya está pagada.', venta: publica(v, true) });
+  const cat = await catalogo(), b = req.body || {}, now = Date.now();
+  const cambios = {}, historial = [...(v.historial || [])];
+  const evento = ev => { if (!historial.length || historial[historial.length - 1].ev !== ev) historial.push({ t: now, ev }); };
+  if (b.vehiculo) { const veh = leerVehiculo(cat, b.vehiculo); if (!veh) return res.status(400).json({ error: 'Vehículo no válido' }); cambios.vehiculo = veh; }
+  const veh = cambios.vehiculo || v.vehiculo;
+  if (veh) Object.assign(cambios, precioServidor(cat, b.cotizador || v.cotizador, veh.tipo));
+  if (b.propietario) {
+    const p = leerPropietario(b.propietario);
+    if (!p) return res.status(400).json({ error: 'Revisa tus datos' });
+    if (!b.consentimiento) return res.status(400).json({ error: 'Falta la autorización para emitir la póliza' });
+    Object.assign(cambios, { propietario: p, waOptIn: !!b.waOptIn, consentimiento: true, estado: 'datos', pasoMax: Math.max(v.pasoMax || 1, 2) });
+    evento(EVENTOS.datos);
+  }
+  if (b.paso === 3) { cambios.pasoMax = Math.max(v.pasoMax || 1, cambios.pasoMax || 1, 3); evento('Llegó a la pantalla de pago'); }
+  if (b.accion === 'pagar') {
+    if (!(cambios.propietario || v.propietario)) return res.status(400).json({ error: 'Faltan tus datos' });
+    Object.assign(cambios, { estado: 'pagado', pasoMax: 3, medioPago: ['webpay', 'transfer'].includes(b.medioPago) ? b.medioPago : 'webpay', poliza: 'BS-SOAP-' + String(now).slice(-8), pagadoEn: now });
+    evento(EVENTOS.pagado);
+  }
+  const nueva = { ...v, ...cambios, historial, actualizadoEn: now };
+  await store.guardar('ventas', v.id, nueva);
+  res.json(publica(nueva, true));
+}));
+
+/* ---------- CRM con contraseña ---------- */
+function firmar(payload) { const b = Buffer.from(JSON.stringify(payload)).toString('base64url'); return b + '.' + crypto.createHmac('sha256', SECRETO).update(b).digest('base64url'); }
+function leerSesion(req) {
+  const c = (req.headers.cookie || '').split(/;\s*/).find(x => x.startsWith('bs_sesion='));
+  if (!c) return null;
+  const [b, f] = c.slice(10).split('.');
+  if (!b || !f || !igual(f, crypto.createHmac('sha256', SECRETO).update(b).digest('base64url'))) return null;
+  try { const p = JSON.parse(Buffer.from(b, 'base64url').toString()); return p.exp > Date.now() ? p : null; } catch (e) { return null; }
+}
+const conSesion = (req, res, next) => leerSesion(req) ? next() : res.status(401).json({ error: 'Inicia sesión para entrar al CRM.' });
+const cookie = (valor, maxAge) => `bs_sesion=${valor}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${process.env.NODE_ENV === 'development' ? '' : '; Secure'}`;
+
+app.post('/api/login', limitador(10, 15 * 60e3), (req, res) => {
+  if (!CLAVE_CRM) return res.status(503).json({ error: 'Falta configurar la contraseña del CRM (variable CRM_PASSWORD en Hostinger).' });
+  if (!igual(String((req.body || {}).password || ''), CLAVE_CRM)) return res.status(401).json({ error: 'Contraseña incorrecta.' });
+  res.set('Set-Cookie', cookie(firmar({ exp: Date.now() + HORAS_SESION * 3600e3 }), HORAS_SESION * 3600));
+  res.json({ ok: true });
+});
+app.post('/api/logout', (req, res) => { res.set('Set-Cookie', cookie('', 0)); res.json({ ok: true }); });
+app.get('/api/crm/sesion', conSesion, (req, res) => res.json({ ok: true }));
+
+app.get('/api/crm/datos', conSesion, asincrono(async (req, res) => {
+  const [tarifas, listas, cotizadores, corredores, ventas, config] = await Promise.all(COLECCIONES.map(c => store.listar(c)));
+  ventas.sort((a, b) => (b.creadoEn || 0) - (a.creadoEn || 0));
+  res.set('Cache-Control', 'no-store');
+  res.json({ tarifas, listas, cotizadores, corredores, ventas: ventas.slice(0, 800), config: config.find(c => c.id === 'general') || { vigenciaHasta: '2027-03-31' } });
+}));
+
+const docValido = (col, id) => COLECCIONES.includes(col) && /^[A-Za-z0-9_-]{1,120}$/.test(id) && (col !== 'config' || id === 'general');
+app.put('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+  const { col, id } = req.params, data = (req.body || {}).data;
+  if (!docValido(col, id) || !data || typeof data !== 'object') return res.status(400).json({ error: 'Documento no válido' });
+  await store.guardar(col, id, data);
+  if (col !== 'ventas') invalidar();
+  res.json({ ok: true });
+}));
+app.patch('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+  const { col, id } = req.params, data = (req.body || {}).data;
+  if (!docValido(col, id) || !data || typeof data !== 'object') return res.status(400).json({ error: 'Documento no válido' });
+  const actual = await store.obtener(col, id);
+  if (!actual) return res.status(404).json({ error: 'No existe' });
+  const nuevo = { ...actual, ...data };
+  if (col === 'ventas' && data.estado === 'pagado' && !actual.pagadoEn) nuevo.pagadoEn = Date.now();
+  await store.guardar(col, id, nuevo);
+  if (col !== 'ventas') invalidar();
+  res.json({ ok: true });
+}));
+app.delete('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+  const { col, id } = req.params;
+  if (!docValido(col, id)) return res.status(400).json({ error: 'Documento no válido' });
+  await store.borrar(col, id);
+  if (col !== 'ventas') invalidar();
+  res.json({ ok: true });
+}));
+
+/* ---------- Página ---------- */
+app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /\n'));
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', index: 'index.html' }));
+app.use('/api', (req, res) => res.status(404).json({ error: 'No existe' }));
+app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Error del servidor' }); });
+
+/* ---------- Arranque: crea la tabla y, si está vacía, carga los datos de ejemplo ---------- */
+async function sembrar() {
+  if (process.env.SEED_EJEMPLOS === '0' || (await store.contar()) > 0) return;
+  const s = require('./lib/semilla.json');
+  for (const col of COLECCIONES) for (const d of s[col] || []) {
+    const { id, ...data } = d;
+    if (col === 'ventas') data.token = token();
+    await store.guardar(col, id, data);
+  }
+  console.log('Datos de ejemplo cargados.');
+}
+store.iniciar().then(sembrar).then(() => {
+  app.listen(PORT, () => console.log(`Bolívar Seguros en el puerto ${PORT} (almacén: ${store.tipo})`));
+}).catch(e => { console.error('No se pudo iniciar', e); process.exit(1); });

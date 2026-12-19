@@ -1,0 +1,22 @@
+{
+  "name": "bolivar-seguros",
+  "version": "0.1.0",
+  "description": "Cotizador SOAP y CRM de una aseguradora ficticia (prototipo)",
+  "main": "server.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development CRM_PASSWORD=demo-local node server.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3",
+    "mysql2": "^3.27.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

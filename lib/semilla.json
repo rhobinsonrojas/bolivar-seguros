@@ -1,0 +1,2043 @@
+{
+ "listas": [
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "creadoEn": 1797500000000,
+   "descripcion": "5% sobre la general en particulares, motos y vehículos de trabajo",
+   "nombre": "Corredores 2027",
+   "precios": {
+    "auto": 8910,
+    "camion": 23090,
+    "camioneta": 9440,
+    "furgon": 12590,
+    "jeep": 9440,
+    "moto": 31490,
+    "sw": 8910
+   },
+   "id": "corredores-2027"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "creadoEn": 1797510000000,
+   "descripcion": "Taxis, colectivos y minibuses con precio de flota",
+   "nombre": "Flotas de pasajeros",
+   "precios": {
+    "colectivo": 45990,
+    "minibus": 39990,
+    "taxi": 41990
+   },
+   "id": "flotas-pasajeros"
+  }
+ ],
+ "corredores": [
+  {
+   "activo": false,
+   "actualizadoEn": 1797638200000,
+   "bono": {
+    "activo": false,
+    "min": 0,
+    "pct": 0
+   },
+   "comision": {
+    "modo": "pct",
+    "valor": 9
+   },
+   "comisionPct": 9,
+   "comisionTipos": {},
+   "creadoEn": 1789860970000,
+   "email": "contacto@andespyme.example",
+   "listaId": "",
+   "nombre": "Andes Pyme Corredores",
+   "rut": "76.990.221-K",
+   "id": "andes-pyme"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bono": {
+    "activo": true,
+    "min": 5,
+    "pct": 1
+   },
+   "comision": {
+    "modo": "fijo",
+    "valor": 3500
+   },
+   "comisionPct": 0,
+   "comisionTipos": {},
+   "creadoEn": 1794612970000,
+   "email": "hola@lumen.example",
+   "listaId": "flotas-pasajeros",
+   "nombre": "Lumen Corredores",
+   "rut": "77.210.984-9",
+   "id": "lumen-corredores"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bono": {
+    "activo": true,
+    "min": 5,
+    "pct": 2
+   },
+   "comision": {
+    "modo": "pct",
+    "valor": 12
+   },
+   "comisionPct": 12,
+   "comisionTipos": {
+    "camion": {
+     "modo": "fijo",
+     "valor": 3000
+    },
+    "moto": {
+     "modo": "fijo",
+     "valor": 2500
+    }
+   },
+   "creadoEn": 1794180970000,
+   "email": "ventas@rutanorte.example",
+   "listaId": "corredores-2027",
+   "nombre": "Corredora Ruta Norte",
+   "rut": "76.345.120-8",
+   "id": "ruta-norte"
+  }
+ ],
+ "cotizadores": [
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bienvenida": "Precio especial para afiliados de la Cooperativa Austral",
+   "canal": "convenio",
+   "codigo": "cooperativa-austral",
+   "comision": {
+    "modo": "pct",
+    "valor": 8
+   },
+   "comisionModo": "propia",
+   "comisionPct": 8,
+   "comisionTipos": {},
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "creadoEn": 1795044970000,
+   "descuentoPct": 10,
+   "desde": "",
+   "hasta": "",
+   "listaId": "",
+   "nombre": "Convenio Cooperativa Austral",
+   "precioModo": "general",
+   "preciosPropios": {},
+   "tipos": [],
+   "id": "cooperativa-austral"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bienvenida": "Precio especial de fin de año",
+   "canal": "directo",
+   "codigo": "fin-de-ano-2026",
+   "comision": null,
+   "comisionModo": "corredor",
+   "comisionPct": 0,
+   "comisionTipos": {},
+   "convenio": "",
+   "corredorId": "",
+   "creadoEn": 1797300000000,
+   "descuentoPct": 0,
+   "desde": "2026-12-15",
+   "hasta": "2027-01-15",
+   "listaId": "",
+   "nombre": "Campaña Fin de Año 2026",
+   "precioModo": "propios",
+   "preciosPropios": {
+    "auto": 7990,
+    "camioneta": 8490,
+    "jeep": 8490,
+    "sw": 7990
+   },
+   "tipos": [],
+   "id": "fin-de-ano-2026"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bienvenida": "Renueva tu SOAP con Ruta Norte antes del 31 de marzo",
+   "canal": "corredor",
+   "codigo": "renovacion-marzo-ruta-norte",
+   "comision": {
+    "modo": "fijo",
+    "valor": 1200
+   },
+   "comisionModo": "propia",
+   "comisionPct": 0,
+   "comisionTipos": {
+    "camioneta": {
+     "modo": "fijo",
+     "valor": 1500
+    }
+   },
+   "convenio": "",
+   "corredorId": "ruta-norte",
+   "creadoEn": 1797400000000,
+   "descuentoPct": 0,
+   "desde": "2027-02-15",
+   "hasta": "2027-03-31",
+   "listaId": "",
+   "nombre": "Renovación Marzo 2027 · Ruta Norte",
+   "precioModo": "propios",
+   "preciosPropios": {
+    "auto": 8490,
+    "camioneta": 8990,
+    "sw": 8490
+   },
+   "tipos": [],
+   "id": "renovacion-marzo-ruta-norte"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bienvenida": "Te atiende Corredora Ruta Norte",
+   "canal": "corredor",
+   "codigo": "ruta-norte",
+   "comision": null,
+   "comisionModo": "corredor",
+   "comisionPct": 0,
+   "comisionTipos": {},
+   "convenio": "",
+   "corredorId": "ruta-norte",
+   "creadoEn": 1795044970000,
+   "descuentoPct": 0,
+   "desde": "",
+   "hasta": "",
+   "listaId": "",
+   "nombre": "Corredora Ruta Norte",
+   "precioModo": "corredor",
+   "preciosPropios": {},
+   "tipos": [],
+   "id": "ruta-norte"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bienvenida": "SOAP para taxis y colectivos con precio de flota y 5% de descuento sindical",
+   "canal": "convenio",
+   "codigo": "taxis-del-sur",
+   "comision": null,
+   "comisionModo": "corredor",
+   "comisionPct": 0,
+   "comisionTipos": {},
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "creadoEn": 1795044970000,
+   "descuentoPct": 5,
+   "desde": "",
+   "hasta": "",
+   "listaId": "flotas-pasajeros",
+   "nombre": "Convenio Sindicato Taxis del Sur",
+   "precioModo": "lista",
+   "preciosPropios": {},
+   "tipos": [
+    "taxi",
+    "colectivo"
+   ],
+   "id": "taxis-del-sur"
+  },
+  {
+   "activo": true,
+   "actualizadoEn": 1797638200000,
+   "bienvenida": "",
+   "canal": "directo",
+   "codigo": "web",
+   "comision": null,
+   "comisionModo": "corredor",
+   "comisionPct": 0,
+   "comisionTipos": {},
+   "convenio": "",
+   "corredorId": "",
+   "creadoEn": 1795044970000,
+   "descuentoPct": 0,
+   "desde": "",
+   "hasta": "",
+   "listaId": "",
+   "nombre": "Bolívar directo (web)",
+   "precioModo": "general",
+   "preciosPropios": {},
+   "tipos": [],
+   "id": "web"
+  }
+ ],
+ "ventas": [
+  {
+   "actualizadoEn": 1797623151819,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797622877819,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-AC4E7B",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797622877819
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797623066819
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797623113819
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797623151819
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797623151819,
+   "pasoMax": 3,
+   "patente": "TCDZ22",
+   "poliza": "BS-SOAP-23151819",
+   "propietario": {
+    "ap1": "González",
+    "ap2": "Pérez",
+    "celular": "+56937784483",
+    "email": "martina.gonzalez@ejemplo.cl",
+    "nombres": "Martina",
+    "rut": "15.135.241-3"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2012,
+    "fuente": "padron",
+    "marca": "Nissan",
+    "modelo": "Qashqai 2.0",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": false,
+   "id": "vex00"
+  },
+  {
+   "actualizadoEn": 1797630598899,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797630430899,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-1F8EB3",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797630430899
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797630502899
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797630550899
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797630598899
+    }
+   ],
+   "medioPago": "transfer",
+   "notas": [],
+   "pagadoEn": 1797630598899,
+   "pasoMax": 3,
+   "patente": "CFKC83",
+   "poliza": "BS-SOAP-30598899",
+   "propietario": {
+    "ap1": "Muñoz",
+    "ap2": "Rojas",
+    "celular": "+56983241552",
+    "email": "benjamin.munoz@ejemplo.cl",
+    "nombres": "Benjamín",
+    "rut": "18.823.754-1"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2012,
+    "fuente": "padron",
+    "marca": "Suzuki",
+    "modelo": "Baleno 1.4",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": true,
+   "id": "vex01"
+  },
+  {
+   "actualizadoEn": 1797629784532,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797629553532,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "datos",
+   "folio": "BS-122B7C",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797629553532
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797629757532
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797629784532
+    }
+   ],
+   "notas": [],
+   "pasoMax": 3,
+   "patente": "ZHFJ57",
+   "propietario": {
+    "ap1": "Díaz",
+    "ap2": "Soto",
+    "celular": "+56938427393",
+    "email": "sofia.diaz@ejemplo.cl",
+    "nombres": "Sofía",
+    "rut": "10.634.613-5"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2021,
+    "fuente": "padron",
+    "marca": "Hyundai",
+    "modelo": "Accent 1.6",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex02"
+  },
+  {
+   "actualizadoEn": 1797616142265,
+   "base": 8990,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": false,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797616142265,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "cotizado",
+   "folio": "BS-4587B9",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797616142265
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "WWSP41",
+   "propietario": null,
+   "total": 8990,
+   "vehiculo": {
+    "anio": 2023,
+    "fuente": "padron",
+    "marca": "Mitsubishi",
+    "modelo": "L200 2.4",
+    "motor": "",
+    "tipo": "camioneta",
+    "tipoNombre": "Camioneta"
+   },
+   "waOptIn": false,
+   "id": "vex03"
+  },
+  {
+   "actualizadoEn": 1797525852770,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797525628770,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-E06762",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797525628770
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797525718770
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797525803770
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797525852770
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797525852770,
+   "pasoMax": 3,
+   "patente": "YXRW46",
+   "poliza": "BS-SOAP-25852770",
+   "propietario": {
+    "ap1": "Sepúlveda",
+    "ap2": "Morales",
+    "celular": "+56939824854",
+    "email": "isidora.sepulveda@ejemplo.cl",
+    "nombres": "Isidora",
+    "rut": "19.216.636-5"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2018,
+    "fuente": "padron",
+    "marca": "MG",
+    "modelo": "ZS 1.5",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": false,
+   "id": "vex04"
+  },
+  {
+   "actualizadoEn": 1797135315987,
+   "base": 29990,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797135107987,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "datos",
+   "folio": "BS-998793",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797135107987
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797135315987
+    }
+   ],
+   "notas": [],
+   "pasoMax": 2,
+   "patente": "ZRR98",
+   "propietario": {
+    "ap1": "Torres",
+    "ap2": "Araya",
+    "celular": "+56996662562",
+    "email": "vicente.torres@ejemplo.cl",
+    "nombres": "Vicente",
+    "rut": "14.875.018-1"
+   },
+   "total": 29990,
+   "vehiculo": {
+    "anio": 2024,
+    "fuente": "manual",
+    "marca": "Honda",
+    "modelo": "CB190R",
+    "motor": "",
+    "tipo": "moto",
+    "tipoNombre": "Motocicleta"
+   },
+   "waOptIn": true,
+   "id": "vex05"
+  },
+  {
+   "actualizadoEn": 1797512136969,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": false,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797512136969,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "cotizado",
+   "folio": "BS-128909",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797512136969
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "XDCP92",
+   "propietario": null,
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2022,
+    "fuente": "manual",
+    "marca": "Hyundai",
+    "modelo": "Accent 1.6",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex06"
+  },
+  {
+   "actualizadoEn": 1797292929583,
+   "base": 8990,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797292655583,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-FD83DF",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797292655583
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797292841583
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797292868583
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797292929583
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797292929583,
+   "pasoMax": 3,
+   "patente": "SBWS31",
+   "poliza": "BS-SOAP-92929583",
+   "propietario": {
+    "ap1": "Espinoza",
+    "ap2": "Vera",
+    "celular": "+56945716331",
+    "email": "agustin.espinoza@ejemplo.cl",
+    "nombres": "Agustín",
+    "rut": "19.249.529-6"
+   },
+   "total": 8990,
+   "vehiculo": {
+    "anio": 2015,
+    "fuente": "padron",
+    "marca": "Jeep",
+    "modelo": "Renegade 1.8",
+    "motor": "",
+    "tipo": "jeep",
+    "tipoNombre": "Jeep o todo terreno"
+   },
+   "waOptIn": true,
+   "id": "vex07"
+  },
+  {
+   "actualizadoEn": 1797170701878,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797170441878,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "seguimiento",
+   "folio": "BS-B4AE96",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797170441878
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797170611878
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797170701878
+    },
+    {
+     "ev": "Estado cambiado a «En seguimiento» en el CRM",
+     "t": 1797174301878
+    }
+   ],
+   "notas": [
+    {
+     "t": 1797174301878,
+     "txt": "Le escribí por WhatsApp; dice que paga cuando le llegue el sueldo."
+    }
+   ],
+   "pasoMax": 3,
+   "patente": "DHWT80",
+   "propietario": {
+    "ap1": "Fuentes",
+    "ap2": "Núñez",
+    "celular": "+56948377915",
+    "email": "antonella.fuentes@ejemplo.cl",
+    "nombres": "Antonella",
+    "rut": "13.661.367-7"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2016,
+    "fuente": "manual",
+    "marca": "Suzuki",
+    "modelo": "Baleno 1.4",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex08"
+  },
+  {
+   "actualizadoEn": 1796835159278,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": false,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1796835159278,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "cotizado",
+   "folio": "BS-B8ACEE",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796835159278
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "KGDH29",
+   "propietario": null,
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2022,
+    "fuente": "padron",
+    "marca": "Chery",
+    "modelo": "Tiggo 2 Pro",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": false,
+   "id": "vex09"
+  },
+  {
+   "actualizadoEn": 1797605828097,
+   "base": 0,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": false,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797605828097,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "ya_tiene_soap",
+   "folio": "BS-A82601",
+   "historial": [
+    {
+     "ev": "Intentó cotizar una patente con SOAP vigente",
+     "t": 1797605828097
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "HLPB28",
+   "propietario": null,
+   "total": 0,
+   "vehiculo": {
+    "anio": 2020,
+    "fuente": "padron",
+    "marca": "Peugeot",
+    "modelo": "208 1.2",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex10"
+  },
+  {
+   "actualizadoEn": 1796919255335,
+   "base": 8490,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": true,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1796918942335,
+   "descuento": 849,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-B71A7F",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796918942335
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1796919103335
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1796919174335
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1796919255335
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1796919255335,
+   "pasoMax": 3,
+   "patente": "GYCW97",
+   "poliza": "BS-SOAP-19255335",
+   "propietario": {
+    "ap1": "Herrera",
+    "ap2": "Lagos",
+    "celular": "+56982664205",
+    "email": "joaquin.herrera@ejemplo.cl",
+    "nombres": "Joaquín",
+    "rut": "18.383.022-8"
+   },
+   "total": 7641,
+   "vehiculo": {
+    "anio": 2018,
+    "fuente": "padron",
+    "marca": "Hyundai",
+    "modelo": "Accent 1.6",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex11"
+  },
+  {
+   "actualizadoEn": 1797400863769,
+   "base": 8490,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": true,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1797400656769,
+   "descuento": 849,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-6D7B81",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797400656769
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797400716769
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797400755769
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797400863769
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797400863769,
+   "pasoMax": 3,
+   "patente": "WHFR86",
+   "poliza": "BS-SOAP-00863769",
+   "propietario": {
+    "ap1": "Vargas",
+    "ap2": "Pinto",
+    "celular": "+56943741157",
+    "email": "catalina.vargas@ejemplo.cl",
+    "nombres": "Catalina",
+    "rut": "9.882.072-8"
+   },
+   "total": 7641,
+   "vehiculo": {
+    "anio": 2020,
+    "fuente": "padron",
+    "marca": "Nissan",
+    "modelo": "Qashqai 2.0",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": false,
+   "id": "vex12"
+  },
+  {
+   "actualizadoEn": 1797539013966,
+   "base": 8990,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": true,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1797538888966,
+   "descuento": 899,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "datos",
+   "folio": "BS-AABD06",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797538888966
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797538979966
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797539013966
+    }
+   ],
+   "notas": [],
+   "pasoMax": 3,
+   "patente": "TGLS87",
+   "propietario": {
+    "ap1": "Castillo",
+    "ap2": "Figueroa",
+    "celular": "+56993639532",
+    "email": "lucas.castillo@ejemplo.cl",
+    "nombres": "Lucas",
+    "rut": "15.109.648-4"
+   },
+   "total": 8091,
+   "vehiculo": {
+    "anio": 2025,
+    "fuente": "manual",
+    "marca": "Toyota",
+    "modelo": "Hilux 2.4",
+    "motor": "",
+    "tipo": "camioneta",
+    "tipoNombre": "Camioneta"
+   },
+   "waOptIn": false,
+   "id": "vex13"
+  },
+  {
+   "actualizadoEn": 1797084212193,
+   "base": 8490,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": false,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1797084212193,
+   "descuento": 849,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "cotizado",
+   "folio": "BS-90EBE1",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797084212193
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "PDGF53",
+   "propietario": null,
+   "total": 7641,
+   "vehiculo": {
+    "anio": 2016,
+    "fuente": "manual",
+    "marca": "Suzuki",
+    "modelo": "Baleno 1.4",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex14"
+  },
+  {
+   "actualizadoEn": 1796667551708,
+   "base": 8490,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": true,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1796667235708,
+   "descuento": 849,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-B65D7C",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796667235708
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1796667430708
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1796667488708
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1796667551708
+    }
+   ],
+   "medioPago": "transfer",
+   "notas": [],
+   "pagadoEn": 1796667551708,
+   "pasoMax": 3,
+   "patente": "YBJY56",
+   "poliza": "BS-SOAP-67551708",
+   "propietario": {
+    "ap1": "Jara",
+    "ap2": "Olivares",
+    "celular": "+56933629581",
+    "email": "maximiliano.jara@ejemplo.cl",
+    "nombres": "Maximiliano",
+    "rut": "11.459.582-9"
+   },
+   "total": 7641,
+   "vehiculo": {
+    "anio": 2022,
+    "fuente": "padron",
+    "marca": "Nissan",
+    "modelo": "Qashqai 2.0",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": false,
+   "id": "vex15"
+  },
+  {
+   "actualizadoEn": 1797198523936,
+   "base": 11990,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": true,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1797198307936,
+   "descuento": 1199,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "perdido",
+   "folio": "BS-5DE260",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797198307936
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797198523936
+    },
+    {
+     "ev": "Estado cambiado a «Perdido» en el CRM",
+     "t": 1797205723936
+    }
+   ],
+   "notas": [
+    {
+     "t": 1797205723936,
+     "txt": "Ya lo compró en otra compañía."
+    }
+   ],
+   "pasoMax": 2,
+   "patente": "SKZZ74",
+   "propietario": {
+    "ap1": "Cortés",
+    "ap2": "Bravo",
+    "celular": "+56959936146",
+    "email": "amanda.cortes@ejemplo.cl",
+    "nombres": "Amanda",
+    "rut": "14.530.860-7"
+   },
+   "total": 10791,
+   "vehiculo": {
+    "anio": 2024,
+    "fuente": "padron",
+    "marca": "Peugeot",
+    "modelo": "Partner 1.6",
+    "motor": "",
+    "tipo": "furgon",
+    "tipoNombre": "Furgón"
+   },
+   "waOptIn": false,
+   "id": "vex16"
+  },
+  {
+   "actualizadoEn": 1796679634249,
+   "base": 8490,
+   "canal": "convenio",
+   "comisionPct": 8,
+   "consentimiento": true,
+   "convenio": "Afiliados Cooperativa Austral",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "cooperativa-austral",
+   "cotizadorNombre": "Convenio Cooperativa Austral",
+   "creadoEn": 1796679327249,
+   "descuento": 849,
+   "descuentoPct": 10,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-6EDE11",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796679327249
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1796679507249
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1796679560249
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1796679634249
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1796679634249,
+   "pasoMax": 3,
+   "patente": "JYXS13",
+   "poliza": "BS-SOAP-79634249",
+   "propietario": {
+    "ap1": "Navarro",
+    "ap2": "Salinas",
+    "celular": "+56967502921",
+    "email": "gaspar.navarro@ejemplo.cl",
+    "nombres": "Gaspar",
+    "rut": "9.468.706-3"
+   },
+   "total": 7641,
+   "vehiculo": {
+    "anio": 2015,
+    "fuente": "padron",
+    "marca": "Kia",
+    "modelo": "Rio 5 1.4",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex17"
+  },
+  {
+   "actualizadoEn": 1797527433030,
+   "base": 8990,
+   "canal": "corredor",
+   "comisionPct": 12,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "ruta-norte",
+   "cotizadorNombre": "Corredora Ruta Norte",
+   "creadoEn": 1797527142030,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-F77E8E",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797527142030
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797527324030
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797527388030
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797527433030
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797527433030,
+   "pasoMax": 3,
+   "patente": "KXJR36",
+   "poliza": "BS-SOAP-27433030",
+   "propietario": {
+    "ap1": "Ortiz",
+    "ap2": "Molina",
+    "celular": "+56930256129",
+    "email": "renata.ortiz@ejemplo.cl",
+    "nombres": "Renata",
+    "rut": "17.097.578-2"
+   },
+   "total": 8990,
+   "vehiculo": {
+    "anio": 2024,
+    "fuente": "padron",
+    "marca": "Toyota",
+    "modelo": "Hilux 2.4",
+    "motor": "",
+    "tipo": "camioneta",
+    "tipoNombre": "Camioneta"
+   },
+   "waOptIn": false,
+   "id": "vex18"
+  },
+  {
+   "actualizadoEn": 1796720908110,
+   "base": 8490,
+   "canal": "corredor",
+   "comisionPct": 12,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "ruta-norte",
+   "cotizadorNombre": "Corredora Ruta Norte",
+   "creadoEn": 1796720730110,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "datos",
+   "folio": "BS-E69FFE",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796720730110
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1796720908110
+    }
+   ],
+   "notas": [],
+   "pasoMax": 2,
+   "patente": "XHVR21",
+   "propietario": {
+    "ap1": "Gutiérrez",
+    "ap2": "Leiva",
+    "celular": "+56983128543",
+    "email": "diego.gutierrez@ejemplo.cl",
+    "nombres": "Diego",
+    "rut": "21.110.209-8"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2018,
+    "fuente": "padron",
+    "marca": "Kia",
+    "modelo": "Rio 5 1.4",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex19"
+  },
+  {
+   "actualizadoEn": 1797424335395,
+   "base": 8490,
+   "canal": "corredor",
+   "comisionPct": 12,
+   "consentimiento": false,
+   "convenio": "",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "ruta-norte",
+   "cotizadorNombre": "Corredora Ruta Norte",
+   "creadoEn": 1797424335395,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "cotizado",
+   "folio": "BS-D6CA23",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797424335395
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "BGWG88",
+   "propietario": null,
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2019,
+    "fuente": "padron",
+    "marca": "Nissan",
+    "modelo": "Qashqai 2.0",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": false,
+   "id": "vex20"
+  },
+  {
+   "actualizadoEn": 1797440724914,
+   "base": 11990,
+   "canal": "corredor",
+   "comisionPct": 12,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "ruta-norte",
+   "corredorNombre": "Corredora Ruta Norte",
+   "cotizador": "ruta-norte",
+   "cotizadorNombre": "Corredora Ruta Norte",
+   "creadoEn": 1797440527914,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-CDDE2A",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797440527914
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797440641914
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797440664914
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797440724914
+    }
+   ],
+   "medioPago": "transfer",
+   "notas": [],
+   "pagadoEn": 1797440724914,
+   "pasoMax": 3,
+   "patente": "BBFY27",
+   "poliza": "BS-SOAP-40724914",
+   "propietario": {
+    "ap1": "Álvarez",
+    "ap2": "Ríos",
+    "celular": "+56956146343",
+    "email": "martin.alvarez@ejemplo.cl",
+    "nombres": "Martín",
+    "rut": "16.278.114-6"
+   },
+   "total": 11990,
+   "vehiculo": {
+    "anio": 2016,
+    "fuente": "padron",
+    "marca": "Peugeot",
+    "modelo": "Partner 1.6",
+    "motor": "",
+    "tipo": "furgon",
+    "tipoNombre": "Furgón"
+   },
+   "waOptIn": true,
+   "id": "vex21"
+  },
+  {
+   "actualizadoEn": 1797245372167,
+   "base": 44990,
+   "canal": "convenio",
+   "comisionPct": 10,
+   "consentimiento": true,
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "corredorNombre": "Lumen Corredores",
+   "cotizador": "taxis-del-sur",
+   "cotizadorNombre": "Convenio Sindicato Taxis del Sur",
+   "creadoEn": 1797245089167,
+   "descuento": 6748,
+   "descuentoPct": 15,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-27B58F",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797245089167
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797245256167
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797245340167
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797245372167
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797245372167,
+   "pasoMax": 3,
+   "patente": "GCSW94",
+   "poliza": "BS-SOAP-45372167",
+   "propietario": {
+    "ap1": "Mendoza",
+    "ap2": "Henríquez",
+    "celular": "+56999358465",
+    "email": "paz.mendoza@ejemplo.cl",
+    "nombres": "Paz",
+    "rut": "18.786.968-4"
+   },
+   "total": 38242,
+   "vehiculo": {
+    "anio": 2014,
+    "fuente": "padron",
+    "marca": "Toyota",
+    "modelo": "Yaris 1.5",
+    "motor": "",
+    "tipo": "taxi",
+    "tipoNombre": "Taxi básico"
+   },
+   "waOptIn": false,
+   "id": "vex22"
+  },
+  {
+   "actualizadoEn": 1796727663245,
+   "base": 49990,
+   "canal": "convenio",
+   "comisionPct": 10,
+   "consentimiento": true,
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "corredorNombre": "Lumen Corredores",
+   "cotizador": "taxis-del-sur",
+   "cotizadorNombre": "Convenio Sindicato Taxis del Sur",
+   "creadoEn": 1796727391245,
+   "descuento": 7498,
+   "descuentoPct": 15,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-4C440D",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796727391245
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1796727593245
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1796727620245
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1796727663245
+    }
+   ],
+   "medioPago": "transfer",
+   "notas": [],
+   "pagadoEn": 1796727663245,
+   "pasoMax": 3,
+   "patente": "GHGX89",
+   "poliza": "BS-SOAP-27663245",
+   "propietario": {
+    "ap1": "Saavedra",
+    "ap2": "Garrido",
+    "celular": "+56946151306",
+    "email": "bruno.saavedra@ejemplo.cl",
+    "nombres": "Bruno",
+    "rut": "21.166.724-9"
+   },
+   "total": 42492,
+   "vehiculo": {
+    "anio": 2017,
+    "fuente": "manual",
+    "marca": "Toyota",
+    "modelo": "Corolla 1.8",
+    "motor": "",
+    "tipo": "colectivo",
+    "tipoNombre": "Taxi colectivo"
+   },
+   "waOptIn": false,
+   "id": "vex23"
+  },
+  {
+   "actualizadoEn": 1797554546049,
+   "base": 44990,
+   "canal": "convenio",
+   "comisionPct": 10,
+   "consentimiento": true,
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "corredorNombre": "Lumen Corredores",
+   "cotizador": "taxis-del-sur",
+   "cotizadorNombre": "Convenio Sindicato Taxis del Sur",
+   "creadoEn": 1797554394049,
+   "descuento": 6748,
+   "descuentoPct": 15,
+   "ejemplo": true,
+   "estado": "datos",
+   "folio": "BS-9753C1",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797554394049
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797554470049
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797554546049
+    }
+   ],
+   "notas": [],
+   "pasoMax": 3,
+   "patente": "LCFY67",
+   "propietario": {
+    "ap1": "Alarcón",
+    "ap2": "Vidal",
+    "celular": "+56933740078",
+    "email": "josefa.alarcon@ejemplo.cl",
+    "nombres": "Josefa",
+    "rut": "18.424.255-9"
+   },
+   "total": 38242,
+   "vehiculo": {
+    "anio": 2017,
+    "fuente": "padron",
+    "marca": "Hyundai",
+    "modelo": "Accent 1.4",
+    "motor": "",
+    "tipo": "taxi",
+    "tipoNombre": "Taxi básico"
+   },
+   "waOptIn": false,
+   "id": "vex24"
+  },
+  {
+   "actualizadoEn": 1797099890404,
+   "base": 49990,
+   "canal": "convenio",
+   "comisionPct": 10,
+   "consentimiento": false,
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "corredorNombre": "Lumen Corredores",
+   "cotizador": "taxis-del-sur",
+   "cotizadorNombre": "Convenio Sindicato Taxis del Sur",
+   "creadoEn": 1797099890404,
+   "descuento": 7498,
+   "descuentoPct": 15,
+   "ejemplo": true,
+   "estado": "cotizado",
+   "folio": "BS-8026E4",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797099890404
+    }
+   ],
+   "notas": [],
+   "pasoMax": 1,
+   "patente": "YKYL81",
+   "propietario": null,
+   "total": 42492,
+   "vehiculo": {
+    "anio": 2025,
+    "fuente": "manual",
+    "marca": "Nissan",
+    "modelo": "Sentra 1.6",
+    "motor": "",
+    "tipo": "colectivo",
+    "tipoNombre": "Taxi colectivo"
+   },
+   "waOptIn": false,
+   "id": "vex25"
+  },
+  {
+   "actualizadoEn": 1797462280078,
+   "base": 44990,
+   "canal": "convenio",
+   "comisionPct": 10,
+   "consentimiento": true,
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "corredorNombre": "Lumen Corredores",
+   "cotizador": "taxis-del-sur",
+   "cotizadorNombre": "Convenio Sindicato Taxis del Sur",
+   "creadoEn": 1797462106078,
+   "descuento": 6748,
+   "descuentoPct": 15,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-171FDE",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797462106078
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797462184078
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797462231078
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797462280078
+    }
+   ],
+   "medioPago": "transfer",
+   "notas": [],
+   "pagadoEn": 1797462280078,
+   "pasoMax": 3,
+   "patente": "TWRD95",
+   "poliza": "BS-SOAP-62280078",
+   "propietario": {
+    "ap1": "Cárdenas",
+    "ap2": "Parra",
+    "celular": "+56987490644",
+    "email": "antonia.cardenas@ejemplo.cl",
+    "nombres": "Antonia",
+    "rut": "13.037.248-1"
+   },
+   "total": 38242,
+   "vehiculo": {
+    "anio": 2022,
+    "fuente": "padron",
+    "marca": "Hyundai",
+    "modelo": "Accent 1.4",
+    "motor": "",
+    "tipo": "taxi",
+    "tipoNombre": "Taxi básico"
+   },
+   "waOptIn": false,
+   "id": "vex26"
+  },
+  {
+   "actualizadoEn": 1796880522545,
+   "base": 49990,
+   "canal": "convenio",
+   "comisionPct": 10,
+   "consentimiento": true,
+   "convenio": "Sindicato Taxis del Sur",
+   "corredorId": "lumen-corredores",
+   "corredorNombre": "Lumen Corredores",
+   "cotizador": "taxis-del-sur",
+   "cotizadorNombre": "Convenio Sindicato Taxis del Sur",
+   "creadoEn": 1796880279545,
+   "descuento": 7498,
+   "descuentoPct": 15,
+   "ejemplo": true,
+   "estado": "seguimiento",
+   "folio": "BS-6927F9",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1796880279545
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1796880440545
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1796880522545
+    },
+    {
+     "ev": "Estado cambiado a «En seguimiento» en el CRM",
+     "t": 1796884122545
+    }
+   ],
+   "notas": [
+    {
+     "t": 1796884122545,
+     "txt": "Le escribí por WhatsApp; dice que paga cuando le llegue el sueldo."
+    }
+   ],
+   "pasoMax": 3,
+   "patente": "GLGW38",
+   "propietario": {
+    "ap1": "Aguilera",
+    "ap2": "Bustos",
+    "celular": "+56942633303",
+    "email": "cristobal.aguilera@ejemplo.cl",
+    "nombres": "Cristóbal",
+    "rut": "21.527.246-K"
+   },
+   "total": 42492,
+   "vehiculo": {
+    "anio": 2014,
+    "fuente": "padron",
+    "marca": "Nissan",
+    "modelo": "Sentra 1.6",
+    "motor": "",
+    "tipo": "colectivo",
+    "tipoNombre": "Taxi colectivo"
+   },
+   "waOptIn": true,
+   "id": "vex27"
+  },
+  {
+   "actualizadoEn": 1797124026649,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797123819649,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "pagado",
+   "folio": "BS-ED4881",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797123819649
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797123972649
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797123994649
+    },
+    {
+     "ev": "Pagó y se emitió la póliza",
+     "t": 1797124026649
+    }
+   ],
+   "medioPago": "webpay",
+   "notas": [],
+   "pagadoEn": 1797124026649,
+   "pasoMax": 3,
+   "patente": "TRVJ55",
+   "poliza": "BS-SOAP-24026649",
+   "propietario": {
+    "ap1": "González",
+    "ap2": "Pérez",
+    "celular": "+56942374072",
+    "email": "martina.gonzalez@ejemplo.cl",
+    "nombres": "Martina",
+    "rut": "14.343.972-0"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2017,
+    "fuente": "manual",
+    "marca": "Peugeot",
+    "modelo": "208 1.2",
+    "motor": "",
+    "tipo": "auto",
+    "tipoNombre": "Automóvil"
+   },
+   "waOptIn": false,
+   "id": "vex28"
+  },
+  {
+   "actualizadoEn": 1797238913146,
+   "base": 8490,
+   "canal": "directo",
+   "comisionPct": 0,
+   "consentimiento": true,
+   "convenio": "",
+   "corredorId": "",
+   "corredorNombre": "",
+   "cotizador": "web",
+   "cotizadorNombre": "Bolívar directo (web)",
+   "creadoEn": 1797238759146,
+   "descuento": 0,
+   "descuentoPct": 0,
+   "ejemplo": true,
+   "estado": "datos",
+   "folio": "BS-C71EEA",
+   "historial": [
+    {
+     "ev": "Cotizó en la web",
+     "t": 1797238759146
+    },
+    {
+     "ev": "Dejó sus datos",
+     "t": 1797238888146
+    },
+    {
+     "ev": "Llegó a la pantalla de pago",
+     "t": 1797238913146
+    }
+   ],
+   "notas": [],
+   "pasoMax": 3,
+   "patente": "YDFK23",
+   "propietario": {
+    "ap1": "Muñoz",
+    "ap2": "Rojas",
+    "celular": "+56965643433",
+    "email": "benjamin.munoz@ejemplo.cl",
+    "nombres": "Benjamín",
+    "rut": "10.410.314-6"
+   },
+   "total": 8490,
+   "vehiculo": {
+    "anio": 2024,
+    "fuente": "padron",
+    "marca": "MG",
+    "modelo": "ZS 1.5",
+    "motor": "",
+    "tipo": "sw",
+    "tipoNombre": "Station wagon"
+   },
+   "waOptIn": true,
+   "id": "vex29"
+  }
+ ],
+ "tarifas": [
+  {
+   "id": "auto",
+   "nombre": "Automóvil",
+   "grupo": "Particulares",
+   "precio": 8490,
+   "orden": 1,
+   "activo": true
+  },
+  {
+   "id": "sw",
+   "nombre": "Station wagon",
+   "grupo": "Particulares",
+   "precio": 8490,
+   "orden": 2,
+   "activo": true
+  },
+  {
+   "id": "jeep",
+   "nombre": "Jeep o todo terreno",
+   "grupo": "Particulares",
+   "precio": 8990,
+   "orden": 3,
+   "activo": true
+  },
+  {
+   "id": "camioneta",
+   "nombre": "Camioneta",
+   "grupo": "Particulares",
+   "precio": 8990,
+   "orden": 4,
+   "activo": true
+  },
+  {
+   "id": "moto",
+   "nombre": "Motocicleta",
+   "grupo": "Motos",
+   "precio": 29990,
+   "orden": 5,
+   "activo": true
+  },
+  {
+   "id": "cuatri",
+   "nombre": "Cuatrimoto",
+   "grupo": "Motos",
+   "precio": 24990,
+   "orden": 6,
+   "activo": true
+  },
+  {
+   "id": "furgon",
+   "nombre": "Furgón",
+   "grupo": "Trabajo",
+   "precio": 11990,
+   "orden": 7,
+   "activo": true
+  },
+  {
+   "id": "camion",
+   "nombre": "Camión",
+   "grupo": "Trabajo",
+   "precio": 21990,
+   "orden": 8,
+   "activo": true
+  },
+  {
+   "id": "taxi",
+   "nombre": "Taxi básico",
+   "grupo": "Transporte de pasajeros",
+   "precio": 44990,
+   "orden": 9,
+   "activo": true
+  },
+  {
+   "id": "colectivo",
+   "nombre": "Taxi colectivo",
+   "grupo": "Transporte de pasajeros",
+   "precio": 49990,
+   "orden": 10,
+   "activo": true
+  },
+  {
+   "id": "minibus",
+   "nombre": "Minibús",
+   "grupo": "Transporte de pasajeros",
+   "precio": 42990,
+   "orden": 11,
+   "activo": true
+  },
+  {
+   "id": "remolque",
+   "nombre": "Remolque o carro de arrastre",
+   "grupo": "Otros",
+   "precio": 4990,
+   "orden": 12,
+   "activo": true
+  },
+  {
+   "id": "maquinaria",
+   "nombre": "Maquinaria o tractor",
+   "grupo": "Otros",
+   "precio": 9990,
+   "orden": 13,
+   "activo": true
+  }
+ ],
+ "config": [
+  {
+   "id": "general",
+   "vigenciaHasta": "2027-03-31"
+  }
+ ]
+}
