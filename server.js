@@ -53,7 +53,7 @@ function campanaVigente(cat, codigo) {
 /* El precio y la comisión siempre los calcula el servidor. */
 function precioServidor(cat, codigo, tipoId) {
   const cot = campanaVigente(cat, codigo);
-  const permitido = !cot.tipos || !cot.tipos.length || cot.tipos.includes(tipoId);
+  const permitido = cat.motor.vendible(cot, tipoId);
   const c = permitido ? cot : (cat.cotizadores.find(x => x.codigo === 'web') || WEB);
   const q = cat.motor.cotizar(c, tipoId);
   if (!q) return null;
@@ -119,10 +119,10 @@ app.get('/api/catalogo', asincrono(async (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json({
     tarifas: cat.tarifas,
-    listas: cat.listas.filter(l => l.activo !== false).map(l => ({ id: l.id, nombre: l.nombre, activo: l.activo, precios: l.precios || {} })),
+    listas: cat.listas.filter(l => l.activo !== false).map(l => ({ id: l.id, nombre: l.nombre, activo: l.activo, precios: l.precios || {}, tiposOff: l.tiposOff || [] })),
     cotizadores: cat.cotizadores.map(c => ({ id: c.id, codigo: c.codigo, nombre: c.nombre, canal: c.canal, convenio: c.convenio || '', corredorId: c.corredorId || '', bienvenida: c.bienvenida || '', desde: c.desde || '', hasta: c.hasta || '', precioModo: c.precioModo || 'corredor', listaId: c.listaId || '', preciosPropios: c.preciosPropios || {}, descuentoPct: c.descuentoPct || 0, tipos: c.tipos || [], activo: c.activo !== false })),
-    corredores: cat.corredores.map(r => ({ id: r.id, nombre: r.nombre, listaId: r.listaId || '', activo: r.activo !== false })),
-    config: { vigenciaHasta: cat.config.vigenciaHasta }
+    corredores: cat.corredores.map(r => ({ id: r.id, nombre: r.nombre, listaId: r.listaId || '', tiposOff: r.tiposOff || [], activo: r.activo !== false })),
+    config: { vigenciaHasta: cat.config.vigenciaHasta, uf: Number(cat.config.uf) || 41598 }
   });
 }));
 

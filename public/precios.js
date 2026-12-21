@@ -49,8 +49,20 @@
       const regla = comisionRegla(c, tipoId), com = comisionMonto(regla, total);
       return { ...pb, pct, desc, total, regla, com, neto: total - com };
     }
+    /* ¿Se puede vender este tipo en esta campaña? Lo apaga la lista general (para todos),
+       la campaña, el corredor o la lista que usa la campaña o el corredor. */
+    function vendible(c, tipoId) {
+      const t = tarifa(tipoId); if (!t || t.activo === false) return false;
+      if (c.tipos && c.tipos.length && !c.tipos.includes(tipoId)) return false;
+      const cor = corById(c.corredorId); if (cor && (cor.tiposOff || []).includes(tipoId)) return false;
+      const ids = [];
+      if (precioModo(c) === 'lista' && c.listaId) ids.push(c.listaId);
+      if (cor && cor.listaId && precioModo(c) !== 'general' && precioModo(c) !== 'lista') ids.push(cor.listaId);
+      for (const id of ids) { const l = listaById(id); if (l && l.activo !== false && (l.tiposOff || []).includes(tipoId)) return false; }
+      return true;
+    }
     const comDeVenta = v => v.comisionMonto != null ? (Number(v.comisionMonto) || 0) : Math.round((v.total || 0) * (Number(v.comisionPct) || 0) / 100);
-    return { estadoCamp, precioModo, fuentesPrecio, precioBase, reglaBase, comisionModo, reglaTipo, nReglas, comisionRegla, comisionMonto, reglaTxt, cotizar, comDeVenta };
+    return { vendible, estadoCamp, precioModo, fuentesPrecio, precioBase, reglaBase, comisionModo, reglaTipo, nReglas, comisionRegla, comisionMonto, reglaTxt, cotizar, comDeVenta };
   }
 
   /* ---------- Seguro de auto y miniflotas (tarifas ilustrativas de la demo) ----------
@@ -166,5 +178,7 @@
     const dg = descV(f.descGestion), descG = Math.round((bruto - desc) * dg / 100), anual = bruto - desc - descG;
     return { items, plan: planFlota, deducible: ded, rc: Number(f.rc) || 1000, bruto, descuentoPct: pct, descuento: desc, descGestionPct: dg, descGestion: descG, anual, mensual: r10(anual / 12), rango: [r10(anual * 0.85 / 12), r10(anual * 1.15 / 12)] };
   }
-  return { crear, clp, hoyISO, intv, pctv, r10, pctTxt, decTxt, AUTO, FLOTA, GESTION, valorReferencial, cotizarAuto, cotizarFlota };
+  /* Montos en UF con el valor de la UF que se configura en el CRM. */
+  const ufTxt = (n, uf) => 'UF ' + ((Number(n) || 0) / (Number(uf) || 41598)).toLocaleString('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return { ufTxt, crear, clp, hoyISO, intv, pctv, r10, pctTxt, decTxt, AUTO, FLOTA, GESTION, valorReferencial, cotizarAuto, cotizarFlota };
 });

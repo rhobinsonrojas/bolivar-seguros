@@ -803,7 +803,74 @@ table.t td.r,table.t th.r{text-align:right}
 .cc .meta{font-size:14px;color:var(--mut);margin:0 0 12px}
 .cc dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .cc dt{font-size:12px;color:var(--mut)}.cc dd{margin:0;font:600 16px "IBM Plex Sans",system-ui,sans-serif}
-.cc .acts{display:flex;flex-wrap:wrap;gap:8px}
+.cc .acts{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:6px;margin-top:14px}
+.cc .acts .btn{padding:0 6px;white-space:nowrap;min-width:0}
+.cards{align-items:stretch}
+.cc{display:flex;flex-direction:column;min-width:0}
+.cc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cc .cn{font-size:12px;color:var(--mut);white-space:nowrap}
+.cc h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;line-height:1.25;margin:10px 0 4px}
+.cc .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 8px}
+.cc .lnk{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);background:var(--alu);border-radius:6px;padding:6px 10px;margin:0 0 12px}
+.cc .lnk .num{color:var(--brand);font-weight:600}
+.cc ul.cl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.cc dl{border-top:1px solid var(--line);padding-top:12px;margin:auto 0 0}
+.cc dd small.uf{font-size:12px}
+.uf{display:block;font:500 12px "IBM Plex Sans",system-ui,sans-serif;color:var(--mut);margin-top:2px;letter-spacing:0}
+.price .uf{font-size:15px;margin-top:4px}
+.kpi .uf{font-size:13px;margin-top:4px}
+.planes .plan .ufl{display:block;font:500 13px "IBM Plex Sans",system-ui,sans-serif;color:var(--mut);margin:-2px 0 6px}
+.side .grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:14px 12px 2px;font-weight:600}
+@media(max-width:860px){.side .grp{display:none}}
+.segs{display:flex;gap:8px;flex-wrap:wrap}
+.anh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.anh h3{margin:0;font-size:18px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin:0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.an{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.an h3{font-size:16px;margin:0 0 12px}
+.ar{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) 132px;gap:10px;align-items:center;font-size:14px;margin-bottom:9px}
+.ar .k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar .t{height:22px;border-radius:5px;background:var(--alu);position:relative;overflow:hidden}
+.ar .t i{position:absolute;left:0;top:0;bottom:0;background:#b9dcef;border-radius:5px}
+.ar .t i.w{background:var(--brand)}
+.ar .n{text-align:right;font:500 13px "IBM Plex Sans",system-ui,sans-serif}
+.ar .n small{display:block;color:var(--mut);font-size:11px;white-space:nowrap}
+.ajustes{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-bottom:16px}
+.ajustes .fld{margin:0}.ajustes .inp{width:auto;min-width:170px}
+.ajustes .hint{margin:0 0 10px;flex:1 1 260px}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:stretch}
+.lc{display:flex;flex-direction:column;min-width:0}
+.lc.gen{border-top:4px solid var(--brand)}
+.lc.dirty{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.lc .lh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.lc h3{font-size:17px;margin:8px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc .meta{font-size:13px;color:var(--mut);margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc .lsum{font-size:13px;color:var(--mut);margin:8px 0 6px}
+.lc table{width:100%;border-collapse:collapse;font-size:14px}
+.lc th{font-size:12px;color:var(--mut);font-weight:500;text-align:left;padding:4px}
+.lc th.r,.lc td.r{text-align:right}.lc th.c,.lc td.c{text-align:center;width:56px}
+.lc td{padding:6px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.lc td.tn small{display:block;color:var(--mut);font-size:12px}
+.lc td .inp{width:110px;min-height:36px;text-align:right;padding:4px 8px;display:inline-block}
+.lc td .uf{font-size:11px}
+.lc tr.off td.tn{color:var(--mut);text-decoration:line-through}
+.lc tr.off .inp{opacity:.5}
+.lc .lf{margin-top:auto;padding-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line)}
+.lc .lf .st{font-size:13px;color:var(--mut)}
+.lc.dirty .lf .st{color:var(--brand);font-weight:600}
+.sw{position:relative;display:inline-block;width:38px;height:22px;vertical-align:middle}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;background:#c9d3dd;border-radius:22px;transition:.15s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}
+.sw input:checked+i{background:var(--brand)}
+.sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--brand);outline-offset:2px}
+.sw input:disabled+i{opacity:.4}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer}
+.tchip input{accent-color:var(--brand);width:16px;height:16px;margin:0}
+.tchip:has(input:not(:checked)){color:var(--mut);background:var(--alu);text-decoration:line-through}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .recup li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .recup{list-style:none;margin:0;padding:0}
@@ -825,12 +892,17 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="crm" id="crmApp" hidden>
     <nav class="side" aria-label="Secciones del CRM" role="tablist">
       <div class="logo"><i aria-hidden="true"></i>Bolívar <span>CRM</span></div>
-      <button class="tab" role="tab" data-t="resumen" aria-selected="true">Resumen</button>
-      <button class="tab" role="tab" data-t="ventas" aria-selected="false">Ventas <span class="cnt" id="cntVentas"></span></button>
+      <button class="tab" role="tab" data-t="resumen" aria-selected="true">Panel comercial</button>
+      <div class="grp">SOAP</div>
+      <button class="tab" role="tab" data-t="ventas" aria-selected="false">Ventas SOAP <span class="cnt" id="cntVentas"></span></button>
       <button class="tab" role="tab" data-t="cotizadores" aria-selected="false">Campañas <span class="cnt" id="cntCot"></span></button>
-      <button class="tab" role="tab" data-t="corredores" aria-selected="false">Corredores <span class="cnt" id="cntCor"></span></button>
       <button class="tab" role="tab" data-t="precios" aria-selected="false">Listas de precios <span class="cnt" id="cntListas"></span></button>
-      <button class="tab" role="tab" data-t="leads" aria-selected="false">Auto y flotas <span class="cnt" id="cntLeads"></span></button>
+      <div class="grp">Seguro de auto</div>
+      <button class="tab" role="tab" data-t="lauto" aria-selected="false">Cotizaciones de auto <span class="cnt" id="cntAuto"></span></button>
+      <div class="grp">Miniflotas</div>
+      <button class="tab" role="tab" data-t="lflota" aria-selected="false">Cotizaciones de flotas <span class="cnt" id="cntFlota"></span></button>
+      <div class="grp" id="grpRed">Red comercial</div>
+      <button class="tab" role="tab" data-t="corredores" aria-selected="false">Corredores <span class="cnt" id="cntCor"></span></button>
       <div class="quien" id="crmQuien"></div>
       <div class="mode" id="modeTxt">Conectando…</div>
       <a class="tab" href="#inicio" id="navCot" style="color:var(--mut);text-decoration:none">Ver el sitio</a>
@@ -839,14 +911,18 @@ table.t td.r,table.t th.r{text-align:right}
     <div>
       <!-- Resumen -->
       <section class="pane" id="t-resumen">
-        <div class="ph"><div><h2 id="resTitle">Resumen de ventas SOAP</h2><p id="resSub">Cotizaciones, ventas y canales del período.</p></div>
-          <div class="seg" role="group" aria-label="Período"><button data-d="1" aria-pressed="false">Hoy</button><button data-d="7" aria-pressed="true">7 días</button><button data-d="30" aria-pressed="false">30 días</button><button data-d="0" aria-pressed="false">Todo</button></div></div>
+        <div class="ph"><div><h2 id="resTitle">Panel comercial</h2><p id="resSub">Cotizaciones, ventas y canales del período.</p></div>
+          <div class="segs">
+            <div class="seg" id="prodSeg" role="group" aria-label="Producto"><button data-p="soap" aria-pressed="true">SOAP</button><button data-p="auto" aria-pressed="false">Auto</button><button data-p="flota" aria-pressed="false">Miniflotas</button></div>
+            <div class="seg" role="group" aria-label="Período"><button data-d="1" aria-pressed="false">Hoy</button><button data-d="7" aria-pressed="true">7 días</button><button data-d="30" aria-pressed="false">30 días</button><button data-d="0" aria-pressed="false">Todo</button></div>
+          </div></div>
         <div class="kpis" id="kpis"></div>
         <div class="g2">
-          <div class="box"><h3>Embudo del cotizador</h3><div id="funnel"></div></div>
-          <div class="box"><h3>Ventas por canal</h3><div id="byCanal"></div></div>
+          <div class="box"><h3 id="funTit">Embudo</h3><div id="funnel"></div></div>
+          <div class="box"><h3 id="recTit">Para recuperar</h3><ul class="recup" id="recup"></ul></div>
         </div>
-        <div class="box"><h3>Para recuperar: dejaron datos y no pagaron</h3><ul class="recup" id="recup"></ul></div>
+        <div class="anh"><h3>Qué se cotiza y qué se vende</h3><p class="lg" id="anLeg"></p></div>
+        <div class="an" id="anal"></div>
       </section>
 
       <!-- Ventas -->
@@ -882,26 +958,32 @@ table.t td.r,table.t th.r{text-align:right}
 
       <!-- Listas de precios -->
       <section class="pane" id="t-precios" hidden>
-        <div class="ph"><div><h2>Listas de precios</h2><p>La lista general es la base. En las demás escribe solo los precios que cambian: lo que quede en blanco usa el precio general. Asigna cada lista a un corredor o a una campaña.</p></div>
-          <div class="actions" style="margin:0"><button class="btn ghost" type="button" id="newLista">Nueva lista</button><button class="btn ghost" type="button" id="discPrecios" hidden>Descartar cambios</button><button class="btn acc" type="button" id="savePrecios">Guardar cambios</button></div></div>
-        <div class="box" style="margin-bottom:16px;display:flex;flex-wrap:wrap;gap:16px;align-items:end">
-          <div class="fld" style="margin:0"><label for="vigHasta">Vigencia de las pólizas hasta</label><input class="inp" type="date" id="vigHasta" style="width:auto"></div>
-          <p class="hint" style="margin:0 0 12px;max-width:60ch" id="precNote"></p>
+        <div class="ph"><div><h2>Listas de precios</h2><p>Una tarjeta por lista. La general es la base de todo; en las demás escribe solo los precios que cambian y apaga los tipos que esa lista no vende. Cada cambio afecta solo a los corredores y campañas que usan esa lista.</p></div>
+          <div class="actions" style="margin:0"><button class="btn acc" type="button" id="newLista">Nueva lista</button></div></div>
+        <div class="box ajustes">
+          <div class="fld"><label for="vigHasta">Vigencia de las pólizas hasta</label><input class="inp" type="date" id="vigHasta"></div>
+          <div class="fld"><label for="ufVal">Valor de la UF ($)</label><input class="inp num" id="ufVal" inputmode="decimal"></div>
+          <button class="btn ghost" type="button" id="saveAjustes">Guardar</button>
+          <p class="hint" id="precNote"></p>
         </div>
-        <div class="scroll"><table class="t mx static"><thead id="prech"></thead><tbody id="prectb"></tbody></table></div>
-        <p class="hint" style="margin-top:10px">El precio que paga el cliente sale en este orden: precios propios de la campaña, la lista que eligió la campaña, la lista de su corredor y, al final, la lista general. Después se aplica el descuento de la campaña.</p>
+        <div class="filters">
+          <input class="inp" id="lBus" type="search" placeholder="Buscar lista o corredor" aria-label="Buscar lista o corredor">
+          <select class="inp" id="lFil" aria-label="Filtrar listas"><option value="">Todas las listas</option><option value="uso">En uso</option><option value="sin">Sin asignar</option><option value="inactiva">Inactivas</option></select>
+        </div>
+        <div class="lcards" id="lCards"></div>
+        <p class="hint" style="margin-top:12px">El precio que paga el cliente sale en este orden: precios propios de la campaña, la lista que eligió la campaña, la lista de su corredor y, al final, la lista general. Después se aplica el descuento de la campaña. Un tipo apagado en la lista general no se vende en ninguna parte; apagado en otra lista, solo deja de venderse donde se usa esa lista.</p>
       </section>
 
       <!-- Auto y flotas -->
       <section class="pane" id="t-leads" hidden>
-        <div class="ph"><div><h2>Auto y miniflotas</h2><p>Cotizaciones hechas en el sitio o por el equipo. Toca una para continuarla: cambia el plan o el deducible, aplica un descuento y envíasela al cliente.</p></div><div class="actions" style="margin:0"><a class="btn acc sm" href="#auto">Cotizar auto para un cliente</a><a class="btn ghost sm" href="#flotas">Cotizar flota</a></div></div>
+        <div class="ph"><div><h2 id="leadsTit">Cotizaciones de auto</h2><p>Hechas en el sitio o por el equipo. Toca una para continuarla: cambia el plan o el deducible, aplica un descuento y envíasela al cliente.</p></div><div class="actions" style="margin:0"><a class="btn acc sm" href="#auto" id="leadsNew">Cotizar auto para un cliente</a></div></div>
         <div class="kpis" id="lKpis"></div>
         <div class="filters">
           <input class="inp" id="lq" type="search" placeholder="Buscar por patente, nombre, empresa o folio" aria-label="Buscar">
-          <select class="inp" id="lp" aria-label="Producto"><option value="">Auto y flotas</option><option value="auto">Seguro de auto</option><option value="flota">Miniflotas</option></select>
+          <select class="inp" id="lp" aria-label="Producto" hidden><option value="auto">Seguro de auto</option><option value="flota">Miniflotas</option></select>
           <select class="inp" id="le" aria-label="Estado"><option value="">Todos los estados</option></select>
         </div>
-        <div class="scroll"><table class="t"><thead><tr><th>Folio</th><th>Fecha</th><th>Producto</th><th>Cliente</th><th>Detalle</th><th>Origen</th><th class="r">Al mes</th><th>Estado</th></tr></thead><tbody id="ltb"></tbody></table></div>
+        <div class="scroll"><table class="t"><thead><tr><th>Folio</th><th>Fecha</th><th>Producto</th><th>Cliente</th><th>Detalle</th><th>Origen</th><th class="r">Prima al mes</th><th>Estado</th></tr></thead><tbody id="ltb"></tbody></table></div>
       </section>
     </div>
   </div>
@@ -1055,6 +1137,7 @@ table.t tfoot td{padding:11px 12px;background:var(--alu)}
         <div class="fld"><label for="rLista">Lista de precios</label><select class="inp" id="rLista"></select></div>
         <div class="fld"><button class="btn ghost" type="button" id="rNewLista">Crear una lista para este corredor</button></div>
       </div>
+      <div class="fld"><label>Tipos de vehículo que vende este corredor</label><div class="tchips" id="rTipos"></div><p class="hint">Apaga lo que este corredor no vende, por ejemplo motos. Solo le afecta a él y a sus campañas.</p></div>
       <h4 class="sh">3 · Comisiones</h4>
       <div class="row2">
         <div class="fld"><label for="rComModo">Comisión base</label><select class="inp" id="rComModo"><option value="pct">% de la prima pagada</option><option value="fijo">Monto fijo por póliza</option></select></div>
@@ -1212,7 +1295,12 @@ const listaById = id => id ? S.listas.find(x=>x.id===id) : null;
 
 /* ---------- Motor de precios y comisiones (precios.js, el mismo que usa el servidor) ---------- */
 const {hoyISO,intv,pctv,r10,pctTxt,decTxt} = BolivarPrecios;
-const {estadoCamp,precioModo,fuentesPrecio,precioBase,reglaBase,comisionModo,reglaTipo,nReglas,comisionRegla,comisionMonto,reglaTxt,cotizar,comDeVenta} = BolivarPrecios.crear({tarifa, listaById, corById});
+/* Primas siempre en pesos y en UF. El valor de la UF se edita en Listas de precios. */
+const VUF=()=>Number((S.config||{}).uf)||41598;
+const uf=n=>BolivarPrecios.ufTxt(n,VUF());
+const cuh=n=>clp(n)+' <small class="uf">'+uf(n)+'</small>';
+const cut=n=>clp(n)+' · '+uf(n);
+const {vendible,estadoCamp,precioModo,fuentesPrecio,precioBase,reglaBase,comisionModo,reglaTipo,nReglas,comisionRegla,comisionMonto,reglaTxt,cotizar,comDeVenta} = BolivarPrecios.crear({tarifa, listaById, corById});
 
 async function api(url, opts){
   opts = opts||{};
@@ -1261,7 +1349,7 @@ function aplicarSesion(x){
   S.ses=x; guardarSes(x);
   const cor=x.rol==='corredor';
   ['cotizadores','corredores','precios'].forEach(t=>{ const b=document.querySelector('.tab[data-t="'+t+'"]'); if(b) b.hidden=cor; });
-  if(cor && ['cotizadores','corredores','precios'].includes(TAB)){ TAB='leads'; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t==='leads'))); }
+  $('grpRed').hidden=cor; if(cor && ['cotizadores','corredores','precios'].includes(TAB)){ TAB='lauto'; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t==='lauto'))); }
   $('crmQuien').innerHTML='<b>'+esc(x.nombre)+'</b>'+(cor?'Corredor · ve solo lo suyo':'Ejecutivo de Bolívar')+' · descuento hasta '+x.descMax+'%';
 }
 async function cargarCrm(){
@@ -1271,7 +1359,7 @@ async function cargarCrm(){
     SES=true; $('crmLogin').hidden=true; $('crmApp').hidden=false;
     setMode('Conectado a la base del servidor. Se actualiza cada 20 segundos.');
     onData('ventas');
-    if(PEND_LEAD){ const id=PEND_LEAD; PEND_LEAD=null; TAB='leads'; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t==='leads'))); renderCrm(); openLead(id); }
+    if(PEND_LEAD){ const id=PEND_LEAD; PEND_LEAD=null; const pl=S.leads.find(x=>x.id===id); TAB=pl&&pl.producto==='flota'?'lflota':'lauto'; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===TAB))); renderCrm(); openLead(id); }
   }catch(e){ if(e.status===401) mostrarLogin(); else setMode('No se pudo conectar con el servidor.'); }
 }
 async function entrarCrm(){ if(SES){ renderCrm(); return; } await cargarCrm(); if(SES){ clearInterval(POLL); POLL=setInterval(()=>{ if(!$('v-crm').hidden && SES && !document.querySelector('dialog[open]')) cargarCrm(); },20000); } }
@@ -1312,7 +1400,7 @@ function applyCot(){
   $('heroSub').textContent = COT.bienvenida || ''; $('heroSub').hidden = !COT.bienvenida;
   fillTipoSelect(); refreshPrice();
 }
-function tiposPermitidos(){ return S.tarifas.filter(t=>t.activo!==false && (!COT.tipos || !COT.tipos.length || COT.tipos.includes(t.id))); }
+function tiposPermitidos(){ return S.tarifas.filter(t=>vendible(COT,t.id)); }
 function fillTipoSelect(){
   const sel=$('vTipo'); const cur=sel.value || (Q.veh && Q.veh.tipo) || '';
   const groups={}; tiposPermitidos().forEach(t=>{(groups[t.grupo]=groups[t.grupo]||[]).push(t);});
@@ -1332,9 +1420,9 @@ function refreshPrice(){
   $('tkVig').textContent = 'Vigente hasta el ' + fday(S.config.vigenciaHasta);
   const pe=$('tkPrice');
   if(!p){ pe.textContent='$ —'; pe.classList.add('empty'); $('tkVeh').textContent = Q.veh ? 'Elige el tipo de vehículo' : 'Escribe tu patente para ver el precio'; $('tkBase').textContent='—'; $('tkTotal').textContent='—'; $('tkDiscRow').hidden=true; $('mbar').classList.remove('on'); return; }
-  pe.textContent=clp(p.total); pe.classList.remove('empty');
+  pe.innerHTML=cuh(p.total); pe.classList.remove('empty');
   $('tkVeh').textContent = fmtPat(Q.pat)+' · '+[Q.veh.marca,Q.veh.modelo,Q.veh.anio].filter(Boolean).join(' ');
-  $('tkBase').textContent=clp(p.base); $('tkTotal').textContent=clp(p.total);
+  $('tkBase').textContent=clp(p.base); $('tkTotal').innerHTML=cuh(p.total);
   $('tkDiscRow').hidden = !p.desc; $('tkDisc').textContent='−'+clp(p.desc); $('tkDiscLbl').textContent='Descuento '+(p.cot.convenio||p.cot.nombre||'convenio')+' ('+pctTxt(p.pct)+')';
   $('mbarPrice').textContent=clp(p.total); $('mbarSub').textContent = p.desc ? 'Incluye '+pctTxt(p.pct)+' de descuento' : 'Vigente hasta el '+fday(S.config.vigenciaHasta); $('mbar').classList.toggle('on', Q.step<4);
   $('payBtn').textContent = 'Ir a pagar ' + clp(p.total);
@@ -1472,7 +1560,7 @@ function renderReview(){
   const p=price()||{base:0,desc:0,total:0}; const v=Q.veh||{}; const t=tarifa(v.tipo);
   const rows=[['Vehículo',[t?t.nombre:'',v.marca,v.modelo,v.anio].filter(Boolean).join(' · ')],['Patente',fmtPat(Q.pat)],['Propietario',[Q.owner.nom,Q.owner.ap1,Q.owner.ap2].filter(Boolean).join(' ')],['RUT',Q.owner.rut],['Póliza a',Q.owner.mail+(Q.wa?' y WhatsApp':'')],['Vigencia','Hasta el '+fday(S.config.vigenciaHasta)]];
   if(p.desc) rows.push(['Descuento',(p.cot||COT).convenio||(p.cot||COT).nombre,'−'+clp(p.desc)]);
-  rows.push(['Total a pagar',clp(p.total)]);
+  rows.push(['Total a pagar',cut(p.total)]);
   $('review').innerHTML=rows.map(r=>'<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[2]?r[1]+' '+r[2]:r[1])+'</dd></div>').join('');
   refreshPrice();
 }
@@ -1564,34 +1652,85 @@ function offerResume(){
 }
 
 /* ====================== CRM ====================== */
-let TAB='resumen', DAYS=7, CUR=null, EDIT_COT=null, EDIT_COR=null;
+let PROD='soap', TAB='resumen', DAYS=7, CUR=null, EDIT_COT=null, EDIT_COR=null;
 document.querySelectorAll('.tab[data-t]').forEach(b=>b.addEventListener('click',()=>{ TAB=b.dataset.t; document.querySelectorAll('.tab[data-t]').forEach(x=>x.setAttribute('aria-selected',String(x===b))); renderCrm(); }));
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{ DAYS=Number(b.dataset.d); document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderCrm(); }));
+document.querySelectorAll('.seg button[data-d]').forEach(b=>b.addEventListener('click',()=>{ DAYS=Number(b.dataset.d); document.querySelectorAll('.seg button[data-d]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderCrm(); }));
+document.querySelectorAll('#prodSeg button').forEach(b=>b.addEventListener('click',()=>{ PROD=b.dataset.p; document.querySelectorAll('#prodSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderCrm(); }));
 function renderCrmIfVisible(){ if(!$('v-crm').hidden) renderCrm(); }
 function inPeriod(v){ if(!DAYS) return true; const from = DAYS===1 ? new Date(new Date().toDateString()).getTime() : Date.now()-DAYS*864e5; return (v.creadoEn||0)>=from; }
 function cotName(code){ const c=cotByCode(code); return c?c.nombre:(code==='web'?DEFAULT_COT.nombre:code); }
 function renderCrm(){
-  ['resumen','ventas','cotizadores','corredores','precios','leads'].forEach(t=>$('t-'+t).hidden = t!==TAB);
+  const pane={lauto:'leads',lflota:'leads'}[TAB]||TAB;
+  ['resumen','ventas','cotizadores','corredores','precios','leads'].forEach(t=>$('t-'+t).hidden = t!==pane);
   $('cntVentas').textContent=S.ventas.length||''; $('cntCot').textContent=S.cotizadores.length||''; $('cntCor').textContent=S.corredores.length||''; $('cntListas').textContent=S.listas.length?S.listas.length+1:'';
-  $('cntLeads').textContent=S.leads.length||'';
-  ({resumen:rResumen,ventas:rVentas,cotizadores:rCots,corredores:rCors,precios:rPrecios,leads:rLeads})[TAB]();
+  const na=S.leads.filter(v=>v.producto==='auto').length, nf=S.leads.length-na; $('cntAuto').textContent=na||''; $('cntFlota').textContent=nf||'';
+  ({resumen:rResumen,ventas:rVentas,cotizadores:rCots,corredores:rCors,precios:rPrecios,lauto:rLeads,lflota:rLeads})[TAB]();
 }
+const AN_WON={soap:v=>v.estado==='pagado', auto:v=>['quiere_contratar','inspeccion','emitido'].includes(v.estado), flota:v=>['solicitud','evaluacion','propuesta','inspeccion','emitido'].includes(v.estado)};
+const ANIO_ORD=['2024 o más nuevo','2019 a 2023','2014 a 2018','2009 a 2013','2008 o anterior','Sin año'];
+const anioRango=a=>{ a=Number(a); if(!a) return 'Sin año'; if(a>=2024) return ANIO_ORD[0]; if(a>=2019) return ANIO_ORD[1]; if(a>=2014) return ANIO_ORD[2]; if(a>=2009) return ANIO_ORD[3]; return ANIO_ORD[4]; };
+const corDe=v=>v.corredorId || (v.gestion&&v.gestion.corredorId) || ((cotByCode(v.cotizador)||{}).corredorId) || '';
+const campDe=v=>PROD==='soap' ? cotName(v.cotizador||'web') : (v.cotizador==='crm' ? 'Cotización asistida (CRM)' : v.gestion ? 'Sitio, gestionada en el CRM' : 'Sitio web directo');
+function unidades(V){
+  const won=AN_WON[PROD];
+  if(PROD==='flota') return V.flatMap(v=>(v.vehiculos||[]).map((x,i)=>({x, w:won(v), m:((v.items||[])[i]||{}).mensual||0, cor:corDe(v), camp:campDe(v), tipoN:TIPOS_AUTO[x.tipo]||x.tipo, rubro:FL.rubros[(v.empresa||{}).rubro]||(v.empresa||{}).rubro})));
+  return V.map(v=>{ const x=v.vehiculo||{}; return {x, w:won(v), m:v.total||0, cor:corDe(v), camp:campDe(v), tipoN: PROD==='soap'?((tarifa(x.tipo)||{}).nombre||x.tipo):(TIPOS_AUTO[x.tipo]||x.tipo)}; });
+}
+function grupo(U,keyFn,opt){
+  opt=opt||{}; const g={}; U.forEach(u=>{ const k=keyFn(u)||'Sin dato'; const o=g[k]=g[k]||{n:0,w:0,m:0}; o.n++; if(u.w){ o.w++; o.m+=u.m; } });
+  return Object.entries(g).sort(opt.sort||((a,b)=>b[1].n-a[1].n||b[1].m-a[1].m)).slice(0,opt.top||8);
+}
+function barras(rows){
+  if(!rows.length) return '<p class="empty">Sin datos en el período.</p>';
+  const mx=Math.max(1,...rows.map(r=>r[1].n));
+  return rows.map(([k,o])=>'<div class="ar"><span class="k" title="'+esc(k)+'">'+esc(k)+'</span><div class="t"><i style="width:'+(o.n/mx*100).toFixed(1)+'%"></i><i class="w" style="width:'+(o.w/mx*100).toFixed(1)+'%"></i></div><span class="n"><b>'+o.w+'</b> de '+o.n+' · '+(o.n?Math.round(o.w/o.n*100):0)+'%<small>'+(o.m?esc(cut(o.m)):'Sin prima')+'</small></span></div>').join('');
+}
+const kpiH=(l,v,c,sub)=>'<div class="box kpi '+(c||'')+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div>'+(sub?'<small class="uf">'+esc(sub)+'</small>':'')+'</div>';
 function rResumen(){
-  const V=S.ventas.filter(inPeriod);
-  const cot=V.filter(v=>v.estado!=='ya_tiene_soap'), datos=cot.filter(v=>(v.pasoMax||1)>=2), pago=cot.filter(v=>(v.pasoMax||1)>=3), pag=cot.filter(v=>v.estado==='pagado');
-  const prima=pag.reduce((a,v)=>a+(v.total||0),0), com=pag.reduce((a,v)=>a+comDeVenta(v),0);
-  const conv=cot.length?Math.round(pag.length/cot.length*100):0;
+  const NOM={soap:'SOAP',auto:'Seguro de auto',flota:'Miniflotas'}, won=AN_WON[PROD];
+  const base = PROD==='soap' ? S.ventas : S.leads.filter(v=>v.producto===PROD), V=base.filter(inPeriod);
+  $('resTitle').textContent='Panel comercial · '+NOM[PROD];
   $('resSub').textContent = (DAYS? (DAYS===1?'Hoy':'Últimos '+DAYS+' días') : 'Todo el historial') + ' · ' + V.length + (V.length===1?' registro':' registros') + (V.some(v=>v.ejemplo)?' · incluye datos de ejemplo':'');
-  $('kpis').innerHTML=[['Cotizaciones',cot.length,''],['Dejaron datos',datos.length,''],['Pólizas pagadas',pag.length,'hl'],['Conversión',conv+'%',''],['Prima vendida',clp(prima),''],['Comisiones por pagar',clp(com),'']].map(([l,v,c])=>'<div class="box kpi '+c+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div></div>').join('');
-  const fmax=Math.max(cot.length,1);
-  $('funnel').innerHTML=[['Vio el precio',cot.length],['Dejó sus datos',datos.length],['Llegó al pago',pago.length],['Pagó',pag.length]].map(([l,n],i)=>'<div class="bar'+(i===3?' acc':'')+'"><span>'+esc(l)+'</span><div class="t"><i style="width:'+(n/fmax*100).toFixed(1)+'%"></i></div><span class="n">'+n+' · '+Math.round(n/fmax*100)+'%</span></div>').join('') + '<p class="hint" style="margin-top:12px">'+(V.filter(v=>v.estado==='ya_tiene_soap').length)+' intentos con patentes que ya tenían SOAP se avisaron en el paso 1 y no cuentan en el embudo.</p>';
-  const by={}; cot.forEach(v=>{ const k=v.cotizador||'web'; (by[k]=by[k]||{n:0,p:0,m:0}); by[k].n++; if(v.estado==='pagado'){ by[k].p++; by[k].m+=v.total||0; } });
-  const rows=Object.entries(by).sort((a,b)=>b[1].m-a[1].m); const mmax=Math.max(1,...rows.map(r=>r[1].m));
-  $('byCanal').innerHTML= rows.length ? rows.map(([k,o])=>'<div class="bar"><span title="'+esc(cotName(k))+'">'+esc(cotName(k))+'</span><div class="t"><i style="width:'+(o.m/mmax*100).toFixed(1)+'%"></i></div><span class="n">'+clp(o.m)+'<br><small style="color:var(--mut)">'+o.p+' de '+o.n+'</small></span></div>').join('') : '<p class="empty">Sin cotizaciones en el período.</p>';
-  const rec=S.ventas.filter(v=>v.estado==='datos' && (Date.now()-(v.actualizadoEn||v.creadoEn||0))>15*60e3).slice(0,8);
-  $('recup').innerHTML = rec.length ? rec.map(v=>'<li><span><b>'+esc(nombre(v))+'</b> · <span class="num">'+esc(fmtPat(v.patente||''))+'</span> · '+esc(clp(v.total))+' · '+esc(fdate(v.actualizadoEn||v.creadoEn))+'</span><span class="actions" style="margin:0"><button class="btn sm ghost" type="button" data-copy="'+esc(v.id)+'">Copiar mensaje</button><button class="btn sm" type="button" data-open="'+esc(v.id)+'">Ver</button></span></li>').join('') : '<li class="empty" style="justify-content:center">Nadie pendiente de pago por ahora.</li>';
-  $('recup').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openVenta(b.dataset.open)));
-  $('recup').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyMsg(S.ventas.find(v=>v.id===b.dataset.copy))));
+  let fun=[], nota='', rec=[], recEmpty='';
+  if(PROD==='soap'){
+    const cot=V.filter(v=>v.estado!=='ya_tiene_soap'), datos=cot.filter(v=>(v.pasoMax||1)>=2), pago=cot.filter(v=>(v.pasoMax||1)>=3), pag=cot.filter(won);
+    const prima=pag.reduce((a,v)=>a+(v.total||0),0), com=pag.reduce((a,v)=>a+comDeVenta(v),0), conv=cot.length?Math.round(pag.length/cot.length*100):0;
+    $('kpis').innerHTML=kpiH('Cotizaciones',cot.length)+kpiH('Dejaron datos',datos.length)+kpiH('Pólizas pagadas',pag.length,'hl')+kpiH('Conversión',conv+'%')+kpiH('Prima vendida',clp(prima),'',uf(prima))+kpiH('Comisiones por pagar',clp(com),'',uf(com));
+    fun=[['Vio el precio',cot.length],['Dejó sus datos',datos.length],['Llegó al pago',pago.length],['Pagó',pag.length]];
+    nota=V.filter(v=>v.estado==='ya_tiene_soap').length+' intentos con patentes que ya tenían SOAP se avisaron en el paso 1 y no cuentan en el embudo.';
+    $('recTit').textContent='Para recuperar: dejaron datos y no pagaron';
+    rec=S.ventas.filter(v=>v.estado==='datos' && (Date.now()-(v.actualizadoEn||v.creadoEn||0))>15*60e3).slice(0,8);
+    $('recup').innerHTML = rec.length ? rec.map(v=>'<li><span><b>'+esc(nombre(v))+'</b> · <span class="num">'+esc(fmtPat(v.patente||''))+'</span> · '+esc(cut(v.total))+' · '+esc(fdate(v.actualizadoEn||v.creadoEn))+'</span><span class="actions" style="margin:0"><button class="btn sm ghost" type="button" data-copy="'+esc(v.id)+'">Copiar mensaje</button><button class="btn sm" type="button" data-open="'+esc(v.id)+'">Ver</button></span></li>').join('') : '<li class="empty" style="justify-content:center">Nadie pendiente de pago por ahora.</li>';
+    $('recup').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openVenta(b.dataset.open)));
+    $('recup').querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyMsg(S.ventas.find(v=>v.id===b.dataset.copy))));
+  } else {
+    const g=V.filter(won), prima=g.reduce((a,v)=>a+(v.total||0),0), conv=V.length?Math.round(g.length/V.length*100):0, em=V.filter(v=>v.estado==='emitido');
+    if(PROD==='auto'){
+      const envio=V.filter(v=>!['cotizado','perdido'].includes(v.estado)), dsc=V.filter(v=>leadDesc(v)>0);
+      $('kpis').innerHTML=kpiH('Cotizaciones',V.length)+kpiH('Pidieron envío o más',envio.length)+kpiH('Quieren contratar',g.length,'hl')+kpiH('Conversión',conv+'%')+kpiH('Prima al mes en cierre',clp(prima),'',uf(prima))+kpiH('Con descuento especial',dsc.length,'',dsc.length?pctTxt(Math.round(dsc.reduce((a,v)=>a+leadDesc(v),0)/dsc.length*10)/10)+' en promedio':'');
+      fun=[['Cotizó',V.length],['Pidió envío o más',envio.length],['Quiere contratar',g.length],['Emitida',em.length]];
+      $('recTit').textContent='Para llamar: quieren contratar o pidieron su cotización';
+      rec=S.leads.filter(v=>v.producto==='auto'&&['quiere_contratar','guardo'].includes(v.estado)).sort((a,b)=>(b.actualizadoEn||b.creadoEn||0)-(a.actualizadoEn||a.creadoEn||0)).slice(0,8);
+      recEmpty='Nadie esperando llamada por ahora.';
+    } else {
+      const veh=V.reduce((a,v)=>a+(v.vehiculos||[]).length,0), prop=V.filter(v=>['propuesta','inspeccion','emitido'].includes(v.estado));
+      $('kpis').innerHTML=kpiH('Flotas cotizadas',V.length)+kpiH('Vehículos cotizados',veh)+kpiH('Pidieron propuesta',g.length,'hl')+kpiH('Conversión',conv+'%')+kpiH('Prima al mes de esas flotas',clp(prima),'',uf(prima))+kpiH('Tamaño promedio',(V.length?String(Math.round(veh/V.length*10)/10).replace('.',','):'0')+' vehículos');
+      fun=[['Cotizó',V.length],['Pidió propuesta',g.length],['Propuesta enviada',prop.length],['Emitida',em.length]];
+      $('recTit').textContent='Para llamar: pidieron la propuesta formal';
+      rec=S.leads.filter(v=>v.producto==='flota'&&v.estado==='solicitud').sort((a,b)=>(b.actualizadoEn||b.creadoEn||0)-(a.actualizadoEn||a.creadoEn||0)).slice(0,8);
+      recEmpty='No hay solicitudes pendientes.';
+    }
+    $('recup').innerHTML = rec.length ? rec.map(v=>'<li><span><b>'+esc(leadNombre(v))+'</b> · '+esc(leadDetalle(v))+' · '+esc(cut(v.total))+' al mes · '+esc(fdate(v.actualizadoEn||v.creadoEn))+'</span><span class="actions" style="margin:0"><button class="btn sm" type="button" data-lead="'+esc(v.id)+'">Ver</button></span></li>').join('') : '<li class="empty" style="justify-content:center">'+recEmpty+'</li>';
+    $('recup').querySelectorAll('[data-lead]').forEach(b=>b.addEventListener('click',()=>openLead(b.dataset.lead)));
+  }
+  $('funTit').textContent='Embudo de '+NOM[PROD].toLowerCase().replace('soap','SOAP');
+  const fmax=Math.max(fun[0][1],1);
+  $('funnel').innerHTML=fun.map(([l,n],i)=>'<div class="bar'+(i===fun.length-1?' acc':'')+'"><span>'+esc(l)+'</span><div class="t"><i style="width:'+(n/fmax*100).toFixed(1)+'%"></i></div><span class="n">'+n+' · '+Math.round(n/fmax*100)+'%</span></div>').join('') + (nota?'<p class="hint" style="margin-top:12px">'+esc(nota)+'</p>':'');
+  const U=unidades(PROD==='soap'?V.filter(v=>v.estado!=='ya_tiene_soap'):V), unid=PROD==='flota'?'vehículos cotizados':'cotizaciones', gan={soap:'pagadas',auto:'quieren contratar',flota:'pidieron propuesta'}[PROD];
+  $('anLeg').innerHTML='<span><i style="background:#b9dcef"></i>'+esc(unid)+'</span><span><i style="background:var(--brand)"></i>'+esc(gan)+'</span><span>Cifra: '+esc(gan)+' de '+esc(unid)+' · conversión · prima '+(PROD==='soap'?'pagada':'al mes')+' en pesos y UF</span>';
+  const boxes=[['Por marca',u=>u.x.marca],['Por modelo',u=>[u.x.marca,u.x.modelo].filter(Boolean).join(' ')],['Por tipo de vehículo',u=>u.tipoN],['Por año del vehículo',u=>anioRango(u.x.anio),{sort:(a,b)=>ANIO_ORD.indexOf(a[0])-ANIO_ORD.indexOf(b[0]),top:9}],['Por corredor',u=>u.cor?((corById(u.cor)||{}).nombre||u.cor):'Bolívar directo'],[PROD==='soap'?'Por campaña':'Por origen',u=>u.camp]];
+  if(PROD==='flota') boxes.push(['Por rubro de la empresa',u=>u.rubro]);
+  $('anal').innerHTML = boxes.map(b=>'<div class="box"><h3>'+esc(b[0])+'</h3>'+barras(grupo(U,b[1],b[2]))+'</div>').join('');
 }
 const nombre = v => { const o=v.propietario||{}; return [o.nombres,o.ap1].filter(Boolean).join(' ') || 'Sin datos aún'; };
 function rVentas(){
@@ -1601,7 +1740,7 @@ function rVentas(){
   fc.innerHTML='<option value="">Todos los cotizadores</option>'+codes.map(c=>'<option value="'+esc(c)+'">'+esc(cotName(c))+'</option>').join(''); fc.value=curC;
   const q=$('fq').value.trim().toLowerCase(), e=fe.value, c=fc.value;
   const rows=S.ventas.filter(v=>(!e||v.estado===e)&&(!c||v.cotizador===c)&&(!q||[v.folio,v.patente,nombre(v),(v.propietario||{}).rut].join(' ').toLowerCase().includes(q)));
-  $('vtb').innerHTML = rows.length ? rows.map(v=>'<tr data-id="'+esc(v.id)+'" tabindex="0"><td class="num">'+esc(v.folio||'—')+(v.ejemplo?'<span class="ex">ejemplo</span>':'')+'</td><td>'+esc(fdate(v.creadoEn))+'</td><td class="num">'+esc(fmtPat(v.patente||''))+'</td><td>'+esc(nombre(v))+'</td><td>'+esc(cotName(v.cotizador))+'</td><td class="r num">'+esc(clp(v.total))+'</td><td><span class="badge b-'+esc(v.estado)+'">'+esc(ESTADOS[v.estado]||v.estado)+'</span></td></tr>').join('') : '<tr><td colspan="7" class="empty">'+(S.ventas.length?'Ninguna cotización coincide con el filtro.':'Aún no hay cotizaciones. Prueba el cotizador cliente y vuelve aquí.')+'</td></tr>';
+  $('vtb').innerHTML = rows.length ? rows.map(v=>'<tr data-id="'+esc(v.id)+'" tabindex="0"><td class="num">'+esc(v.folio||'—')+(v.ejemplo?'<span class="ex">ejemplo</span>':'')+'</td><td>'+esc(fdate(v.creadoEn))+'</td><td class="num">'+esc(fmtPat(v.patente||''))+'</td><td>'+esc(nombre(v))+'</td><td>'+esc(cotName(v.cotizador))+'</td><td class="r num">'+cuh(v.total)+'</td><td><span class="badge b-'+esc(v.estado)+'">'+esc(ESTADOS[v.estado]||v.estado)+'</span></td></tr>').join('') : '<tr><td colspan="7" class="empty">'+(S.ventas.length?'Ninguna cotización coincide con el filtro.':'Aún no hay cotizaciones. Prueba el cotizador cliente y vuelve aquí.')+'</td></tr>';
   $('vtb').querySelectorAll('tr[data-id]').forEach(tr=>{ tr.addEventListener('click',()=>openVenta(tr.dataset.id)); tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter') openVenta(tr.dataset.id); }); });
 }
 ['fq','fe','fc'].forEach(id=>$(id).addEventListener('input',rVentas));
@@ -1610,7 +1749,7 @@ function openVenta(id){
   const o=v.propietario||{}, ve=v.vehiculo||{};
   $('dvT').textContent=(v.folio||'')+' · '+fmtPat(v.patente||'');
   $('dvSub').textContent=cotName(v.cotizador)+' · '+fdate(v.creadoEn)+(v.ejemplo?' · dato de ejemplo':'');
-  $('dvKv').innerHTML=[['Cliente',[o.nombres,o.ap1,o.ap2].filter(Boolean).join(' ')||'Sin datos aún'],['RUT',o.rut||'—'],['Correo',o.email||'—'],['Celular',o.celular||'—'],['WhatsApp',v.waOptIn?'Pidió la póliza por WhatsApp':'No'],['Vehículo',[ve.tipoNombre,ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')||'—'],['Origen datos',{padron:'Padrón',manual:'Ingreso manual',padron_corregido:'Padrón corregido por el cliente'}[ve.fuente]||'—'],['Precio',(v.descuento?(clp(v.base)+' − '+clp(v.descuento)+' ('+pctTxt(v.descuentoPct)+') = '+clp(v.total)):clp(v.total))+(v.origenPrecio?' · '+v.origenPrecio:'')],['Corredor',v.corredorNombre?(v.corredorNombre+' · '+(v.comision?reglaTxt(v.comision)+(v.comision.origen?' ('+v.comision.origen.toLowerCase()+')':''):pctTxt(v.comisionPct))+' = '+clp(comDeVenta(v))):'—'],['Póliza',v.poliza||'—'],['Llegó hasta','Paso '+(v.pasoMax||1)+' de 3']].map(([k,x])=>'<dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd>').join('');
+  $('dvKv').innerHTML=[['Cliente',[o.nombres,o.ap1,o.ap2].filter(Boolean).join(' ')||'Sin datos aún'],['RUT',o.rut||'—'],['Correo',o.email||'—'],['Celular',o.celular||'—'],['WhatsApp',v.waOptIn?'Pidió la póliza por WhatsApp':'No'],['Vehículo',[ve.tipoNombre,ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')||'—'],['Origen datos',{padron:'Padrón',manual:'Ingreso manual',padron_corregido:'Padrón corregido por el cliente'}[ve.fuente]||'—'],['Precio',(v.descuento?(clp(v.base)+' − '+clp(v.descuento)+' ('+pctTxt(v.descuentoPct)+') = '+cut(v.total)):cut(v.total))+(v.origenPrecio?' · '+v.origenPrecio:'')],['Corredor',v.corredorNombre?(v.corredorNombre+' · '+(v.comision?reglaTxt(v.comision)+(v.comision.origen?' ('+v.comision.origen.toLowerCase()+')':''):pctTxt(v.comisionPct))+' = '+clp(comDeVenta(v))):'—'],['Póliza',v.poliza||'—'],['Llegó hasta','Paso '+(v.pasoMax||1)+' de 3']].map(([k,x])=>'<dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd>').join('');
   $('dvEstado').innerHTML=Object.entries(ESTADOS).map(([k,l])=>'<option value="'+k+'"'+(k===v.estado?' selected':'')+'>'+esc(l)+'</option>').join('');
   $('dvNota').value='';
   const items=[...(v.historial||[]).map(h=>({t:h.t,txt:h.ev,k:'ev'})),...(v.notas||[]).map(n=>({t:n.t,txt:'Nota: '+n.txt,k:'n'}))].sort((a,b)=>a.t-b.t);
@@ -1673,10 +1812,12 @@ function rCots(){
   const list=S.cotizadores.filter(c=>(!fe||estadoCamp(c)===fe)&&(!curCor||(curCor==='-'?!c.corredorId:c.corredorId===curCor)))
     .sort((a,b)=>(a.codigo==='web'?-1:b.codigo==='web'?1:0)||order[estadoCamp(a)]-order[estadoCamp(b)]||String(a.nombre).localeCompare(String(b.nombre)));
   $('cotCards').innerHTML = list.length ? list.map(c=>{ const s=stats(c.codigo), cor=corById(c.corredorId), [el,eb]=EST_C[estadoCamp(c)];
-    return '<div class="box cc"><span class="badge '+eb+'">'+el+' · '+esc(CANAL[c.canal]||c.canal)+'</span><h3>'+esc(c.nombre)+'</h3><p class="meta">'+esc([c.convenio,cor?'Corredor: '+cor.nombre:''].filter(Boolean).join(' · ')||'Sin convenio ni corredor')+'<br><span class="num">#cot-'+esc(c.codigo)+'</span> · '+esc(vigTxt(c))+'</p>'
-      +'<ul class="cl"><li><span>Precios</span><b>'+esc(precioResumen(c))+(Number(c.descuentoPct)?' · descuento '+esc(pctTxt(c.descuentoPct)):'')+'</b></li><li><span>Comisión</span><b>'+esc(comisionResumen(c))+'</b></li>'+(c.tipos&&c.tipos.length?'<li><span>Vehículos</span><b>'+esc(c.tipos.map(id=>(tarifa(id)||{}).nombre||id).join(', '))+'</b></li>':'')+'</ul>'
-      +'<dl><div><dt>Cotizaciones</dt><dd>'+s.n+'</dd></div><div><dt>Pagadas</dt><dd>'+s.p+'</dd></div><div><dt>Prima</dt><dd>'+clp(s.m)+'</dd></div></dl>'
-      +'<div class="acts"><button class="btn sm" type="button" data-open-cot="'+esc(c.codigo)+'">Abrir</button><button class="btn sm ghost" type="button" data-edit-cot="'+esc(c.id)+'">Editar</button><button class="btn sm ghost" type="button" data-dup-cot="'+esc(c.id)+'">Duplicar</button><button class="btn sm ghost" type="button" data-copy-cot="'+esc(c.codigo)+'">Copiar enlace</button></div></div>'; }).join('')
+    const tipos = c.tipos&&c.tipos.length ? c.tipos.map(id=>(tarifa(id)||{}).nombre||id).join(', ') : 'Todos';
+    return '<article class="box cc"><div class="top"><span class="badge '+eb+'">'+el+'</span><span class="cn">'+esc(CANAL[c.canal]||c.canal)+'</span></div><h3 title="'+esc(c.nombre)+'">'+esc(c.nombre)+'</h3><p class="meta" title="'+esc([c.convenio,cor?cor.nombre:''].filter(Boolean).join(' · '))+'">'+esc([c.convenio,cor?'Corredor: '+cor.nombre:''].filter(Boolean).join(' · ')||'Sin convenio ni corredor')+'</p>'
+      +'<p class="lnk"><span class="num">#cot-'+esc(c.codigo)+'</span><span>'+esc(vigTxt(c))+'</span></p>'
+      +'<ul class="cl"><li><span>Precios</span><b title="'+esc(precioResumen(c))+'">'+esc(precioResumen(c))+'</b></li><li><span>Descuento</span><b>'+(Number(c.descuentoPct)?esc(pctTxt(c.descuentoPct)):'Sin descuento')+'</b></li><li><span>Comisión</span><b title="'+esc(comisionResumen(c))+'">'+esc(comisionResumen(c))+'</b></li><li><span>Vehículos</span><b title="'+esc(tipos)+'">'+esc(tipos)+'</b></li></ul>'
+      +'<dl><div><dt>Cotizaciones</dt><dd>'+s.n+'</dd></div><div><dt>Pagadas</dt><dd>'+s.p+'</dd></div><div><dt>Prima</dt><dd>'+clp(s.m)+'<small class="uf">'+uf(s.m)+'</small></dd></div></dl>'
+      +'<div class="acts"><button class="btn sm" type="button" data-open-cot="'+esc(c.codigo)+'">Abrir</button><button class="btn sm ghost" type="button" data-edit-cot="'+esc(c.id)+'">Editar</button><button class="btn sm ghost" type="button" data-dup-cot="'+esc(c.id)+'">Duplicar</button><button class="btn sm ghost" type="button" data-copy-cot="'+esc(c.codigo)+'" title="Copiar enlace">Enlace</button></div></article>'; }).join('')
     : S.cotizadores.length ? '<div class="box empty">Ninguna campaña coincide con el filtro.</div>' : '<div class="box empty">Aún no hay campañas guardadas. El enlace directo funciona con valores por defecto mientras tanto. <div class="actions" style="justify-content:center"><button class="btn acc sm" type="button" id="emptyNewCot">Crear la primera</button></div></div>';
   $('cotCards').querySelectorAll('[data-open-cot]').forEach(b=>b.addEventListener('click',()=>{ location.hash = b.dataset.openCot==='web'?'cotizar':'cot-'+b.dataset.openCot; }));
   $('cotCards').querySelectorAll('[data-edit-cot]').forEach(b=>b.addEventListener('click',()=>openCotForm(S.cotizadores.find(c=>c.id===b.dataset.editCot))));
@@ -1756,7 +1897,7 @@ $('fCot').addEventListener('submit',async e=>{
 function corStats(r){ const p=S.ventas.filter(v=>v.corredorId===r.id && v.estado==='pagado'); return {n:p.length, com:p.reduce((a,v)=>a+comDeVenta(v),0), camps:S.cotizadores.filter(c=>c.corredorId===r.id).length}; }
 function rCors(){
   $('cortb').innerHTML = S.corredores.length ? S.corredores.map(r=>{ const s=corStats(r), l=listaById(r.listaId), n=nReglas(r), b=r.bono||{};
-    return '<tr data-id="'+esc(r.id)+'" tabindex="0"><td><b>'+esc(r.nombre)+'</b>'+([r.rut,r.email].filter(Boolean).length?'<span class="sub2">'+esc([r.rut,r.email].filter(Boolean).join(' · '))+'</span>':'')+'</td><td>'+esc(l?l.nombre+(l.activo===false?' (inactiva)':''):'Lista general')+'</td><td class="num" style="white-space:nowrap">'+esc(reglaTxt(reglaBase(r)))+'</td><td>'+(n?n+' tipo'+(n===1?'':'s'):'—')+'</td><td>'+(b.activo?esc('+'+pctTxt(b.pct)+' desde '+b.min+' pólizas/mes'):'—')+'</td><td class="r num">'+s.camps+'</td><td class="r num">'+s.n+'</td><td class="r num">'+clp(s.com)+'</td><td><span class="badge '+(r.activo===false?'b-perdido':'b-pagado')+'">'+(r.activo===false?'Inactivo':'Activo')+'</span></td></tr>'; }).join('')
+    return '<tr data-id="'+esc(r.id)+'" tabindex="0"><td><b>'+esc(r.nombre)+'</b>'+([r.rut,r.email].filter(Boolean).length?'<span class="sub2">'+esc([r.rut,r.email].filter(Boolean).join(' · '))+'</span>':'')+'</td><td>'+esc(l?l.nombre+(l.activo===false?' (inactiva)':''):'Lista general')+'</td><td class="num" style="white-space:nowrap">'+esc(reglaTxt(reglaBase(r)))+'</td><td>'+(n?n+' tipo'+(n===1?'':'s'):'—')+((r.tiposOff||[]).length?'<span class="sub2">No vende: '+esc(r.tiposOff.map(id=>(tarifa(id)||{}).nombre||id).join(', '))+'</span>':'')+'</td><td>'+(b.activo?esc('+'+pctTxt(b.pct)+' desde '+b.min+' pólizas/mes'):'—')+'</td><td class="r num">'+s.camps+'</td><td class="r num">'+s.n+'</td><td class="r num">'+clp(s.com)+'</td><td><span class="badge '+(r.activo===false?'b-perdido':'b-pagado')+'">'+(r.activo===false?'Inactivo':'Activo')+'</span></td></tr>'; }).join('')
     : '<tr><td colspan="9" class="empty">Aún no hay corredores. Crea uno para asignarlo a una campaña.</td></tr>';
   $('cortb').querySelectorAll('tr[data-id]').forEach(tr=>{ const go=()=>openCorForm(S.corredores.find(r=>r.id===tr.dataset.id)); tr.addEventListener('click',go); tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter') go(); }); });
   rLiq();
@@ -1769,14 +1910,14 @@ function rLiq(){
   const sel=$('liqMes'), keep=sel.value||cur; sel.innerHTML=meses.map(m=>'<option value="'+m+'">'+esc(mesTxt(m))+'</option>').join(''); sel.value=meses.includes(keep)?keep:cur;
   const m=sel.value, V=pag.filter(v=>mesDe(v)===m);
   const rows=S.corredores.map(r=>{ const vs=V.filter(v=>v.corredorId===r.id), prima=vs.reduce((a,v)=>a+(v.total||0),0), com=vs.reduce((a,v)=>a+comDeVenta(v),0), b=r.bono||{}, meta=!!b.activo&&b.min>0, ok=meta&&vs.length>=b.min, bono=ok?Math.round(prima*(Number(b.pct)||0)/100):0; return {r,n:vs.length,prima,com,meta,ok,bono,min:b.min,total:com+bono}; }).filter(x=>x.n||x.meta);
-  $('liqtb').innerHTML = rows.length ? rows.map(x=>'<tr><td><b>'+esc(x.r.nombre)+'</b></td><td class="r num">'+x.n+'</td><td class="r num">'+clp(x.prima)+'</td><td class="r num">'+clp(x.com)+'</td><td>'+(!x.meta?'<span class="hint">Sin meta</span>':x.ok?'<span class="badge b-pagado">Cumplida · '+x.min+' pólizas</span>':'<span class="badge b-cotizado">Faltan '+(x.min-x.n)+' de '+x.min+'</span>')+'</td><td class="r num">'+(x.bono?clp(x.bono):'—')+'</td><td class="r num"><b>'+clp(x.total)+'</b></td></tr>').join('') : '<tr><td colspan="7" class="empty">Sin pólizas pagadas por corredores en '+esc(mesTxt(m).toLowerCase())+'.</td></tr>';
+  $('liqtb').innerHTML = rows.length ? rows.map(x=>'<tr><td><b>'+esc(x.r.nombre)+'</b></td><td class="r num">'+x.n+'</td><td class="r num">'+cuh(x.prima)+'</td><td class="r num">'+clp(x.com)+'</td><td>'+(!x.meta?'<span class="hint">Sin meta</span>':x.ok?'<span class="badge b-pagado">Cumplida · '+x.min+' pólizas</span>':'<span class="badge b-cotizado">Faltan '+(x.min-x.n)+' de '+x.min+'</span>')+'</td><td class="r num">'+(x.bono?clp(x.bono):'—')+'</td><td class="r num"><b>'+clp(x.total)+'</b></td></tr>').join('') : '<tr><td colspan="7" class="empty">Sin pólizas pagadas por corredores en '+esc(mesTxt(m).toLowerCase())+'.</td></tr>';
   const tot=rows.reduce((a,x)=>a+x.total,0); $('liqft').innerHTML = rows.length ? '<tr><td colspan="6"><b>Total a pagar · '+esc(mesTxt(m))+'</b></td><td class="r num"><b>'+clp(tot)+'</b></td></tr>' : '';
 }
 $('liqMes').addEventListener('input',rLiq);
 $('newCor').addEventListener('click',()=>openCorForm(null));
 function formCor(){
   const modo=$('rComModo').value;
-  return {nombre:$('rNom').value.trim(), email:$('rMail').value.trim(), activo:$('rAct').checked, listaId:$('rLista').value, comision:{modo, valor:comVal(modo,$('rComVal').value)}, comisionTipos:leerReglas('rComTipos').reglas, bono:{activo:$('rBonoAct').checked, min:intv($('rBonoMin').value)||0, pct:pctv($('rBonoPct').value)??0}};
+  return {nombre:$('rNom').value.trim(), email:$('rMail').value.trim(), activo:$('rAct').checked, listaId:$('rLista').value, comision:{modo, valor:comVal(modo,$('rComVal').value)}, comisionTipos:leerReglas('rComTipos').reglas, tiposOff:[...document.querySelectorAll('#rTipos input')].filter(i=>!i.checked).map(i=>i.value), bono:{activo:$('rBonoAct').checked, min:intv($('rBonoMin').value)||0, pct:pctv($('rBonoPct').value)??0}};
 }
 function syncCorForm(){
   const f=formCor(), base=reglaBase(f), l=listaById(f.listaId), useL=l&&l.activo!==false;
@@ -1784,7 +1925,7 @@ function syncCorForm(){
   $('rComValLbl').textContent = $('rComModo').value==='fijo' ? 'Monto por póliza ($)' : 'Porcentaje (%)';
   const n=Object.keys(f.comisionTipos).length; $('rComTiposN').textContent = n ? '· '+n+' activa'+(n===1?'':'s') : '';
   placeholdersReglas('rComTipos', base);
-  $('rPrev').innerHTML = S.tarifas.filter(t=>t.activo!==false).map(t=>{ const v=useL?Number((l.precios||{})[t.id]):0, precio=v>0?v:Number(t.precio)||0, origen=v>0?'Lista «'+l.nombre+'»':'Lista general', rg=reglaTipo(f,t.id)||base, com=comisionMonto(rg,precio);
+  $('rPrev').innerHTML = S.tarifas.filter(t=>t.activo!==false && !f.tiposOff.includes(t.id) && !(useL && (l.tiposOff||[]).includes(t.id))).map(t=>{ const v=useL?Number((l.precios||{})[t.id]):0, precio=v>0?v:Number(t.precio)||0, origen=v>0?'Lista «'+l.nombre+'»':'Lista general', rg=reglaTipo(f,t.id)||base, com=comisionMonto(rg,precio);
     return '<tr><td>'+esc(t.nombre)+'</td><td class="r num">'+clp(precio)+'</td><td><small>'+esc(origen)+'</small></td><td class="r num">'+clp(com)+'<small>'+esc(reglaTxt(rg))+'</small></td><td class="r num'+(precio-com<0?' neg':'')+'">'+clp(precio-com)+'</td></tr>'; }).join('');
 }
 function openCorForm(r){
@@ -1792,6 +1933,7 @@ function openCorForm(r){
   $('drT').textContent=r?'Editar corredor':'Nuevo corredor';
   $('rNom').value=s.nombre||''; $('rRut').value=s.rut||''; $('rMail').value=s.email||''; $('rAct').checked=s.activo!==false;
   listaOpts('rLista', s.listaId||'', true);
+  $('rTipos').innerHTML=S.tarifas.filter(t=>t.activo!==false).map(t=>'<label class="tchip"><input type="checkbox" value="'+esc(t.id)+'"'+((s.tiposOff||[]).includes(t.id)?'':' checked')+'><span>'+esc(t.nombre)+'</span></label>').join('');
   const rb=reglaBase(s); $('rComModo').value=rb.modo; $('rComVal').value=decTxt(rb.valor);
   reglasRows('rComTipos', s, rb.modo); $('rComTipos').closest('details').open = nReglas(s)>0;
   const b=s.bono||{}; $('rBonoAct').checked=!!b.activo; $('rBonoMin').value=b.min||''; $('rBonoPct').value=b.pct!=null&&b.activo?decTxt(b.pct):'';
@@ -1819,35 +1961,68 @@ $('fCor').addEventListener('submit',async e=>{
 /* ---------- Listas de precios ---------- */
 function listaUso(l){ return {cors:S.corredores.filter(r=>r.listaId===l.id), cots:S.cotizadores.filter(c=>precioModo(c)==='lista'&&c.listaId===l.id)}; }
 function usoTxt(l){ if(l.activo===false) return 'Inactiva'; const u=listaUso(l), p=[]; if(u.cors.length) p.push(u.cors.length+' corredor'+(u.cors.length===1?'':'es')); if(u.cots.length) p.push(u.cots.length+' campaña'+(u.cots.length===1?'':'s')); return p.length?'Usada por '+p.join(' y '):'Sin asignar'; }
-function setDirty(v){ PREC_DIRTY=v; $('discPrecios').hidden=!v; }
+const DIRTY_L=new Set();
+function setDirty(v){ if(!v) DIRTY_L.clear(); PREC_DIRTY=DIRTY_L.size>0; }
+function listaCard(l){
+  const gen=!l, id=gen?'':l.id, off=gen?[]:(l.tiposOff||[]), u=gen?null:listaUso(l);
+  const sold=tid=>S.ventas.filter(v=>v.estado==='pagado'&&v.vehiculo&&v.vehiculo.tipo===tid).length;
+  const uso = gen ? 'Base de todas las demás listas' : usoTxt(l);
+  const quien = gen ? '' : [...u.cors.map(r=>r.nombre),...u.cots.map(c=>c.nombre)];
+  const badge = gen ? '<span class="badge b-pagado">General</span>' : l.activo===false ? '<span class="badge b-perdido">Inactiva</span>' : (u.cors.length||u.cots.length) ? '<span class="badge b-seguimiento">En uso</span>' : '<span class="badge b-cotizado">Sin asignar</span>';
+  const rows=S.tarifas.map(t=>{ const v=gen?t.precio:(l.precios||{})[t.id], on=gen?t.activo!==false:!off.includes(t.id), gOff=!gen&&t.activo===false, show=Number(v)>0?Number(v):Number(t.precio)||0;
+    return '<tr data-t="'+esc(t.id)+'" class="'+(on&&!gOff?'':'off')+'"><td class="tn">'+esc(t.nombre)+'<small>'+(gOff?'Apagado en la general':esc(t.grupo)+(gen?' · '+sold(t.id)+' pagadas':''))+'</small></td>'
+      +'<td class="r"><input class="inp num'+(!gen&&v?' chg':'')+'" inputmode="numeric" data-p value="'+(v?esc(v):'')+'"'+(gen?'':' placeholder="'+esc(clp(t.precio))+'"')+' aria-label="Precio de '+esc(t.nombre)+'"'+(gOff?' disabled':'')+'><small class="uf" data-uf>'+uf(show)+'</small></td>'
+      +'<td class="c"><label class="sw" title="'+(gen?'Se vende en todo el sitio':'Se vende con esta lista')+'"><input type="checkbox" data-on'+(on?' checked':'')+(gOff?' disabled':'')+' aria-label="Vender '+esc(t.nombre)+'"><i></i></label></td></tr>'; }).join('');
+  const n=gen?S.tarifas.filter(t=>t.activo===false).length:off.length, nP=gen?0:Object.values(l.precios||{}).filter(x=>Number(x)>0).length;
+  return '<article class="box lc'+(gen?' gen':'')+'" data-lid="'+esc(id)+'"><div class="lh"><div style="min-width:0">'+badge+'<h3 title="'+esc(gen?'Lista general':l.nombre)+'">'+esc(gen?'Lista general':l.nombre)+'</h3><p class="meta" title="'+esc(quien?quien.join(', '):uso)+'">'+esc(quien&&quien.length?quien.slice(0,3).join(', ')+(quien.length>3?' y '+(quien.length-3)+' más':''):uso)+'</p></div>'+(gen?'':'<button class="btn sm ghost" type="button" data-edit-lista="'+esc(id)+'">Editar</button>')+'</div>'
+    +'<p class="lsum">'+(gen?S.tarifas.length+' tipos':nP+' precio'+(nP===1?'':'s')+' propio'+(nP===1?'':'s'))+' · '+(n?n+' apagado'+(n===1?'':'s'):'vende todo')+'</p>'
+    +'<table><thead><tr><th>Tipo</th><th class="r">Precio</th><th class="c">Vende</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<div class="lf"><span class="st" data-st>Sin cambios</span><span class="actions" style="margin:0"><button class="btn sm ghost" type="button" data-undo hidden>Descartar</button><button class="btn sm" type="button" data-save disabled>Guardar</button></span></div></article>';
+}
 function rPrecios(force){
   const vig=$('vigHasta'); if(document.activeElement!==vig) vig.value=S.config.vigenciaHasta||'';
-  $('precNote').textContent = (S.tarifasDb?'Precios guardados.':'Aún no se han guardado precios.')+' Al guardar, el cotizador y las campañas los usan de inmediato.';
-  if(!force && (PREC_DIRTY || $('prectb').contains(document.activeElement))) return;
-  const sold=id=>S.ventas.filter(v=>v.estado==='pagado'&&v.vehiculo&&v.vehiculo.tipo===id).length;
-  $('prech').innerHTML='<tr><th>Tipo de vehículo</th><th>Activo</th><th class="r">General<small>Base de todo</small></th>'+S.listas.map(l=>'<th class="r"><button class="linkbtn" type="button" data-edit-lista="'+esc(l.id)+'" aria-label="Editar la lista '+esc(l.nombre)+'">'+esc(l.nombre)+'</button><small>'+esc(usoTxt(l))+'</small></th>').join('')+'</tr>';
-  $('prectb').innerHTML=S.tarifas.map(t=>'<tr data-id="'+esc(t.id)+'"><td><b>'+esc(t.nombre)+'</b><span class="sub2">'+esc(t.grupo)+' · '+sold(t.id)+' pagadas</span></td><td><input type="checkbox" aria-label="Activo '+esc(t.nombre)+'" data-f="activo" style="width:20px;height:20px;accent-color:var(--acc)"'+(t.activo!==false?' checked':'')+'></td><td class="r"><input class="inp num" inputmode="numeric" data-l="" aria-label="Precio general de '+esc(t.nombre)+'" value="'+esc(t.precio)+'"></td>'
-    +S.listas.map(l=>{ const v=(l.precios||{})[t.id]; return '<td class="r"><input class="inp num'+(v?' chg':'')+'" inputmode="numeric" data-l="'+esc(l.id)+'" placeholder="'+esc(clp(t.precio))+'" aria-label="Precio de '+esc(t.nombre)+' en '+esc(l.nombre)+'" value="'+(v?esc(v):'')+'"></td>'; }).join('')+'</tr>').join('');
-  $('prech').querySelectorAll('[data-edit-lista]').forEach(b=>b.addEventListener('click',()=>{ if(PREC_DIRTY){ toast('Guarda o descarta los cambios de la tabla antes de editar una lista.'); return; } openListaForm(listaById(b.dataset.editLista)); }));
+  const ufi=$('ufVal'); if(document.activeElement!==ufi) ufi.value=String(VUF()).replace('.',',');
+  $('precNote').textContent = 'UF usada para mostrar las primas en UF: '+clp(VUF())+'. Actualízala cuando cambie. '+(S.tarifasDb?'Precios guardados.':'Aún no se han guardado precios.');
+  if(!force && PREC_DIRTY) return;
+  const q=$('lBus').value.trim().toLowerCase(), f=$('lFil').value;
+  const ls=S.listas.filter(l=>{ const u=listaUso(l), uso=u.cors.length||u.cots.length;
+    if(f==='uso'&&(!uso||l.activo===false)) return false; if(f==='sin'&&(uso||l.activo===false)) return false; if(f==='inactiva'&&l.activo!==false) return false;
+    return !q || [l.nombre,l.descripcion,...u.cors.map(r=>r.nombre),...u.cots.map(c=>c.nombre)].join(' ').toLowerCase().includes(q); })
+    .sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre)));
+  $('lCards').innerHTML = ((!q&&!f)?listaCard(null):'') + ls.map(listaCard).join('') + (!ls.length&&(q||f)?'<div class="box empty">Ninguna lista coincide.</div>':'');
 }
-$('prectb').addEventListener('input',e=>{ setDirty(true); const i=e.target; if(i.dataset && i.dataset.l) i.classList.toggle('chg', !!i.value.trim() && i.dataset.l!==''); });
-$('discPrecios').addEventListener('click',()=>{ setDirty(false); rPrecios(true); toast('Cambios descartados.'); });
-$('newLista').addEventListener('click',()=>{ if(PREC_DIRTY){ toast('Guarda o descarta los cambios de la tabla antes de crear una lista.'); return; } openListaForm(null); });
-$('savePrecios').addEventListener('click',async ()=>{
-  const gen=[], lists={}; let bad=null;
-  $('prectb').querySelectorAll('tr[data-id]').forEach(tr=>{
-    const t=tarifa(tr.dataset.id), p=intv(tr.querySelector('[data-l=""]').value), a=tr.querySelector('[data-f=activo]').checked;
-    if(!(p>0)) bad=bad||'Revisa el precio general de '+t.nombre+': debe ser mayor que cero.';
-    else if(!S.tarifasDb || p!==Number(t.precio) || a!==(t.activo!==false)) gen.push({...t,precio:p,activo:a});
-    tr.querySelectorAll('input[data-l]').forEach(i=>{ const lid=i.dataset.l; if(!lid) return; lists[lid]=lists[lid]||{}; const v=intv(i.value); if(v) lists[lid][t.id]=v; });
-  });
+['lBus','lFil'].forEach(id=>$(id).addEventListener('input',()=>{ if(PREC_DIRTY){ toast('Guarda o descarta los cambios antes de filtrar.'); return; } rPrecios(true); }));
+function cardDirty(card,on){
+  const id=card.dataset.lid; if(on) DIRTY_L.add(id); else DIRTY_L.delete(id); PREC_DIRTY=DIRTY_L.size>0;
+  card.classList.toggle('dirty',on); card.querySelector('[data-save]').disabled=!on; card.querySelector('[data-undo]').hidden=!on; card.querySelector('[data-st]').textContent=on?'Cambios sin guardar':'Sin cambios';
+}
+$('lCards').addEventListener('input',e=>{
+  const card=e.target.closest('.lc'); if(!card) return; const tr=e.target.closest('tr[data-t]');
+  if(tr){ const t=tarifa(tr.dataset.t), i=tr.querySelector('[data-p]'), v=intv(i.value), on=tr.querySelector('[data-on]').checked;
+    tr.querySelector('[data-uf]').textContent=uf(v>0?v:Number(t.precio)||0); tr.classList.toggle('off',!on); if(card.dataset.lid) i.classList.toggle('chg',!!i.value.trim()); }
+  cardDirty(card,true);
+});
+$('lCards').addEventListener('click',async e=>{
+  const card=e.target.closest('.lc'); if(!card) return;
+  const ed=e.target.closest('[data-edit-lista]'); if(ed){ if(DIRTY_L.size){ toast('Guarda o descarta los cambios antes de editar una lista.'); return; } openListaForm(listaById(ed.dataset.editLista)); return; }
+  if(e.target.closest('[data-undo]')){ cardDirty(card,false); const id=card.dataset.lid; card.outerHTML=listaCard(id?listaById(id):null); toast('Cambios descartados.'); return; }
+  if(!e.target.closest('[data-save]')) return;
+  const id=card.dataset.lid; let bad=null; const precios={}, off=[], gen=[];
+  card.querySelectorAll('tr[data-t]').forEach(tr=>{ const t=tarifa(tr.dataset.t), v=intv(tr.querySelector('[data-p]').value), on=tr.querySelector('[data-on]').checked;
+    if(!id){ if(!(v>0)) bad=bad||'Revisa el precio general de '+t.nombre+': debe ser mayor que cero.'; else if(!S.tarifasDb||v!==Number(t.precio)||on!==(t.activo!==false)) gen.push({...t,precio:v,activo:on}); }
+    else { if(v>0) precios[t.id]=v; if(!on) off.push(t.id); } });
   if(bad){ toast(bad); return; }
-  const lch=Object.entries(lists).filter(([id,pr])=>{ const l=listaById(id); if(!l) return false; const cur=l.precios||{}, ka=Object.keys(pr), kb=Object.keys(cur).filter(k=>Number(cur[k])>0); return ka.length!==kb.length || ka.some(k=>Number(cur[k])!==pr[k]); });
-  const vig=$('vigHasta').value, vigChanged = vig && vig!==S.config.vigenciaHasta;
-  if(!gen.length && !lch.length && !vigChanged){ setDirty(false); toast('No hay cambios.'); return; }
-  const what=[gen.length?gen.length+' precio(s) generales':'', lch.length?lch.length+' lista(s)':'', vigChanged?'la vigencia':''].filter(Boolean).join(', ');
-  const ok = await safe(async ()=>{ for(const c of gen){ const {id,...d}=c; await dbSet('tarifas',id,d); } for(const [id,pr] of lch) await dbUpdate('listas',id,{precios:pr,actualizadoEn:Date.now()}); if(vigChanged){ await dbSet('config','general',{...S.config,vigenciaHasta:vig}); refreshPrice(); } }, 'Guardado: '+what+'.');
-  if(ok){ S.tarifasDb=true; setDirty(false); if(document.activeElement && $('prectb').contains(document.activeElement)) document.activeElement.blur(); rPrecios(true); }
+  const l=id?listaById(id):null;
+  const ok = await safe(async ()=>{ if(!id){ for(const c of gen){ const {id:tid,...d}=c; await dbSet('tarifas',tid,d); } } else await dbUpdate('listas',id,{precios,tiposOff:off,actualizadoEn:Date.now()}); }, id?'Lista «'+l.nombre+'» guardada.':'Lista general guardada.');
+  if(ok){ if(!id) S.tarifasDb=true; DIRTY_L.delete(id); PREC_DIRTY=DIRTY_L.size>0; if(!PREC_DIRTY) rPrecios(true); else { const nc=document.createElement('div'); nc.innerHTML=listaCard(l?listaById(id):null); card.replaceWith(nc.firstChild); } if(!id) refreshPrice(); }
+});
+$('newLista').addEventListener('click',()=>{ if(PREC_DIRTY){ toast('Guarda o descarta los cambios antes de crear una lista.'); return; } openListaForm(null); });
+$('saveAjustes').addEventListener('click',async ()=>{
+  const vig=$('vigHasta').value, u=Number(String($('ufVal').value).replace(/\./g,'').replace(',','.'));
+  if(!(u>=20000 && u<=100000)){ toast('Escribe un valor de UF válido, por ejemplo 41.598,15.'); return; }
+  if(!vig){ toast('Elige la fecha de vigencia.'); return; }
+  if(vig===S.config.vigenciaHasta && u===VUF()){ toast('No hay cambios.'); return; }
+  if(await safe(()=>dbSet('config','general',{...S.config,vigenciaHasta:vig,uf:u}),'Vigencia y UF guardadas.')){ S.config={...S.config,vigenciaHasta:vig,uf:u}; refreshPrice(); rPrecios(true); }
 });
 function openListaForm(l,opts){
   opts=opts||{}; EDIT_LISTA=l||null; LISTA_CB=opts.onSaved||null;
@@ -1861,8 +2036,8 @@ function openListaForm(l,opts){
 function syncListaForm(){
   const aj=pctv($('lAj').value), b=$('lBase').value, sob = b==='self'?'su valor actual':b?'la lista elegida':'la lista general', sg=aj>0?'+':'';
   $('lNote').textContent = EDIT_LISTA
-    ? (aj ? 'Al guardar, todos los tipos quedarán '+sg+pctTxt(aj)+' sobre '+sob+', redondeado a $10.' : 'Sin ajuste, los precios no cambian: edítalos uno a uno en la tabla.')
-    : (aj ? 'Se crearán precios para todos los tipos: '+sg+pctTxt(aj)+' sobre '+sob+', redondeado a $10.' : b ? 'Se copiarán los precios de la lista elegida.' : 'La lista parte vacía: cada tipo usa el precio general hasta que escribas uno distinto en la tabla.');
+    ? (aj ? 'Al guardar, todos los tipos quedarán '+sg+pctTxt(aj)+' sobre '+sob+', redondeado a $10.' : 'Sin ajuste, los precios no cambian: edítalos uno a uno en su tarjeta.')
+    : (aj ? 'Se crearán precios para todos los tipos: '+sg+pctTxt(aj)+' sobre '+sob+', redondeado a $10.' : b ? 'Se copiarán los precios de la lista elegida.' : 'La lista parte vacía: cada tipo usa el precio general hasta que escribas uno distinto en su tarjeta.');
 }
 ['lAj','lBase'].forEach(id=>$(id).addEventListener('input',()=>{ msg('lAjMsg',''); syncListaForm(); }));
 $('fLista').addEventListener('submit',async e=>{
@@ -1877,8 +2052,8 @@ $('fLista').addEventListener('submit',async e=>{
   let precios = EDIT_LISTA ? {...(EDIT_LISTA.precios||{})} : {...src};
   if(aj){ precios={}; S.tarifas.forEach(t=>{ const from=Number(src[t.id])>0?Number(src[t.id]):(Number(t.precio)||0); precios[t.id]=r10(from*(1+aj/100)); }); }
   let id=EDIT_LISTA?EDIT_LISTA.id:(slug(nom)||uid('l')); if(!EDIT_LISTA && listaById(id)) id=id+'-'+Date.now().toString(36).slice(-4);
-  const data={nombre:nom, descripcion:$('lDesc').value.trim(), activo:$('lAct').checked, precios, creadoEn:EDIT_LISTA?EDIT_LISTA.creadoEn||Date.now():Date.now(), actualizadoEn:Date.now()};
-  if(await safe(()=>dbSet('listas',id,data),EDIT_LISTA?'Lista actualizada.':'Lista creada: complétala o ajústala en la tabla.')){
+  const data={nombre:nom, descripcion:$('lDesc').value.trim(), activo:$('lAct').checked, precios, tiposOff:EDIT_LISTA?(EDIT_LISTA.tiposOff||[]):(b&&b!=='self'?((listaById(b)||{}).tiposOff||[]):[]), creadoEn:EDIT_LISTA?EDIT_LISTA.creadoEn||Date.now():Date.now(), actualizadoEn:Date.now()};
+  if(await safe(()=>dbSet('listas',id,data),EDIT_LISTA?'Lista actualizada.':'Lista creada: complétala en su tarjeta.')){
     const cur=listaById(id); if(cur) Object.assign(cur,data); else S.listas.push({...data,id});
     $('dLista').close(); const cb=LISTA_CB; LISTA_CB=null; if(cb) cb(id); setDirty(false); rPrecios(true); renderCrmIfVisible();
   }
@@ -2057,7 +2232,7 @@ function aCalcular(){
   $('aDed').innerHTML=BP.AUTO.deducibles.map(d=>'<button type="button" aria-pressed="'+(d===A.ded)+'" data-d="'+d+'">'+(d?'UF '+d:'Sin deducible')+'</button>').join('');
   $('aDed').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ A.ded=Number(b.dataset.d); aCalcular(); aSync(); }));
   $('aPlanes').classList.add('planes6');
-  $('aPlanes').innerHTML=A.q.planes.map(p=>'<label class="plan'+(p.id===BP.AUTO.planDefecto?' reco':'')+'">'+(p.id===BP.AUTO.planDefecto?'<span class="rec">El más elegido</span>':'')+'<input type="radio" name="aPlan" value="'+p.id+'"'+(p.id===A.plan?' checked':'')+(p.disponible?'':' disabled')+'><b>'+esc(p.nombre)+'</b><span class="sub2">'+esc(p.corto)+'</span><span class="pp">'+(p.disponible?clp(p.mensual)+' <small>al mes</small>':'—')+'</span>'+(p.disponible&&A.desc?'<s class="num">'+esc(clp(p.mensualLista))+'</s>':'')+'<ul>'+(p.puntos||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><span class="ded">'+(p.disponible?(p.deducible?'Deducible UF '+p.deducible:'Sin deducible'):'No disponible para autos de más de 20 años')+'</span><span class="pick" aria-hidden="true">'+(p.id===A.plan?'Plan elegido ✓':'Elegir este plan')+'</span></label>').join('');
+  $('aPlanes').innerHTML=A.q.planes.map(p=>'<label class="plan'+(p.id===BP.AUTO.planDefecto?' reco':'')+'">'+(p.id===BP.AUTO.planDefecto?'<span class="rec">El más elegido</span>':'')+'<input type="radio" name="aPlan" value="'+p.id+'"'+(p.id===A.plan?' checked':'')+(p.disponible?'':' disabled')+'><b>'+esc(p.nombre)+'</b><span class="sub2">'+esc(p.corto)+'</span><span class="pp">'+(p.disponible?clp(p.mensual)+' <small>al mes</small><span class="ufl">'+uf(p.mensual)+' al mes</span>':'—')+'</span>'+(p.disponible&&A.desc?'<s class="num">'+esc(clp(p.mensualLista))+'</s>':'')+'<ul>'+(p.puntos||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><span class="ded">'+(p.disponible?(p.deducible?'Deducible UF '+p.deducible:'Sin deducible'):'No disponible para autos de más de 20 años')+'</span><span class="pick" aria-hidden="true">'+(p.id===A.plan?'Plan elegido ✓':'Elegir este plan')+'</span></label>').join('');
   $('aPlanes').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{ A.plan=r.value; aCalcular(); aSync(); }));
   aComparar(); aTicket();
   $('aCrm').hidden=!sesGuardada();
@@ -2085,7 +2260,7 @@ function aSync(){ if(!A.id) return; clearTimeout(A_SYNC); A_SYNC=setTimeout(()=>
 function aTicket(){
   const v=A.veh, p=A.q && A.q.planes.find(x=>x.id===A.plan);
   $('atVeh').textContent = v ? [v.marca,v.modelo,v.anio].filter(Boolean).join(' ') : 'Escribe tu patente para empezar';
-  $('atPrice').textContent = p ? clp(p.mensual) : '$ —'; $('atPrice').classList.toggle('empty',!p);
+  $('atPrice').innerHTML = p ? cuh(p.mensual) : '$ —'; $('atPrice').classList.toggle('empty',!p);
   $('atPlan').textContent = p ? 'al mes · '+p.nombre+(p.deducible?' · deducible UF '+p.deducible:'') : (v ? 'Deja tus datos para ver el precio' : 'Con tu patente y tus datos te mostramos el precio');
 }
 async function aEnviar(accion){
@@ -2096,7 +2271,7 @@ async function aEnviar(accion){
     const r=await api('/api/auto/cotizaciones/'+encodeURIComponent(A.id),{method:'PUT',headers:{'X-Token':A.token},body:{plan:A.plan,deducible:A.ded,accion}});
     const nom=$('aNom').value.trim().split(' ')[0]||A.nombre;
     $('aDone').innerHTML = accion==='contratar'
-      ? '<b>¡Listo, '+esc(nom)+'!</b> Tu folio es <span class="num">'+esc(r.folio)+'</span>. Un ejecutivo te llama hoy para confirmar tus datos y agendar la inspección. '+esc(r.planNombre)+' por '+esc(clp(r.total))+' al mes.'
+      ? '<b>¡Listo, '+esc(nom)+'!</b> Tu folio es <span class="num">'+esc(r.folio)+'</span>. Un ejecutivo te llama hoy para confirmar tus datos y agendar la inspección. '+esc(r.planNombre)+' por '+esc(cut(r.total))+' al mes.'
       : '<b>Te la enviamos.</b> Folio <span class="num">'+esc(r.folio)+'</span>, '+($('aMail').value.trim()?'a '+esc($('aMail').value.trim())+' ':'a tu correo ')+'y por WhatsApp (en la demo el envío es simulado).';
     $('aDone').hidden=false; $('aDone').scrollIntoView({behavior:'smooth',block:'center'});
   }catch(e){ msg('a3Msg',e.message||'No pudimos guardar. Intenta de nuevo.','err'); }
@@ -2245,13 +2420,13 @@ function fCalcular(){
   const q=F.q=BP.cotizarFlota({...fOpciones(), siniestros:F.siniestros, region:$('fRegion').value, vehiculos:fVehiculos(), descGestion:F.descG}); if(!q) return;
   const n=F.siniestros, vs=fVehiculos(), propios=vs.filter(v=>v.plan).length;
   $('fPlanes').innerHTML=Object.entries(FL.planInfo).map(([k,pi])=>{ const qq=BP.cotizarFlota({...fOpciones(), plan:k, siniestros:F.siniestros, region:$('fRegion').value, vehiculos:vs.map(v=>({...v,plan:''})), descGestion:F.descG}); const sel=k===q.plan;
-    return '<label class="plan'+(k==='completa'?' reco':'')+'">'+(k==='completa'?'<span class="rec">Recomendado</span>':'')+'<input type="radio" name="fPlan" value="'+k+'"'+(sel?' checked':'')+'><b>'+esc(pi.nombre)+'</b><span class="sub2">'+esc(pi.corto)+'</span><span class="pp">'+(qq?clp(qq.mensual)+' <small>al mes</small>':'—')+'</span><span class="ded">Toda la flota ('+vs.length+' vehículos)</span><ul>'+pi.puntos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><span class="pick" aria-hidden="true">'+(sel?'Plan elegido ✓':'Elegir este plan')+'</span></label>'; }).join('')+(propios?'<p class="hint" style="grid-column:1/-1;margin:0">'+propios+(propios===1?' vehículo tiene':' vehículos tienen')+' otro plan elegido en la tabla: el total de abajo ya lo considera.</p>':'');
+    return '<label class="plan'+(k==='completa'?' reco':'')+'">'+(k==='completa'?'<span class="rec">Recomendado</span>':'')+'<input type="radio" name="fPlan" value="'+k+'"'+(sel?' checked':'')+'><b>'+esc(pi.nombre)+'</b><span class="sub2">'+esc(pi.corto)+'</span><span class="pp">'+(qq?clp(qq.mensual)+' <small>al mes</small><span class="ufl">'+uf(qq.mensual)+' al mes</span>':'—')+'</span><span class="ded">Toda la flota ('+vs.length+' vehículos)</span><ul>'+pi.puntos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><span class="pick" aria-hidden="true">'+(sel?'Plan elegido ✓':'Elegir este plan')+'</span></label>'; }).join('')+(propios?'<p class="hint" style="grid-column:1/-1;margin:0">'+propios+(propios===1?' vehículo tiene':' vehículos tienen')+' otro plan elegido en la tabla: el total de abajo ya lo considera.</p>':'');
   $('fPlanes').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{ F.plan=r.value; fCalcular(); fSync(); }));
   $('fHist').innerHTML='<span aria-hidden="true">'+(n?'⚠':'✓')+'</span><span><b>'+(n===0?'Sin siniestros':n+(n===1?' siniestro':' siniestros'))+' en los últimos 12 meses</b> según el historial de '+esc($('fRazon').value.trim().replace(/\.$/,''))+(F.fuente==='simulado'?' (simulado)':'')+'. '+(n?'Esto sube el precio.':'Por eso no tiene recargo.')+'</span>';
   const opts=v=>'<option value="">Plan de la flota</option>'+Object.entries(FL.planNombre).map(([k,nm])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(nm)+'</option>').join('');
-  $('fPrecios').innerHTML=q.items.map((it,i)=>{ const r=F.rows[i]; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[r.tipo],r.marca,r.modelo,r.anio].filter(Boolean).join(' · '))+'</td><td>'+(it.forzado?'Solo RC <small class="hint">(más de 15 años)</small>':'<select class="inp" data-pi="'+i+'" aria-label="Plan de '+esc(fmtPat(it.patente))+'">'+opts(r.plan)+'</select>')+'</td><td class="r num">'+esc(clp(it.mensual))+'</td></tr>'; }).join('');
+  $('fPrecios').innerHTML=q.items.map((it,i)=>{ const r=F.rows[i]; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[r.tipo],r.marca,r.modelo,r.anio].filter(Boolean).join(' · '))+'</td><td>'+(it.forzado?'Solo RC <small class="hint">(más de 15 años)</small>':'<select class="inp" data-pi="'+i+'" aria-label="Plan de '+esc(fmtPat(it.patente))+'">'+opts(r.plan)+'</select>')+'</td><td class="r num">'+cuh(it.mensual)+'</td></tr>'; }).join('');
   $('fPrecios').querySelectorAll('[data-pi]').forEach(s=>s.addEventListener('change',()=>{ F.rows[Number(s.dataset.pi)].plan=s.value; fCalcular(); fSync(); }));
-  $('fTot').innerHTML='<div class="tot"><span>Subtotal ('+q.items.length+' vehículos)</span><span class="num">'+clp(BP.r10(q.bruto/12))+' al mes</span></div>'+(q.descuentoPct?'<div class="tot"><span>Descuento por volumen ('+q.descuentoPct+'%)</span><span class="num">− '+clp(BP.r10(q.descuento/12))+'</span></div>':'')+(q.descGestionPct?'<div class="tot"><span>Descuento especial'+(F.gestion&&F.gestion.nombre?' de '+esc(F.gestion.nombre):'')+' ('+q.descGestionPct+'%)</span><span class="num">− '+clp(BP.r10(q.descGestion/12))+'</span></div>':'')+'<div class="tot big"><span>Precio indicativo</span><span class="num">'+clp(q.mensual)+' al mes</span></div><p class="hint" style="margin:0 6px 8px">Rango esperado: entre '+clp(q.rango[0])+' y '+clp(q.rango[1])+' al mes. Anual: '+clp(q.anual)+'.</p>';
+  $('fTot').innerHTML='<div class="tot"><span>Subtotal ('+q.items.length+' vehículos)</span><span class="num">'+cut(BP.r10(q.bruto/12))+' al mes</span></div>'+(q.descuentoPct?'<div class="tot"><span>Descuento por volumen ('+q.descuentoPct+'%)</span><span class="num">− '+clp(BP.r10(q.descuento/12))+'</span></div>':'')+(q.descGestionPct?'<div class="tot"><span>Descuento especial'+(F.gestion&&F.gestion.nombre?' de '+esc(F.gestion.nombre):'')+' ('+q.descGestionPct+'%)</span><span class="num">− '+clp(BP.r10(q.descGestion/12))+'</span></div>':'')+'<div class="tot big"><span>Precio indicativo</span><span class="num">'+cut(q.mensual)+' al mes</span></div><p class="hint" style="margin:0 6px 8px">Rango esperado: entre '+clp(q.rango[0])+' y '+clp(q.rango[1])+' al mes. Anual: '+cut(q.anual)+'.</p>';
 }
 ['fRc','fDed','fGps','fRecinto'].forEach(id=>$(id).addEventListener('change',()=>{ fCalcular(); fSync(); }));
 $('f3Go').addEventListener('click',async ()=>{
@@ -2261,7 +2436,7 @@ $('f3Go').addEventListener('click',async ()=>{
     const r=await api('/api/flotas/cotizaciones/'+encodeURIComponent(F.id),{method:'PUT',headers:{'X-Token':F.token},body:{...fOpciones(), planes:F.rows.map(x=>x.plan||''), accion:'solicitar', horario:$('fHora').value}});
     F.enviado=true;
     $('fFolio').textContent='Folio '+r.folio;
-    $('fDoneTxt').innerHTML='Tu precio indicativo es <b class="num">'+esc(clp(r.total))+' al mes</b> por '+r.items.length+' vehículos'+(r.descuentoPct?', con '+r.descuentoPct+'% de descuento por volumen':'')+'. Un ejecutivo te llama '+esc($('fHora').value.toLowerCase())+' (en menos de 2 horas hábiles) con la propuesta formal y para coordinar las inspecciones.';
+    $('fDoneTxt').innerHTML='Tu precio indicativo es <b class="num">'+esc(cut(r.total))+' al mes</b> por '+r.items.length+' vehículos'+(r.descuentoPct?', con '+r.descuentoPct+'% de descuento por volumen':'')+'. Un ejecutivo te llama '+esc($('fHora').value.toLowerCase())+' (en menos de 2 horas hábiles) con la propuesta formal y para coordinar las inspecciones.';
     ir('flotas',4); pasos('fSteps',4);
   }catch(err){ msg('f3Msg',err.message||'No pudimos enviar la solicitud. Intenta de nuevo.','err'); }
   finally{ b.disabled=false; }
@@ -2296,14 +2471,20 @@ const leadOrigen = v => v.cotizador==='crm' ? 'Equipo · '+(v.creadoPor||'CRM') 
 const leadDesc = v => v.producto==='flota' ? (v.descGestionPct||0) : (v.descuentoPct||0);
 const enlaceCliente = v => location.origin+'/#'+(v.producto==='flota'?'rf=':'ra=')+v.id+'.'+v.token;
 function rLeads(){
+  const PR=TAB==='lflota'?'flota':'auto'; $('lp').value=PR;
+  $('leadsTit').textContent = PR==='flota'?'Cotizaciones de miniflotas':'Cotizaciones de auto';
+  $('leadsNew').textContent = PR==='flota'?'Cotizar flota para un cliente':'Cotizar auto para un cliente'; $('leadsNew').setAttribute('href', PR==='flota'?'#flotas':'#auto');
   const L=S.leads.filter(inPeriod), au=L.filter(v=>v.producto==='auto'), fl=L.filter(v=>v.producto==='flota');
   const quiere=au.filter(v=>['quiere_contratar','inspeccion','emitido'].includes(v.estado)), envio=au.filter(v=>v.estado==='guardo'), sol=fl.filter(v=>v.estado!=='cotizado');
   const primaFl=sol.reduce((a,v)=>a+(v.total||0),0);
-  $('lKpis').innerHTML=[['Cotizaciones de auto',au.length,''],['Pidieron que se la enviaran',envio.length,''],['Quieren contratar auto',quiere.length,'hl'],['Flotas cotizadas',fl.length,''],['Flotas que pidieron propuesta',sol.length,''],['Prima indicativa de esas flotas al mes',clp(primaFl),'']].map(([l,v,c])=>'<div class="box kpi '+c+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div></div>').join('');
+  const primaAu=quiere.reduce((a,v)=>a+(v.total||0),0), kp=(l,v,c,sub)=>'<div class="box kpi '+(c||'')+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div>'+(sub?'<small class="uf">'+esc(sub)+'</small>':'')+'</div>';
+  $('lKpis').innerHTML = PR==='flota'
+    ? kp('Flotas cotizadas',fl.length)+kp('Vehículos cotizados',fl.reduce((a,v)=>a+(v.vehiculos||[]).length,0))+kp('Pidieron propuesta',sol.length,'hl')+kp('Prima al mes de esas flotas',clp(primaFl),'',uf(primaFl))
+    : kp('Cotizaciones de auto',au.length)+kp('Pidieron que se la enviaran',envio.length)+kp('Quieren contratar',quiere.length,'hl')+kp('Prima al mes de los que quieren contratar',clp(primaAu),'',uf(primaAu));
   const le=$('le'); if(le.options.length<=1) le.insertAdjacentHTML('beforeend',Object.entries(EST_LEAD).map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join(''));
   const q=$('lq').value.trim().toLowerCase(), p=$('lp').value, e=le.value;
   const rows=S.leads.filter(v=>(!p||v.producto===p)&&(!e||v.estado===e)&&(!q||[v.folio,v.patente,leadNombre(v),(v.contacto||{}).nombre,(v.empresa||{}).rut,(v.vehiculos||[]).map(x=>x.patente).join(' ')].join(' ').toLowerCase().includes(q)));
-  $('ltb').innerHTML = rows.length ? rows.map(v=>'<tr data-id="'+esc(v.id)+'" tabindex="0"><td class="num">'+esc(v.folio||'—')+(v.ejemplo?'<span class="ex">ejemplo</span>':'')+'</td><td>'+esc(fdate(v.creadoEn))+'</td><td>'+(v.producto==='flota'?'Miniflota':'Auto')+'</td><td>'+esc(leadNombre(v))+'</td><td>'+esc(leadDetalle(v))+'</td><td class="org">'+esc(leadOrigen(v))+'</td><td class="r num">'+esc(clp(v.total))+(leadDesc(v)?'<div class="org">−'+leadDesc(v)+'%</div>':'')+'</td><td><span class="badge '+(BADGE_LEAD[v.estado]||'b-cotizado')+'">'+esc(EST_LEAD[v.estado]||v.estado)+'</span></td></tr>').join('') : '<tr><td colspan="8" class="empty">'+(S.leads.length?'Nada coincide con el filtro.':'Aún no hay cotizaciones de auto ni de flotas.')+'</td></tr>';
+  $('ltb').innerHTML = rows.length ? rows.map(v=>'<tr data-id="'+esc(v.id)+'" tabindex="0"><td class="num">'+esc(v.folio||'—')+(v.ejemplo?'<span class="ex">ejemplo</span>':'')+'</td><td>'+esc(fdate(v.creadoEn))+'</td><td>'+(v.producto==='flota'?'Miniflota':'Auto')+'</td><td>'+esc(leadNombre(v))+'</td><td>'+esc(leadDetalle(v))+'</td><td class="org">'+esc(leadOrigen(v))+'</td><td class="r num">'+cuh(v.total)+(leadDesc(v)?'<div class="org">−'+leadDesc(v)+'%</div>':'')+'</td><td><span class="badge '+(BADGE_LEAD[v.estado]||'b-cotizado')+'">'+esc(EST_LEAD[v.estado]||v.estado)+'</span></td></tr>').join('') : '<tr><td colspan="8" class="empty">'+(S.leads.length?'Nada coincide con el filtro.':'Aún no hay cotizaciones de auto ni de flotas.')+'</td></tr>';
   $('ltb').querySelectorAll('tr[data-id]').forEach(tr=>{ tr.addEventListener('click',()=>openLead(tr.dataset.id)); tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter') openLead(tr.dataset.id); }); });
 }
 ['lq','lp','le'].forEach(id=>$(id).addEventListener('input',rLeads));
@@ -2315,11 +2496,11 @@ function openLead(id){
   let kv=[['Contacto',[c.nombre,c.cargo].filter(Boolean).join(', ')||'Sin datos aún'],['RUT contacto',c.rut||'—'],['Correo',c.email||'—'],['Celular',c.celular||'—']];
   if(v.producto==='flota'){
     const em=v.empresa||{};
-    kv=kv.concat([['Empresa',em.razon+' · '+em.rut],['Rubro',FL.rubros[em.rubro]||em.rubro],['Región',reg(em.region)],['Prefiere que llamen',c.horario||'—'],['Plan',v.planNombre+' · RC UF '+(v.rc||1000).toLocaleString('es-CL')+' · deducible '+(v.deducible?'UF '+v.deducible:'no')],['Historial',(v.siniestros||0)+' siniestros en 12 meses ('+(v.historialFuente||'—')+')'+(v.gps?' · GPS':'')+(v.recinto?' · recinto cerrado':'')],['Precio indicativo',clp(v.total)+' al mes'+(v.descuentoPct?' (con '+v.descuentoPct+'% por volumen'+(v.descGestionPct?' y '+v.descGestionPct+'% especial':'')+')':'')+' · rango '+clp((v.rango||[])[0])+' a '+clp((v.rango||[])[1])]]);
-    $('dlLVeh').innerHTML='<div class="scroll" style="margin-bottom:16px"><table class="t static"><thead><tr><th>Patente</th><th>Vehículo</th><th>Uso</th><th>Plan</th><th class="r">Al mes</th></tr></thead><tbody>'+(v.items||[]).map((it,i)=>{ const x=(v.vehiculos||[])[i]||{}; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[x.tipo],x.marca,x.modelo,x.anio].filter(Boolean).join(' · '))+'</td><td>'+esc(({pasajeros:'Pasajeros',carga:'Carga',reparto:'Reparto'}[x.uso]||x.uso)+' · conductor '+x.conductor)+'</td><td>'+esc(it.planNombre)+'</td><td class="r num">'+esc(clp(it.mensual))+'</td></tr>'; }).join('')+'</tbody></table></div>';
+    kv=kv.concat([['Empresa',em.razon+' · '+em.rut],['Rubro',FL.rubros[em.rubro]||em.rubro],['Región',reg(em.region)],['Prefiere que llamen',c.horario||'—'],['Plan',v.planNombre+' · RC UF '+(v.rc||1000).toLocaleString('es-CL')+' · deducible '+(v.deducible?'UF '+v.deducible:'no')],['Historial',(v.siniestros||0)+' siniestros en 12 meses ('+(v.historialFuente||'—')+')'+(v.gps?' · GPS':'')+(v.recinto?' · recinto cerrado':'')],['Precio indicativo',cut(v.total)+' al mes'+(v.descuentoPct?' (con '+v.descuentoPct+'% por volumen'+(v.descGestionPct?' y '+v.descGestionPct+'% especial':'')+')':'')+' · rango '+clp((v.rango||[])[0])+' a '+clp((v.rango||[])[1])]]);
+    $('dlLVeh').innerHTML='<div class="scroll" style="margin-bottom:16px"><table class="t static"><thead><tr><th>Patente</th><th>Vehículo</th><th>Uso</th><th>Plan</th><th class="r">Al mes</th></tr></thead><tbody>'+(v.items||[]).map((it,i)=>{ const x=(v.vehiculos||[])[i]||{}; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[x.tipo],x.marca,x.modelo,x.anio].filter(Boolean).join(' · '))+'</td><td>'+esc(({pasajeros:'Pasajeros',carga:'Carga',reparto:'Reparto'}[x.uso]||x.uso)+' · conductor '+x.conductor)+'</td><td>'+esc(it.planNombre)+'</td><td class="r num">'+cuh(it.mensual)+'</td></tr>'; }).join('')+'</tbody></table></div>';
   } else {
     const ve=v.vehiculo||{}, pf=v.perfil||{};
-    kv=kv.concat([['Vehículo',[fmtPat(v.patente||'')||'Nuevo sin patente',TIPOS_AUTO[ve.tipo],ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')],['Origen datos',ve.fuente==='padron'?'Padrón':'Ingreso manual'],['Perfil',pf.edad+' años · '+reg(pf.region)+' · uso '+(pf.uso==='mixto'?'particular y trabajo':'particular')],['Historial',(pf.siniestros==='0'?'Sin siniestros':pf.siniestros==='1'?'1 siniestro':'2 o más siniestros')+' en 3 años ('+(v.historialFuente||'—')+')'],['Plan elegido',(v.planNombre||'—')+' · '+clp(v.total)+' al mes'+(v.deducible?' · deducible UF '+v.deducible:'')+(v.descuentoPct?' · '+v.descuentoPct+'% de descuento especial':'')],['Ofertas',v.ofertas?'Acepta recibir ofertas':'No']]);
+    kv=kv.concat([['Vehículo',[fmtPat(v.patente||'')||'Nuevo sin patente',TIPOS_AUTO[ve.tipo],ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')],['Origen datos',ve.fuente==='padron'?'Padrón':'Ingreso manual'],['Perfil',pf.edad+' años · '+reg(pf.region)+' · uso '+(pf.uso==='mixto'?'particular y trabajo':'particular')],['Historial',(pf.siniestros==='0'?'Sin siniestros':pf.siniestros==='1'?'1 siniestro':'2 o más siniestros')+' en 3 años ('+(v.historialFuente||'—')+')'],['Plan elegido',(v.planNombre||'—')+' · '+cut(v.total)+' al mes'+(v.deducible?' · deducible UF '+v.deducible:'')+(v.descuentoPct?' · '+v.descuentoPct+'% de descuento especial':'')],['Ofertas',v.ofertas?'Acepta recibir ofertas':'No']]);
     $('dlLVeh').innerHTML='';
   }
   $('dlLKv').innerHTML=kv.map(([k,x])=>'<dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd>').join('');
@@ -2364,7 +2545,7 @@ function gPreview(){
     const q=BP.cotizarAuto(v.vehiculo, v.perfil, d.deducible, malo?0:d.descuentoPct); const p=q&&q.planes.find(x=>x.id===d.plan); if(!p) return;
     lista=p.mensualLista; final=p.mensual;
   }
-  $('gPrev').innerHTML='<div class="tot"><span>Precio de lista</span><span class="num">'+clp(lista)+' al mes</span></div>'+extra+(final!==lista?'<div class="tot"><span>Descuento especial ('+d.descuentoPct+'%)</span><span class="num">− '+clp(lista-final)+'</span></div>':'')+'<div class="tot big"><span>Precio para el cliente</span><span class="num">'+clp(final)+' al mes</span></div>'+(final!==v.total?'<div class="hint">Antes: '+clp(v.total)+' al mes. Guarda para aplicarlo.</div>':'');
+  $('gPrev').innerHTML='<div class="tot"><span>Precio de lista</span><span class="num">'+cut(lista)+' al mes</span></div>'+extra+(final!==lista?'<div class="tot"><span>Descuento especial ('+d.descuentoPct+'%)</span><span class="num">− '+clp(lista-final)+'</span></div>':'')+'<div class="tot big"><span>Precio para el cliente</span><span class="num">'+cut(final)+' al mes</span></div>'+(final!==v.total?'<div class="hint">Antes: '+clp(v.total)+' al mes. Guarda para aplicarlo.</div>':'');
 }
 ['gPlan','gDed','gDesc','gRc','gGps','gRec'].forEach(id=>$(id).addEventListener('input',gPreview));
 function gEnlaces(v){
@@ -2382,7 +2563,7 @@ async function gGuardar(extra){
     const i=S.leads.findIndex(x=>x.id===v.id); S.leads[i]=r; $('dlLNota').value=''; rLeads(); openLead(r.id); return r;
   }catch(e){ msg('gMsg',e.message||'No pudimos guardar.','err'); return null; }
 }
-$('dlLSave').addEventListener('click',async ()=>{ const r=await gGuardar(); if(r) toast('Cotización guardada: '+clp(r.total)+' al mes.'); });
+$('dlLSave').addEventListener('click',async ()=>{ const r=await gGuardar(); if(r) toast('Cotización guardada: '+cut(r.total)+' al mes.'); });
 /* Al enviar, primero se guarda lo que esté en pantalla, así el cliente ve ese precio. */
 ['gWa','gMail'].forEach(id=>$(id).addEventListener('click',async e=>{
   e.preventDefault(); const w=id==='gWa'?window.open('','_blank'):null;
