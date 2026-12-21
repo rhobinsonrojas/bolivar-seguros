@@ -3,8 +3,11 @@
 Demo de una aseguradora **ficticia**. No cobra ni emite pólizas reales.
 Usa solo datos de prueba.
 
-- **Cotizador para el cliente** (`/`): escribe la patente, ve el precio al instante, deja sus datos y paga (pago simulado).
-- **CRM interno** (`/#crm`, con contraseña): ventas, campañas, corredores, listas de precios, comisiones y liquidación mensual.
+- **Cotizador SOAP** (`/#soap`): escribe la patente, ve el precio al instante, deja sus datos y paga (pago simulado).
+- **Inicio** (`/`): menú del sitio y acceso a los tres cotizadores y al CRM.
+- **Seguro de auto** (`/#auto`): patente, 3 preguntas y precio mensual de 3 planes (Terceros, Pérdida total + RC, Todo riesgo) con deducible a elección. El contacto se pide solo para guardar o contratar.
+- **Miniflotas** (`/#flotas`): de 3 a 10 vehículos, precio indicativo por vehículo y total, con descuento por volumen; termina en una solicitud para un ejecutivo.
+- **CRM interno** (`/#crm`, con contraseña): ventas, campañas, corredores, listas de precios, comisiones, liquidación mensual y la pestaña «Auto y flotas».
 
 ## Cómo está armado
 
@@ -12,7 +15,7 @@ Usa solo datos de prueba.
 |---|---|
 | `server.js` | Servidor Express. Sirve la página, guarda las cotizaciones y protege el CRM. |
 | `public/index.html` | Cotizador y CRM (una sola página). |
-| `public/precios.js` | Motor de precios y comisiones. Lo usan la página y el servidor. |
+| `public/precios.js` | Motor de precios y comisiones (SOAP, auto y miniflotas). Lo usan la página y el servidor. Las tarifas de auto y flotas son ilustrativas. |
 | `lib/store.js` | Guarda los datos en MySQL; sin MySQL, en `data/db.json`. |
 | `lib/semilla.json` | Datos de ejemplo que se cargan la primera vez. |
 
