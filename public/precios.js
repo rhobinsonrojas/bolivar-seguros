@@ -59,22 +59,53 @@
   const AUTO = {
     tipos: { auto: 13500000, sw: 19000000, jeep: 24000000, camioneta: 21000000, furgon: 17000000 },
     premium: ['AUDI', 'BMW', 'MERCEDES-BENZ', 'MERCEDES', 'VOLVO', 'LEXUS', 'PORSCHE', 'LAND ROVER', 'JAGUAR', 'MINI'],
+    /* Seis planes por nivel de cobertura (S, M, L, XL), al estilo del mercado chileno. */
     planes: [
-      { id: 'terceros', nombre: 'Terceros', fijo: 120000, pct: 0.004, conDeducible: false, cubre: 'Daños a terceros (RC) hasta UF 500, defensa penal y asistencia en ruta' },
-      { id: 'pt_rc', nombre: 'Pérdida total + RC', fijo: 60000, pct: 0.016, conDeducible: true, cubre: 'Robo y pérdida total, RC hasta UF 1.000 y asistencia en ruta' },
-      { id: 'todo', nombre: 'Todo riesgo', fijo: 60000, pct: 0.031, conDeducible: true, maxAntiguedad: 12, cubre: 'Daños propios, robo, RC hasta UF 1.000, auto de reemplazo 15 días y cristales' }
+      { id: 's', nombre: 'Plan S', corto: 'Solo daños a terceros', fijo: 110000, pct: 0.003, conDeducible: false, rc: 500,
+        cubre: 'Daños a terceros hasta UF 500, defensa penal, grúa y asistencia 24/7' },
+      { id: 'm_est', nombre: 'Plan M Estándar', corto: 'Robo y pérdida total', fijo: 80000, pct: 0.011, conDeducible: false, rc: 500, maxAntiguedad: 20,
+        cubre: 'Robo, hurto y pérdida total, daños a terceros hasta UF 500 y grúa' },
+      { id: 'm', nombre: 'Plan M', corto: 'Robo y pérdida total +', fijo: 90000, pct: 0.014, conDeducible: false, rc: 1000, maxAntiguedad: 20,
+        cubre: 'Robo y pérdida total, terceros hasta UF 1.000, daños en el extranjero y asiento pasajero UF 400' },
+      { id: 'l_est', nombre: 'Plan L Estándar', corto: 'Daños propios', fijo: 70000, pct: 0.026, conDeducible: true, rc: 500, maxAntiguedad: 20,
+        cubre: 'Choques, robo y pérdida total, terceros hasta UF 500, taller multimarca y auto de reemplazo 15 días' },
+      { id: 'l', nombre: 'Plan L', corto: 'Daños propios +', fijo: 80000, pct: 0.032, conDeducible: true, rc: 1500, maxAntiguedad: 20,
+        cubre: 'Choques, robo y pérdida total, terceros hasta UF 1.500, extranjero y auto de reemplazo 30 días' },
+      { id: 'xl', nombre: 'Plan XL', corto: 'La más completa', fijo: 100000, pct: 0.040, conDeducible: true, rc: 3000, maxAntiguedad: 20,
+        cubre: 'Todo lo del L con terceros hasta UF 3.000, accesorios sin tope, auto de reemplazo 45 días y asistencia plus' }
+    ],
+    planDefecto: 'l',
+    /* Tabla para comparar planes: [fila, S, M Estándar, M, L Estándar, L, XL] */
+    comparar: [
+      ['Daños a terceros (RC)', 'UF 500', 'UF 500', 'UF 1.000', 'UF 500', 'UF 1.500', 'UF 3.000'],
+      ['Robo, hurto y uso no autorizado', 'No', 'Sí', 'Sí', 'Sí', 'Sí', 'Sí'],
+      ['Pérdida total', 'No', 'Sí', 'Sí', 'Sí', 'Sí', 'Sí'],
+      ['Daños propios por choque (pérdida parcial)', 'No', 'No', 'No', 'Sí', 'Sí', 'Sí'],
+      ['Robo de accesorios', 'No', 'No', 'No', '10% (tope UF 20)', '15% (tope UF 80)', 'Sin tope'],
+      ['Daños en el extranjero', 'No', 'No', 'Sí', 'No', 'Sí', 'Sí'],
+      ['Asiento pasajero', 'No', 'No', 'UF 400', 'No', 'UF 450', 'UF 600'],
+      ['Taller', '—', '—', '—', 'Multimarca', 'Red Bolívar (marca opcional)', 'Multimarca o red (libre elección opcional)'],
+      ['Auto de reemplazo', 'No', 'No', 'No', '15 días', '30 días', '45 días'],
+      ['Conductor de reemplazo', 'No', 'No', 'No', 'Sí', 'Hasta 45 días', 'Sí'],
+      ['Grúa y asistencia', 'Básica 24/7', 'Básica 24/7', 'Grúa 24/7', 'Grúa y reparación en el lugar', 'Asistencia B', 'Asistencia plus, grúa 300 km'],
+      ['Defensa penal', 'Sí', 'Sí', 'Sí', 'Sí', 'Sí', 'Sí'],
+      ['Deducible', 'No aplica', 'No aplica', 'No aplica', 'Elegible', 'Elegible', 'Elegible'],
+      ['Antigüedad máxima del auto', 'Sin límite', '20 años', '20 años', '20 años', '20 años', '20 años']
     ],
     edad: { '18-24': 1.45, '25-29': 1.2, '30-59': 1, '60+': 1.12 },
     siniestros: { '0': 1, '1': 1.25, '2': 1.5 },
     uso: { particular: 1, mixto: 1.12 },
-    deducibles: [0, 3, 5, 10, 15],
-    deducible: { 0: 1.22, 3: 1.08, 5: 1, 10: 0.86, 15: 0.78 },
+    deducibles: [0, 3, 5, 10, 20, 30, 40, 50],
+    deducible: { 0: 1.25, 3: 1.1, 5: 1, 10: 0.87, 20: 0.76, 30: 0.69, 40: 0.64, 50: 0.6 },
     region: r => r === 'RM' ? 1.1 : 0.92
   };
+  /* Descuento comercial que puede aplicar el equipo en el CRM, según rol. Sobre eso, pide aprobación. */
+  const GESTION = { descMax: { ejecutivo: 15, corredor: 10 } };
+  const descV = d => Math.max(0, Math.min(30, Math.round(Number(d) || 0)));
   const FLOTA = {
     min: 3, max: 25,
-    planes: { completa: 'todo', pt_rc: 'pt_rc', rc: 'terceros' },
-    planNombre: { completa: 'Cobertura completa', pt_rc: 'Pérdida total + RC', rc: 'Solo RC' },
+    planes: { completa: 'l', pt_rc: 'm', rc: 's' },
+    planNombre: { completa: 'Plan L · daños propios', pt_rc: 'Plan M · robo y pérdida total', rc: 'Plan S · solo terceros' },
     rc: { 1000: 1, 1500: 1.04, 2000: 1.08 },
     usoVeh: { pasajeros: 1, carga: 1.1, reparto: 1.18 },
     conductor: { fijo: 1, rotativo: 1.1 },
@@ -94,18 +125,19 @@
   }
   const antiguedad = (v, hoy = new Date()) => Math.max(0, hoy.getFullYear() - (Number(v && v.anio) || hoy.getFullYear()));
   /* Precio de cada plan para un vehículo y un perfil. Devuelve null si faltan datos. */
-  function cotizarAuto(v, perfil, deducible) {
+  function cotizarAuto(v, perfil, deducible, descuentoPct) {
     const valor = valorReferencial(v); if (!valor || !perfil) return null;
     const fe = AUTO.edad[perfil.edad], fs = AUTO.siniestros[String(perfil.siniestros)], fu = AUTO.uso[perfil.uso];
     if (!fe || !fs || !fu || !perfil.region) return null;
     const ded = AUTO.deducibles.includes(Number(deducible)) ? Number(deducible) : 5;
-    const ant = antiguedad(v);
+    const ant = antiguedad(v), dsc = descV(descuentoPct);
     const planes = AUTO.planes.map(p => {
       const disponible = !(p.maxAntiguedad && ant > p.maxAntiguedad);
-      const anual = Math.round((p.fijo + valor * p.pct) * fe * fs * fu * AUTO.region(perfil.region) * (p.conDeducible ? AUTO.deducible[ded] : 1));
-      return { id: p.id, nombre: p.nombre, cubre: p.cubre, disponible, deducible: p.conDeducible ? ded : 0, anual, mensual: r10(anual / 12) };
+      const lista = Math.round((p.fijo + valor * p.pct) * fe * fs * fu * AUTO.region(perfil.region) * (p.conDeducible ? AUTO.deducible[ded] : 1));
+      const anual = Math.round(lista * (1 - dsc / 100));
+      return { id: p.id, nombre: p.nombre, corto: p.corto, cubre: p.cubre, disponible, deducible: p.conDeducible ? ded : 0, anual, mensual: r10(anual / 12), mensualLista: r10(lista / 12) };
     });
-    return { valor, deducible: ded, planes };
+    return { valor, deducible: ded, descuentoPct: dsc, planes };
   }
   /* Precio indicativo de una miniflota: cada vehículo con el plan de la flota (o el suyo). */
   function cotizarFlota(f) {
@@ -119,14 +151,15 @@
       let plan = FLOTA.planes[v.plan] ? v.plan : planFlota;
       const p = AUTO.planes.find(x => x.id === FLOTA.planes[plan]);
       const ant = antiguedad(v), forzado = ant > 15 && plan !== 'rc';
-      const pf = forzado ? AUTO.planes.find(x => x.id === 'terceros') : p;
+      const pf = forzado ? AUTO.planes.find(x => x.id === 's') : p;
       if (forzado) plan = 'rc';
       const valor = valorReferencial(v);
       const anual = valor ? Math.round((pf.fijo + valor * pf.pct) * frc * fh * (FLOTA.usoVeh[v.uso] || 1) * (FLOTA.conductor[v.conductor] || 1) * (pf.conDeducible ? AUTO.deducible[ded] : 1)) : 0;
       return { patente: v.patente, plan, planNombre: FLOTA.planNombre[plan], forzado, valor, anual, mensual: r10(anual / 12) };
     });
-    const bruto = items.reduce((a, x) => a + x.anual, 0), pct = FLOTA.volumen(n), desc = Math.round(bruto * pct / 100), anual = bruto - desc;
-    return { items, plan: planFlota, deducible: ded, rc: Number(f.rc) || 1000, bruto, descuentoPct: pct, descuento: desc, anual, mensual: r10(anual / 12), rango: [r10(anual * 0.85 / 12), r10(anual * 1.15 / 12)] };
+    const bruto = items.reduce((a, x) => a + x.anual, 0), pct = FLOTA.volumen(n), desc = Math.round(bruto * pct / 100);
+    const dg = descV(f.descGestion), descG = Math.round((bruto - desc) * dg / 100), anual = bruto - desc - descG;
+    return { items, plan: planFlota, deducible: ded, rc: Number(f.rc) || 1000, bruto, descuentoPct: pct, descuento: desc, descGestionPct: dg, descGestion: descG, anual, mensual: r10(anual / 12), rango: [r10(anual * 0.85 / 12), r10(anual * 1.15 / 12)] };
   }
-  return { crear, clp, hoyISO, intv, pctv, r10, pctTxt, decTxt, AUTO, FLOTA, valorReferencial, cotizarAuto, cotizarFlota };
+  return { crear, clp, hoyISO, intv, pctv, r10, pctTxt, decTxt, AUTO, FLOTA, GESTION, valorReferencial, cotizarAuto, cotizarFlota };
 });

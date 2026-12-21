@@ -223,12 +223,21 @@ function leerContacto(c, conRut) {
   if (conRut && !rutBody) return null;
   return { nombre: txt(c.nombre, 80), rut: txt(c.rut, 14), rutBody: rutBody || '', email, celular: cel, cargo: txt(c.cargo, 60), horario: txt(c.horario, 40) };
 }
-function precioAuto(veh, perfil, plan, deducible) {
-  const q = Precios.cotizarAuto(veh, perfil, deducible); if (!q) return null;
-  const elegido = q.planes.find(p => p.id === plan && p.disponible) || q.planes.find(p => p.id === 'pt_rc' && p.disponible) || q.planes.find(p => p.disponible);
-  return { valorReferencial: q.valor, deducible: q.deducible, plan: elegido.id, planNombre: elegido.nombre, total: elegido.mensual, anual: elegido.anual, planes: q.planes.map(p => ({ id: p.id, nombre: p.nombre, mensual: p.mensual, disponible: p.disponible })) };
+function precioAuto(veh, perfil, plan, deducible, descuentoPct) {
+  const q = Precios.cotizarAuto(veh, perfil, deducible, descuentoPct); if (!q) return null;
+  const elegido = q.planes.find(p => p.id === plan && p.disponible) || q.planes.find(p => p.id === Precios.AUTO.planDefecto && p.disponible) || q.planes.find(p => p.disponible);
+  return { valorReferencial: q.valor, deducible: q.deducible, descuentoPct: q.descuentoPct, plan: elegido.id, planNombre: elegido.nombre, total: elegido.mensual, totalLista: elegido.mensualLista, anual: elegido.anual, planes: q.planes.map(p => ({ id: p.id, nombre: p.nombre, mensual: p.mensual, mensualLista: p.mensualLista, disponible: p.disponible })) };
 }
-const publicaAuto = v => ({ id: v.id, folio: v.folio, producto: 'auto', patente: v.patente, vehiculo: v.vehiculo, perfil: v.perfil, historialFuente: v.historialFuente, plan: v.plan, planNombre: v.planNombre, deducible: v.deducible, total: v.total, anual: v.anual, planes: v.planes, estado: v.estado });
+/* Lo que ve el cliente: sin datos internos (notas, comisiones, token). */
+const gestionPublica = g => g ? { nombre: g.nombre, rol: g.rol } : null;
+const publicaAuto = v => ({ id: v.id, folio: v.folio, producto: 'auto', patente: v.patente, vehiculo: v.vehiculo, perfil: v.perfil, historialFuente: v.historialFuente, plan: v.plan, planNombre: v.planNombre, deducible: v.deducible, descuentoPct: v.descuentoPct || 0, total: v.total, totalLista: v.totalLista, anual: v.anual, planes: v.planes, estado: v.estado, nombre: ((v.contacto || {}).nombre || '').split(' ')[0], gestion: gestionPublica(v.gestion) });
+/* Quién cotiza: el cliente en el sitio, o alguien del equipo con sesión en el CRM (cotización asistida). */
+function origen(req) {
+  const s = leerSesion(req);
+  if (!s || !s.rol) return { cotizador: 'web', canal: 'directo' };
+  return { cotizador: 'crm', canal: s.rol, corredorId: s.corredorId || '', creadoPor: s.nombre + ' (' + rolTxt(s.rol) + ')', gestion: { nombre: s.nombre, rol: s.rol, corredorId: s.corredorId || '' } };
+}
+const rolTxt = r => r === 'corredor' ? 'corredor' : 'ejecutivo';
 
 /* Cotizar: se piden los datos de contacto y el RUT antes del precio, porque la siniestralidad sale del RUT. */
 app.post('/api/auto/cotizaciones', limitador(60, 60 * 60e3), asincrono(async (req, res) => {
@@ -242,10 +251,12 @@ app.post('/api/auto/cotizaciones', limitador(60, 60 * 60e3), asincrono(async (re
   if (patente && !PATENTE.test(patente)) return res.status(400).json({ error: 'Patente no válida' });
   const h = Historial.persona(contacto.rutBody);
   const perfil = { ...perfil0, siniestros: String(Math.min(2, h.siniestros)) };
-  const precio = precioAuto(veh, perfil, b.plan, b.deducible);
+  const precio = precioAuto(veh, perfil, b.plan, b.deducible, 0);
   if (!precio) return res.status(400).json({ error: 'No pudimos calcular el precio' });
-  const now = Date.now(), id = nuevoId();
-  const venta = { producto: 'auto', ...precio, patente, vehiculo: veh, perfil, historialFuente: h.fuente, estado: 'cotizado', cotizador: 'web', canal: 'directo', contacto, consentimiento: true, ofertas: !!b.ofertas, folio: 'BA-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: EVENTOS_AUTO.cotizado + ' · historial: ' + perfil.siniestros + ' siniestro(s) en 3 años (' + h.fuente + ')' }], notas: [], ejemplo: false };
+  const now = Date.now(), id = nuevoId(), o = origen(req);
+  const hist0 = [{ t: now, ev: EVENTOS_AUTO.cotizado + ' · historial: ' + perfil.siniestros + ' siniestro(s) en 3 años (' + h.fuente + ')' }];
+  if (o.gestion) hist0.unshift({ t: now, ev: 'Cotización asistida por ' + o.gestion.nombre + ' (' + rolTxt(o.gestion.rol) + ')' });
+  const venta = { producto: 'auto', ...precio, patente, vehiculo: veh, perfil, historialFuente: h.fuente, estado: 'cotizado', ...o, contacto, consentimiento: true, ofertas: !!b.ofertas, folio: 'BA-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: hist0, notas: [], ejemplo: false };
   await store.guardar('ventas', id, venta);
   res.status(201).json({ ...publicaAuto({ ...venta, id }), token: venta.token });
 }));
@@ -255,7 +266,7 @@ app.put('/api/auto/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async
   const v = await store.obtener('ventas', String(req.params.id));
   if (!v || v.producto !== 'auto' || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
   const b = req.body || {}, now = Date.now(), historial = [...(v.historial || [])];
-  const cambios = precioAuto(v.vehiculo, v.perfil, b.plan || v.plan, b.deducible != null ? b.deducible : v.deducible) || {};
+  const cambios = precioAuto(v.vehiculo, v.perfil, b.plan || v.plan, b.deducible != null ? b.deducible : v.deducible, v.descuentoPct) || {};
   if (b.accion === 'guardar' || b.accion === 'contratar') {
     const est = b.accion === 'contratar' ? 'quiere_contratar' : (v.estado === 'quiere_contratar' ? v.estado : 'guardo');
     if (est !== v.estado || b.accion === 'contratar') { cambios.estado = est; historial.push({ t: now, ev: EVENTOS_AUTO[est] + ' · ' + (cambios.planNombre || v.planNombre) + ' ' + clpTxt(cambios.total || v.total) + '/mes' }); }
@@ -263,6 +274,14 @@ app.put('/api/auto/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async
   const nueva = { ...v, ...cambios, historial, actualizadoEn: now };
   await store.guardar('ventas', v.id, nueva);
   res.json(publicaAuto(nueva));
+}));
+
+/* Retomar una cotización de auto con el enlace que envía el ejecutivo (o el mismo cliente). */
+app.get('/api/auto/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req, res) => {
+  const v = await store.obtener('ventas', String(req.params.id));
+  if (!v || v.producto !== 'auto' || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
+  res.set('Cache-Control', 'no-store');
+  res.json(publicaAuto(v));
 }));
 
 /* ---------- Miniflotas ---------- */
@@ -288,11 +307,12 @@ function precioFlota(base, b) {
   const F = Precios.FLOTA;
   const opciones = { plan: F.planes[b.plan] ? b.plan : base.plan, rc: [1000, 1500, 2000].includes(Number(b.rc)) ? Number(b.rc) : base.rc, deducible: b.deducible != null ? b.deducible : base.deducible, gps: b.gps != null ? !!b.gps : !!base.gps, recinto: b.recinto != null ? !!b.recinto : !!base.recinto };
   const vehiculos = base.vehiculos.map((v, i) => { const p = ((b.planes || [])[i]); return p !== undefined ? { ...v, plan: F.planes[p] ? p : '' } : v; });
-  const q = Precios.cotizarFlota({ ...opciones, siniestros: base.siniestros, region: base.empresa.region, vehiculos });
+  const descGestionPct = b.descGestionPct != null ? b.descGestionPct : (base.descGestionPct || 0);
+  const q = Precios.cotizarFlota({ ...opciones, siniestros: base.siniestros, region: base.empresa.region, vehiculos, descGestion: descGestionPct });
   if (!q) return null;
-  return { ...opciones, vehiculos, plan: q.plan, planNombre: F.planNombre[q.plan], rc: q.rc, deducible: q.deducible, items: q.items, bruto: q.bruto, descuentoPct: q.descuentoPct, descuento: q.descuento, anual: q.anual, total: q.mensual, rango: q.rango };
+  return { ...opciones, vehiculos, plan: q.plan, planNombre: F.planNombre[q.plan], rc: q.rc, deducible: q.deducible, items: q.items, bruto: q.bruto, descuentoPct: q.descuentoPct, descuento: q.descuento, descGestionPct: q.descGestionPct, descGestion: q.descGestion, anual: q.anual, total: q.mensual, rango: q.rango };
 }
-const publicaFlota = v => ({ id: v.id, folio: v.folio, producto: 'flota', siniestros: v.siniestros, historialFuente: v.historialFuente, plan: v.plan, rc: v.rc, deducible: v.deducible, gps: v.gps, recinto: v.recinto, items: v.items, bruto: v.bruto, descuentoPct: v.descuentoPct, descuento: v.descuento, anual: v.anual, total: v.total, rango: v.rango, estado: v.estado });
+const publicaFlota = v => ({ id: v.id, folio: v.folio, producto: 'flota', siniestros: v.siniestros, historialFuente: v.historialFuente, plan: v.plan, rc: v.rc, deducible: v.deducible, gps: v.gps, recinto: v.recinto, items: v.items, vehiculos: v.vehiculos, empresa: v.empresa ? { razon: v.empresa.razon, region: v.empresa.region } : null, bruto: v.bruto, descuentoPct: v.descuentoPct, descuento: v.descuento, descGestionPct: v.descGestionPct || 0, descGestion: v.descGestion || 0, anual: v.anual, total: v.total, rango: v.rango, estado: v.estado, nombre: ((v.contacto || {}).nombre || '').split(' ')[0], gestion: gestionPublica(v.gestion) });
 
 /* Cotizar: datos de la empresa y del contacto antes del precio; la siniestralidad sale del RUT de la empresa. */
 app.post('/api/flotas/cotizaciones', limitador(30, 60 * 60e3), asincrono(async (req, res) => {
@@ -305,8 +325,10 @@ app.post('/api/flotas/cotizaciones', limitador(30, 60 * 60e3), asincrono(async (
   const base = { ...f, siniestros: h.siniestros, plan: 'completa', rc: 1000, deducible: 5, gps: false, recinto: false };
   const precio = precioFlota(base, b);
   if (!precio) return res.status(400).json({ error: 'No pudimos calcular el precio' });
-  const now = Date.now(), id = nuevoId();
-  const venta = { producto: 'flota', empresa: f.empresa, siniestros: h.siniestros, historialFuente: h.fuente, ...precio, contacto, consentimiento: true, ofertas: !!b.ofertas, estado: 'cotizado', cotizador: 'web', canal: 'directo', folio: 'BF-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: 'Cotizó ' + f.vehiculos.length + ' vehículos · ' + clpTxt(precio.total) + '/mes indicativo · historial: ' + h.siniestros + ' siniestro(s) en 12 meses (' + h.fuente + ')' }], notas: [], ejemplo: false };
+  const now = Date.now(), id = nuevoId(), o = origen(req);
+  const hist0 = [{ t: now, ev: 'Cotizó ' + f.vehiculos.length + ' vehículos · ' + clpTxt(precio.total) + '/mes indicativo · historial: ' + h.siniestros + ' siniestro(s) en 12 meses (' + h.fuente + ')' }];
+  if (o.gestion) hist0.unshift({ t: now, ev: 'Cotización asistida por ' + o.gestion.nombre + ' (' + rolTxt(o.gestion.rol) + ')' });
+  const venta = { producto: 'flota', empresa: f.empresa, siniestros: h.siniestros, historialFuente: h.fuente, ...precio, contacto, consentimiento: true, ofertas: !!b.ofertas, estado: 'cotizado', ...o, folio: 'BF-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: hist0, notas: [], ejemplo: false };
   await store.guardar('ventas', id, venta);
   res.status(201).json({ ...publicaFlota({ ...venta, id }), token: venta.token });
 }));
@@ -316,8 +338,8 @@ app.put('/api/flotas/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(asy
   const v = await store.obtener('ventas', String(req.params.id));
   if (!v || v.producto !== 'flota' || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
   const b = req.body || {}, now = Date.now(), historial = [...(v.historial || [])];
-  const cambios = precioFlota(v, b) || {};
-  if (b.accion === 'solicitar' && v.estado === 'cotizado') {
+  const cambios = precioFlota(v, { ...b, descGestionPct: undefined }) || {};
+  if (b.accion === 'solicitar' && ['cotizado', 'propuesta'].includes(v.estado)) {
     cambios.estado = 'solicitud';
     if (b.horario) cambios.contacto = { ...v.contacto, horario: txt(b.horario, 40) };
     historial.push({ t: now, ev: 'Pidió la propuesta formal · ' + (cambios.planNombre || v.planNombre) + ' · ' + clpTxt(cambios.total || v.total) + '/mes indicativo' });
@@ -325,6 +347,13 @@ app.put('/api/flotas/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(asy
   const nueva = { ...v, ...cambios, historial, actualizadoEn: now };
   await store.guardar('ventas', v.id, nueva);
   res.json(publicaFlota(nueva));
+}));
+
+app.get('/api/flotas/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req, res) => {
+  const v = await store.obtener('ventas', String(req.params.id));
+  if (!v || v.producto !== 'flota' || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
+  res.set('Cache-Control', 'no-store');
+  res.json(publicaFlota(v));
 }));
 
 /* ---------- CRM con contraseña ---------- */
@@ -339,24 +368,69 @@ function leerSesion(req) {
 const conSesion = (req, res, next) => leerSesion(req) ? next() : res.status(401).json({ error: 'Inicia sesión para entrar al CRM.' });
 const cookie = (valor, maxAge) => `bs_sesion=${valor}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${process.env.NODE_ENV === 'development' ? '' : '; Secure'}`;
 
-app.post('/api/login', limitador(10, 15 * 60e3), (req, res) => {
+app.post('/api/login', limitador(10, 15 * 60e3), asincrono(async (req, res) => {
   if (!CLAVE_CRM) return res.status(503).json({ error: 'Falta configurar la contraseña del CRM (variable CRM_PASSWORD en Hostinger).' });
-  if (!igual(String((req.body || {}).password || ''), CLAVE_CRM)) return res.status(401).json({ error: 'Contraseña incorrecta.' });
-  res.set('Set-Cookie', cookie(firmar({ exp: Date.now() + HORAS_SESION * 3600e3 }), HORAS_SESION * 3600));
-  res.json({ ok: true });
-});
+  const b = req.body || {};
+  if (!igual(String(b.password || ''), CLAVE_CRM)) return res.status(401).json({ error: 'Contraseña incorrecta.' });
+  /* Demo: una sola contraseña y la persona dice quién es. En producción, un usuario por persona. */
+  const rol = b.rol === 'corredor' ? 'corredor' : 'ejecutivo';
+  let corredorId = '', nombre = txt(b.nombre, 60);
+  if (rol === 'corredor') {
+    const cor = (await catalogo()).corredores.find(r => r.id === String(b.corredorId || '') && r.activo !== false);
+    if (!cor) return res.status(400).json({ error: 'Elige tu corredora.' });
+    corredorId = cor.id; nombre = nombre || cor.nombre;
+  }
+  const ses = { exp: Date.now() + HORAS_SESION * 3600e3, rol, corredorId, nombre: nombre || 'Ejecutivo Bolívar' };
+  res.set('Set-Cookie', cookie(firmar(ses), HORAS_SESION * 3600));
+  res.json({ ok: true, rol, corredorId, nombre: ses.nombre });
+}));
 app.post('/api/logout', (req, res) => { res.set('Set-Cookie', cookie('', 0)); res.json({ ok: true }); });
-app.get('/api/crm/sesion', conSesion, (req, res) => res.json({ ok: true }));
+const sesionDe = req => { const s = leerSesion(req) || {}; return { rol: s.rol || 'ejecutivo', corredorId: s.corredorId || '', nombre: s.nombre || 'Ejecutivo Bolívar' }; };
+const soloEjecutivo = (req, res, next) => sesionDe(req).rol === 'ejecutivo' ? next() : res.status(403).json({ error: 'Esto solo lo puede cambiar un ejecutivo de Bolívar.' });
+/* Un corredor ve y gestiona solo lo suyo. */
+const esSuya = (ses, v) => ses.rol === 'ejecutivo' || (v.corredorId && v.corredorId === ses.corredorId);
+app.get('/api/crm/sesion', conSesion, (req, res) => res.json({ ok: true, ...sesionDe(req), descMax: Precios.GESTION.descMax[sesionDe(req).rol] }));
 
 app.get('/api/crm/datos', conSesion, asincrono(async (req, res) => {
-  const [tarifas, listas, cotizadores, corredores, ventas, config] = await Promise.all(COLECCIONES.map(c => store.listar(c)));
+  const [tarifas, listas, cotizadores, corredores, ventas0, config] = await Promise.all(COLECCIONES.map(c => store.listar(c)));
+  const ses = sesionDe(req);
+  const ventas = ventas0.filter(v => esSuya(ses, v));
   ventas.sort((a, b) => (b.creadoEn || 0) - (a.creadoEn || 0));
   res.set('Cache-Control', 'no-store');
-  res.json({ tarifas, listas, cotizadores, corredores, ventas: ventas.slice(0, 800), config: config.find(c => c.id === 'general') || { vigenciaHasta: '2027-03-31' } });
+  res.json({ sesion: { ...ses, descMax: Precios.GESTION.descMax[ses.rol] }, tarifas, listas, cotizadores: ses.rol === 'corredor' ? cotizadores.filter(c => c.corredorId === ses.corredorId) : cotizadores, corredores, ventas: ventas.slice(0, 800), config: config.find(c => c.id === 'general') || { vigenciaHasta: '2027-03-31' } });
+}));
+
+/* Gestionar una cotización de auto o flota desde el CRM: plan, deducible, descuento, estado y nota.
+   El precio lo recalcula el servidor y el descuento tiene tope según el rol. */
+app.put('/api/crm/cotizaciones/:id', conSesion, asincrono(async (req, res) => {
+  const ses = sesionDe(req), b = req.body || {};
+  const v = await store.obtener('ventas', String(req.params.id));
+  if (!v || !['auto', 'flota'].includes(v.producto) || !esSuya(ses, v)) return res.status(404).json({ error: 'No encontramos esa cotización.' });
+  const max = Precios.GESTION.descMax[ses.rol], desc = b.descuentoPct != null ? Math.round(Number(b.descuentoPct)) : null;
+  if (desc != null && !(desc >= 0 && desc <= max)) return res.status(400).json({ error: 'Como ' + rolTxt(ses.rol) + ' puedes aplicar hasta ' + max + '% de descuento. Para más, pide aprobación a tu jefatura.' });
+  const now = Date.now(), historial = [...(v.historial || [])], quien = ses.nombre + ' (' + rolTxt(ses.rol) + ')';
+  let cambios;
+  if (v.producto === 'auto') {
+    const d = desc != null ? desc : (v.descuentoPct || 0);
+    cambios = precioAuto(v.vehiculo, v.perfil, b.plan || v.plan, b.deducible != null ? b.deducible : v.deducible, d);
+  } else {
+    cambios = precioFlota(v, { plan: b.plan, rc: b.rc, deducible: b.deducible, gps: b.gps, recinto: b.recinto, planes: b.planes, descGestionPct: desc != null ? desc : (v.descGestionPct || 0) });
+  }
+  if (!cambios) return res.status(400).json({ error: 'No pudimos recalcular el precio.' });
+  const dAntes = v.producto === 'auto' ? (v.descuentoPct || 0) : (v.descGestionPct || 0), dAhora = v.producto === 'auto' ? cambios.descuentoPct : cambios.descGestionPct;
+  if (cambios.total !== v.total || cambios.plan !== v.plan || dAntes !== dAhora) historial.push({ t: now, ev: quien + ' ajustó la cotización: ' + cambios.planNombre + (dAhora ? ' con ' + dAhora + '% de descuento' : '') + ' · ' + clpTxt(cambios.total) + '/mes' });
+  const EST = ['cotizado', 'guardo', 'quiere_contratar', 'solicitud', 'evaluacion', 'propuesta', 'inspeccion', 'emitido', 'perdido'];
+  if (b.estado && EST.includes(b.estado) && b.estado !== v.estado) { cambios.estado = b.estado; historial.push({ t: now, ev: quien + ' cambió el estado a «' + b.estado + '»' }); }
+  if (b.accion === 'enviar') { historial.push({ t: now, ev: quien + ' envió la cotización al cliente (' + (b.medio === 'whatsapp' ? 'WhatsApp' : b.medio === 'correo' ? 'correo' : 'enlace copiado') + ')' }); if (!cambios.estado && ['cotizado', 'guardo', 'solicitud', 'evaluacion'].includes(v.estado)) cambios.estado = v.producto === 'flota' ? 'propuesta' : 'guardo'; }
+  const notas = [...(v.notas || [])]; if (txt(b.nota)) notas.push({ t: now, txt: txt(b.nota, 500), por: quien });
+  const gestion = { nombre: ses.nombre, rol: ses.rol, corredorId: ses.corredorId || (v.gestion || {}).corredorId || '', en: now };
+  const nueva = { ...v, ...cambios, gestion, historial, notas, actualizadoEn: now };
+  await store.guardar('ventas', v.id, nueva);
+  res.json(nueva);
 }));
 
 const docValido = (col, id) => COLECCIONES.includes(col) && /^[A-Za-z0-9_-]{1,120}$/.test(id) && (col !== 'config' || id === 'general');
-app.put('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+app.put('/api/crm/doc/:col/:id', conSesion, soloEjecutivo, asincrono(async (req, res) => {
   const { col, id } = req.params, data = (req.body || {}).data;
   if (!docValido(col, id) || !data || typeof data !== 'object') return res.status(400).json({ error: 'Documento no válido' });
   await store.guardar(col, id, data);
@@ -368,13 +442,15 @@ app.patch('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
   if (!docValido(col, id) || !data || typeof data !== 'object') return res.status(400).json({ error: 'Documento no válido' });
   const actual = await store.obtener(col, id);
   if (!actual) return res.status(404).json({ error: 'No existe' });
+  const ses = sesionDe(req);
+  if (ses.rol !== 'ejecutivo' && (col !== 'ventas' || !esSuya(ses, actual))) return res.status(403).json({ error: 'Esto solo lo puede cambiar un ejecutivo de Bolívar.' });
   const nuevo = { ...actual, ...data };
   if (col === 'ventas' && data.estado === 'pagado' && !actual.pagadoEn) nuevo.pagadoEn = Date.now();
   await store.guardar(col, id, nuevo);
   if (col !== 'ventas') invalidar();
   res.json({ ok: true });
 }));
-app.delete('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+app.delete('/api/crm/doc/:col/:id', conSesion, soloEjecutivo, asincrono(async (req, res) => {
   const { col, id } = req.params;
   if (!docValido(col, id)) return res.status(400).json({ error: 'Documento no válido' });
   await store.borrar(col, id);

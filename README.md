@@ -5,8 +5,9 @@ Usa solo datos de prueba.
 
 - **Cotizador SOAP** (`/#soap`): escribe la patente, ve el precio al instante, deja sus datos y paga (pago simulado).
 - **Inicio** (`/`): menú del sitio y acceso a los tres cotizadores y al CRM.
-- **Seguro de auto** (`/#auto`): 1) el auto (patente o modelo), 2) nombre, RUT, correo y celular, 3) precio mensual de 3 planes (Terceros, Pérdida total + RC, Todo riesgo) con deducible a elección. El precio se muestra después de los datos porque depende del historial de siniestros del RUT.
+- **Seguro de auto** (`/#auto`): 1) el auto (patente o modelo), 2) nombre, RUT, correo y celular, 3) precio mensual de 6 planes (S, M Estándar, M, L Estándar, L y XL, con la estructura de planes del mercado chileno) y tabla para compararlos; deducible de 0 a UF 50 en los planes con daños propios. El precio se muestra después de los datos porque depende del historial de siniestros del RUT.
 - **Miniflotas** (`/#flotas`): 1) empresa (RUT) y contacto, 2) vehículos, a mano o subiendo la plantilla Excel (`public/plantilla-miniflotas.xlsx`), 3) precio indicativo por vehículo y total, de 3 a 25 vehículos, con descuento por volumen y ajuste por siniestros de la empresa; termina en una solicitud para un ejecutivo.
+- **CRM para ejecutivos y corredores**: al entrar se elige el rol. Desde «Auto y flotas» se retoma cualquier cotización del sitio: cambiar plan, deducible (y RC, GPS o recinto en flotas), aplicar un descuento especial (hasta 15% ejecutivo, 10% corredor; el servidor lo controla) y enviarla por WhatsApp, correo o enlace. El cliente abre el enlace (`#ra=` auto, `#rf=` flota) y ve el precio con el descuento. Con sesión abierta, el equipo también puede cotizar por un cliente en el mismo sitio (cotización asistida). Un corredor ve solo sus cotizaciones y ventas y no puede editar campañas, corredores ni precios.
 - Todos los pasos tienen **botón Volver** y responden a la flecha atrás del navegador.
 - **CRM interno** (`/#crm`, con contraseña): ventas, campañas, corredores, listas de precios, comisiones, liquidación mensual y la pestaña «Auto y flotas».
 
