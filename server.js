@@ -199,92 +199,132 @@ app.put('/api/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req
 
 
 /* ---------- Seguro de auto ---------- */
+const Historial = require('./lib/historial');
 const REGIONES = ['XV', 'I', 'II', 'III', 'IV', 'V', 'RM', 'VI', 'VII', 'XVI', 'VIII', 'IX', 'XIV', 'X', 'XI', 'XII'];
-const EVENTOS_AUTO = { cotizado: 'Vio el precio del seguro de auto', guardo: 'Guardó la cotización', quiere_contratar: 'Pidió contratar' };
+const EVENTOS_AUTO = { cotizado: 'Dejó sus datos y vio el precio', guardo: 'Pidió que le enviaran la cotización', quiere_contratar: 'Pidió contratar' };
 function leerVehAuto(v) {
   if (!v || typeof v !== 'object' || !Precios.AUTO.tipos[v.tipo]) return null;
   const anio = Number(v.anio), max = new Date().getFullYear() + 1;
   if (!(anio >= 1990 && anio <= max)) return null;
-  return { tipo: v.tipo, marca: txt(v.marca, 60), modelo: txt(v.modelo, 60), anio, nuevo: !!v.nuevo, motor: txt(v.motor, 40), fuente: ['padron', 'manual'].includes(v.fuente) ? v.fuente : 'manual' };
+  return { tipo: v.tipo, marca: txt(v.marca, 60), modelo: txt(v.modelo, 60), anio, nuevo: !!v.nuevo, motor: txt(v.motor, 40), fuente: ['padron', 'manual', 'excel'].includes(v.fuente) ? v.fuente : 'manual' };
 }
 function leerPerfil(p) {
   if (!p || typeof p !== 'object') return null;
-  const out = { edad: String(p.edad), siniestros: String(p.siniestros), uso: String(p.uso), region: String(p.region) };
-  if (!Precios.AUTO.edad[out.edad] || !Precios.AUTO.siniestros[out.siniestros] || !Precios.AUTO.uso[out.uso] || !REGIONES.includes(out.region)) return null;
+  const out = { edad: String(p.edad), uso: String(p.uso), region: String(p.region) };
+  if (!Precios.AUTO.edad[out.edad] || !Precios.AUTO.uso[out.uso] || !REGIONES.includes(out.region)) return null;
   return out;
 }
-function leerContacto(c) {
+/* Contacto: nombre, RUT (con dígito verificador), correo y celular. */
+function leerContacto(c, conRut) {
   if (!c || typeof c !== 'object') return null;
   const email = txt(c.email, 120), cel = String(c.celular || '').replace(/[^\d+]/g, '').slice(0, 15);
+  const rutBody = Historial.rutValido(c.rut);
   if (!txt(c.nombre) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || cel.replace(/\D/g, '').length < 8) return null;
-  return { nombre: txt(c.nombre, 80), email, celular: cel, cargo: txt(c.cargo, 60), horario: txt(c.horario, 40) };
+  if (conRut && !rutBody) return null;
+  return { nombre: txt(c.nombre, 80), rut: txt(c.rut, 14), rutBody: rutBody || '', email, celular: cel, cargo: txt(c.cargo, 60), horario: txt(c.horario, 40) };
 }
 function precioAuto(veh, perfil, plan, deducible) {
   const q = Precios.cotizarAuto(veh, perfil, deducible); if (!q) return null;
-  const elegido = q.planes.find(p => p.id === plan && p.disponible) || q.planes.find(p => p.disponible);
+  const elegido = q.planes.find(p => p.id === plan && p.disponible) || q.planes.find(p => p.id === 'pt_rc' && p.disponible) || q.planes.find(p => p.disponible);
   return { valorReferencial: q.valor, deducible: q.deducible, plan: elegido.id, planNombre: elegido.nombre, total: elegido.mensual, anual: elegido.anual, planes: q.planes.map(p => ({ id: p.id, nombre: p.nombre, mensual: p.mensual, disponible: p.disponible })) };
 }
-const publicaAuto = v => ({ id: v.id, folio: v.folio, producto: 'auto', patente: v.patente, vehiculo: v.vehiculo, perfil: v.perfil, plan: v.plan, planNombre: v.planNombre, deducible: v.deducible, total: v.total, anual: v.anual, planes: v.planes, estado: v.estado, contacto: v.contacto || null });
+const publicaAuto = v => ({ id: v.id, folio: v.folio, producto: 'auto', patente: v.patente, vehiculo: v.vehiculo, perfil: v.perfil, historialFuente: v.historialFuente, plan: v.plan, planNombre: v.planNombre, deducible: v.deducible, total: v.total, anual: v.anual, planes: v.planes, estado: v.estado });
 
+/* Cotizar: se piden los datos de contacto y el RUT antes del precio, porque la siniestralidad sale del RUT. */
 app.post('/api/auto/cotizaciones', limitador(60, 60 * 60e3), asincrono(async (req, res) => {
   const b = req.body || {};
-  const veh = leerVehAuto(b.vehiculo), perfil = leerPerfil(b.perfil);
-  if (!veh || !perfil) return res.status(400).json({ error: 'Faltan datos del vehículo o del perfil' });
+  const veh = leerVehAuto(b.vehiculo), perfil0 = leerPerfil(b.perfil);
+  if (!veh || !perfil0) return res.status(400).json({ error: 'Faltan datos del vehículo o del perfil' });
+  const contacto = leerContacto(b.contacto, true);
+  if (!contacto) return res.status(400).json({ error: 'Revisa tu nombre, RUT, correo y celular' });
+  if (!b.consentimiento) return res.status(400).json({ error: 'Falta la autorización para revisar tu historial y contactarte' });
   const patente = normPat(b.patente);
   if (patente && !PATENTE.test(patente)) return res.status(400).json({ error: 'Patente no válida' });
+  const h = Historial.persona(contacto.rutBody);
+  const perfil = { ...perfil0, siniestros: String(Math.min(2, h.siniestros)) };
   const precio = precioAuto(veh, perfil, b.plan, b.deducible);
   if (!precio) return res.status(400).json({ error: 'No pudimos calcular el precio' });
   const now = Date.now(), id = nuevoId();
-  const venta = { producto: 'auto', ...precio, patente, vehiculo: veh, perfil, estado: 'cotizado', cotizador: 'web', canal: 'directo', contacto: null, consentimiento: false, ofertas: false, folio: 'BA-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: EVENTOS_AUTO.cotizado }], notas: [], ejemplo: false };
+  const venta = { producto: 'auto', ...precio, patente, vehiculo: veh, perfil, historialFuente: h.fuente, estado: 'cotizado', cotizador: 'web', canal: 'directo', contacto, consentimiento: true, ofertas: !!b.ofertas, folio: 'BA-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: EVENTOS_AUTO.cotizado + ' · historial: ' + perfil.siniestros + ' siniestro(s) en 3 años (' + h.fuente + ')' }], notas: [], ejemplo: false };
   await store.guardar('ventas', id, venta);
   res.status(201).json({ ...publicaAuto({ ...venta, id }), token: venta.token });
 }));
 
-/* Cambiar plan o deducible, guardar con datos de contacto o pedir contratar. */
+/* Cambiar plan o deducible, pedir que se la envíen o pedir contratar. */
 app.put('/api/auto/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req, res) => {
   const v = await store.obtener('ventas', String(req.params.id));
   if (!v || v.producto !== 'auto' || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
   const b = req.body || {}, now = Date.now(), historial = [...(v.historial || [])];
   const cambios = precioAuto(v.vehiculo, v.perfil, b.plan || v.plan, b.deducible != null ? b.deducible : v.deducible) || {};
-  if (b.contacto) {
-    const c = leerContacto(b.contacto);
-    if (!c) return res.status(400).json({ error: 'Revisa tu nombre, correo y celular' });
-    if (!b.consentimiento) return res.status(400).json({ error: 'Falta la autorización para contactarte' });
-    Object.assign(cambios, { contacto: c, consentimiento: true, ofertas: !!b.ofertas });
+  if (b.accion === 'guardar' || b.accion === 'contratar') {
     const est = b.accion === 'contratar' ? 'quiere_contratar' : (v.estado === 'quiere_contratar' ? v.estado : 'guardo');
-    if (est !== v.estado) { cambios.estado = est; historial.push({ t: now, ev: EVENTOS_AUTO[est] + ' · ' + (cambios.planNombre || v.planNombre) + ' ' + clpTxt(cambios.total || v.total) + '/mes' }); }
+    if (est !== v.estado || b.accion === 'contratar') { cambios.estado = est; historial.push({ t: now, ev: EVENTOS_AUTO[est] + ' · ' + (cambios.planNombre || v.planNombre) + ' ' + clpTxt(cambios.total || v.total) + '/mes' }); }
   }
   const nueva = { ...v, ...cambios, historial, actualizadoEn: now };
   await store.guardar('ventas', v.id, nueva);
   res.json(publicaAuto(nueva));
 }));
 
-/* ---------- Miniflotas: precio indicativo y solicitud para un ejecutivo ---------- */
-app.post('/api/flotas/solicitudes', limitador(20, 60 * 60e3), asincrono(async (req, res) => {
-  const b = req.body || {}, F = Precios.FLOTA;
-  const rut = rutLimpio(b.empresa && b.empresa.rut);
-  const empresa = { rut: txt(b.empresa && b.empresa.rut, 14), razon: txt(b.empresa && b.empresa.razon, 100), rubro: String((b.empresa || {}).rubro || ''), region: String((b.empresa || {}).region || '') };
-  if (rut.length < 8 || !empresa.razon || !F.rubros[empresa.rubro] || !REGIONES.includes(empresa.region)) return res.status(400).json({ error: 'Revisa los datos de la empresa' });
-  if (F.excluidos.includes(empresa.rubro)) return res.status(400).json({ error: 'Ese rubro no se cotiza en línea. Llámanos y te ayudamos.' });
+/* ---------- Miniflotas ---------- */
+function leerFlota(b) {
+  const F = Precios.FLOTA;
+  const e = b.empresa || {};
+  const rutBody = Historial.rutValido(e.rut);
+  const empresa = { rut: txt(e.rut, 14), rutBody: rutBody || '', razon: txt(e.razon, 100), rubro: String(e.rubro || ''), region: String(e.region || '') };
+  if (!rutBody || !empresa.razon || !F.rubros[empresa.rubro] || !REGIONES.includes(empresa.region)) return { error: 'Revisa los datos de la empresa' };
+  if (F.excluidos.includes(empresa.rubro)) return { error: 'Ese rubro no se cotiza en línea. Llámanos y te ayudamos.' };
   const lista = Array.isArray(b.vehiculos) ? b.vehiculos.slice(0, F.max + 1) : [];
   const vehiculos = [], vistas = new Set();
   for (const x of lista) {
-    const veh = leerVehAuto({ ...x, fuente: x && x.fuente }); const pat = normPat(x && x.patente);
-    if (!veh || !PATENTE.test(pat) || vistas.has(pat)) return res.status(400).json({ error: 'Revisa la lista de vehículos (patente, tipo y año)' });
+    const veh = leerVehAuto(x); const pat = normPat(x && x.patente);
+    if (!veh || !PATENTE.test(pat) || vistas.has(pat)) return { error: 'Revisa la lista de vehículos (patente, tipo y año)' };
     vistas.add(pat);
     vehiculos.push({ ...veh, patente: pat, uso: F.usoVeh[x.uso] ? x.uso : 'pasajeros', conductor: F.conductor[x.conductor] ? x.conductor : 'fijo', plan: F.planes[x.plan] ? x.plan : '' });
   }
-  if (vehiculos.length < F.min || vehiculos.length > F.max) return res.status(400).json({ error: 'En línea se cotizan de ' + F.min + ' a ' + F.max + ' vehículos' });
-  const historialFlota = { siniestros: Math.max(0, Math.min(99, Number(b.siniestros) || 0)), gps: !!b.gps, recinto: !!b.recinto };
-  const q = Precios.cotizarFlota({ ...historialFlota, plan: b.plan, rc: b.rc, deducible: b.deducible, region: empresa.region, vehiculos });
-  if (!q) return res.status(400).json({ error: 'No pudimos calcular el precio' });
-  const contacto = leerContacto(b.contacto);
-  if (!contacto) return res.status(400).json({ error: 'Revisa tu nombre, correo y celular' });
-  if (!b.consentimiento) return res.status(400).json({ error: 'Falta la autorización para contactarte' });
+  if (vehiculos.length < F.min || vehiculos.length > F.max) return { error: 'En línea se cotizan de ' + F.min + ' a ' + F.max + ' vehículos' };
+  return { empresa, vehiculos };
+}
+function precioFlota(base, b) {
+  const F = Precios.FLOTA;
+  const opciones = { plan: F.planes[b.plan] ? b.plan : base.plan, rc: [1000, 1500, 2000].includes(Number(b.rc)) ? Number(b.rc) : base.rc, deducible: b.deducible != null ? b.deducible : base.deducible, gps: b.gps != null ? !!b.gps : !!base.gps, recinto: b.recinto != null ? !!b.recinto : !!base.recinto };
+  const vehiculos = base.vehiculos.map((v, i) => { const p = ((b.planes || [])[i]); return p !== undefined ? { ...v, plan: F.planes[p] ? p : '' } : v; });
+  const q = Precios.cotizarFlota({ ...opciones, siniestros: base.siniestros, region: base.empresa.region, vehiculos });
+  if (!q) return null;
+  return { ...opciones, vehiculos, plan: q.plan, planNombre: F.planNombre[q.plan], rc: q.rc, deducible: q.deducible, items: q.items, bruto: q.bruto, descuentoPct: q.descuentoPct, descuento: q.descuento, anual: q.anual, total: q.mensual, rango: q.rango };
+}
+const publicaFlota = v => ({ id: v.id, folio: v.folio, producto: 'flota', siniestros: v.siniestros, historialFuente: v.historialFuente, plan: v.plan, rc: v.rc, deducible: v.deducible, gps: v.gps, recinto: v.recinto, items: v.items, bruto: v.bruto, descuentoPct: v.descuentoPct, descuento: v.descuento, anual: v.anual, total: v.total, rango: v.rango, estado: v.estado });
+
+/* Cotizar: datos de la empresa y del contacto antes del precio; la siniestralidad sale del RUT de la empresa. */
+app.post('/api/flotas/cotizaciones', limitador(30, 60 * 60e3), asincrono(async (req, res) => {
+  const b = req.body || {};
+  const f = leerFlota(b); if (f.error) return res.status(400).json({ error: f.error });
+  const contacto = leerContacto(b.contacto, true);
+  if (!contacto) return res.status(400).json({ error: 'Revisa el nombre, RUT, correo y celular del contacto' });
+  if (!b.consentimiento) return res.status(400).json({ error: 'Falta la autorización para revisar el historial y contactarte' });
+  const h = Historial.empresa(f.empresa.rutBody);
+  const base = { ...f, siniestros: h.siniestros, plan: 'completa', rc: 1000, deducible: 5, gps: false, recinto: false };
+  const precio = precioFlota(base, b);
+  if (!precio) return res.status(400).json({ error: 'No pudimos calcular el precio' });
   const now = Date.now(), id = nuevoId();
-  const venta = { producto: 'flota', empresa, vehiculos, ...historialFlota, plan: q.plan, planNombre: F.planNombre[q.plan], rc: q.rc, deducible: q.deducible, items: q.items, bruto: q.bruto, descuentoPct: q.descuentoPct, descuento: q.descuento, anual: q.anual, total: q.mensual, rango: q.rango, contacto, consentimiento: true, ofertas: !!b.ofertas, estado: 'solicitud', cotizador: 'web', canal: 'directo', folio: 'BF-' + now.toString(36).toUpperCase().slice(-6), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: 'Pidió una propuesta para ' + vehiculos.length + ' vehículos · ' + clpTxt(q.mensual) + '/mes indicativo' }], notas: [], ejemplo: false };
+  const venta = { producto: 'flota', empresa: f.empresa, siniestros: h.siniestros, historialFuente: h.fuente, ...precio, contacto, consentimiento: true, ofertas: !!b.ofertas, estado: 'cotizado', cotizador: 'web', canal: 'directo', folio: 'BF-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: [{ t: now, ev: 'Cotizó ' + f.vehiculos.length + ' vehículos · ' + clpTxt(precio.total) + '/mes indicativo · historial: ' + h.siniestros + ' siniestro(s) en 12 meses (' + h.fuente + ')' }], notas: [], ejemplo: false };
   await store.guardar('ventas', id, venta);
-  res.status(201).json({ folio: venta.folio, total: venta.total, rango: venta.rango, items: q.items, descuentoPct: q.descuentoPct });
+  res.status(201).json({ ...publicaFlota({ ...venta, id }), token: venta.token });
+}));
+
+/* Cambiar plan, RC, deducible o el plan de un vehículo, y pedir la propuesta formal. */
+app.put('/api/flotas/cotizaciones/:id', limitador(120, 60 * 60e3), asincrono(async (req, res) => {
+  const v = await store.obtener('ventas', String(req.params.id));
+  if (!v || v.producto !== 'flota' || !v.token || !igual(v.token, req.get('X-Token') || '')) return res.status(404).json({ error: 'No encontramos esa cotización.' });
+  const b = req.body || {}, now = Date.now(), historial = [...(v.historial || [])];
+  const cambios = precioFlota(v, b) || {};
+  if (b.accion === 'solicitar' && v.estado === 'cotizado') {
+    cambios.estado = 'solicitud';
+    if (b.horario) cambios.contacto = { ...v.contacto, horario: txt(b.horario, 40) };
+    historial.push({ t: now, ev: 'Pidió la propuesta formal · ' + (cambios.planNombre || v.planNombre) + ' · ' + clpTxt(cambios.total || v.total) + '/mes indicativo' });
+  }
+  const nueva = { ...v, ...cambios, historial, actualizadoEn: now };
+  await store.guardar('ventas', v.id, nueva);
+  res.json(publicaFlota(nueva));
 }));
 
 /* ---------- CRM con contraseña ---------- */

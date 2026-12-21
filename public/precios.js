@@ -72,7 +72,7 @@
     region: r => r === 'RM' ? 1.1 : 0.92
   };
   const FLOTA = {
-    min: 3, max: 10,
+    min: 3, max: 25,
     planes: { completa: 'todo', pt_rc: 'pt_rc', rc: 'terceros' },
     planNombre: { completa: 'Cobertura completa', pt_rc: 'Pérdida total + RC', rc: 'Solo RC' },
     rc: { 1000: 1, 1500: 1.04, 2000: 1.08 },
@@ -80,7 +80,7 @@
     conductor: { fijo: 1, rotativo: 1.1 },
     siniestros: n => n <= 0 ? 1 : n <= 2 ? 1.15 : 1.35,
     gps: 0.93, recinto: 0.95,
-    volumen: n => n >= 6 ? 10 : n >= 3 ? 5 : 0,
+    volumen: n => n >= 11 ? 12 : n >= 6 ? 10 : n >= 3 ? 5 : 0,
     rubros: { reparto: 'Reparto y logística', construccion: 'Construcción', servicios: 'Servicios técnicos', ventas: 'Ventas en terreno', agricola: 'Agrícola', otro: 'Otro rubro', taxi: 'Taxis o apps de transporte', rentacar: 'Rent a car', transporte: 'Transporte público de pasajeros', peligrosas: 'Transporte de sustancias peligrosas' },
     excluidos: ['taxi', 'rentacar', 'transporte', 'peligrosas']
   };

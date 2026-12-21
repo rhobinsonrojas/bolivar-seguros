@@ -5,8 +5,9 @@ Usa solo datos de prueba.
 
 - **Cotizador SOAP** (`/#soap`): escribe la patente, ve el precio al instante, deja sus datos y paga (pago simulado).
 - **Inicio** (`/`): menú del sitio y acceso a los tres cotizadores y al CRM.
-- **Seguro de auto** (`/#auto`): patente, 3 preguntas y precio mensual de 3 planes (Terceros, Pérdida total + RC, Todo riesgo) con deducible a elección. El contacto se pide solo para guardar o contratar.
-- **Miniflotas** (`/#flotas`): de 3 a 10 vehículos, precio indicativo por vehículo y total, con descuento por volumen; termina en una solicitud para un ejecutivo.
+- **Seguro de auto** (`/#auto`): 1) el auto (patente o modelo), 2) nombre, RUT, correo y celular, 3) precio mensual de 3 planes (Terceros, Pérdida total + RC, Todo riesgo) con deducible a elección. El precio se muestra después de los datos porque depende del historial de siniestros del RUT.
+- **Miniflotas** (`/#flotas`): 1) empresa (RUT) y contacto, 2) vehículos, a mano o subiendo la plantilla Excel (`public/plantilla-miniflotas.xlsx`), 3) precio indicativo por vehículo y total, de 3 a 25 vehículos, con descuento por volumen y ajuste por siniestros de la empresa; termina en una solicitud para un ejecutivo.
+- Todos los pasos tienen **botón Volver** y responden a la flecha atrás del navegador.
 - **CRM interno** (`/#crm`, con contraseña): ventas, campañas, corredores, listas de precios, comisiones, liquidación mensual y la pestaña «Auto y flotas».
 
 ## Cómo está armado
@@ -17,6 +18,8 @@ Usa solo datos de prueba.
 | `public/index.html` | Cotizador y CRM (una sola página). |
 | `public/precios.js` | Motor de precios y comisiones (SOAP, auto y miniflotas). Lo usan la página y el servidor. Las tarifas de auto y flotas son ilustrativas. |
 | `lib/store.js` | Guarda los datos en MySQL; sin MySQL, en `data/db.json`. |
+| `lib/historial.js` | Historial de siniestros **simulado** por RUT (personas y empresas). Hoy tiene una base de prueba y, para otros RUT, un valor fijo calculado desde el RUT. Aquí se conectará la base de datos real. |
+| `public/plantilla-miniflotas.xlsx` | Plantilla para cargar la flota. `public/ejemplo-miniflota-8-vehiculos.xlsx` es un ejemplo lleno. |
 | `lib/semilla.json` | Datos de ejemplo que se cargan la primera vez. |
 
 Reglas de seguridad del prototipo:
@@ -37,6 +40,22 @@ npm run dev
 
 Abre http://localhost:3000. La contraseña del CRM en local es `demo-local`.
 Los datos quedan en `data/db.json`; para partir de cero, bórralo.
+
+### Datos de prueba
+
+Cada cotizador muestra sus datos de prueba en la columna derecha (en celular, con el enlace «Datos de prueba ↓»).
+
+| Quién | RUT | Historial simulado |
+|---|---|---|
+| Camila Andrea Fuentes Rojas | 12.345.678-5 | Sin siniestros |
+| Juan Pablo Soto Díaz | 11.111.111-1 | 1 siniestro |
+| Valentina Muñoz Lagos | 16.543.210-K | 2 o más siniestros |
+| Diego Andrés Paredes Silva | 15.999.888-6 | Sin siniestros |
+| Reparto Sur SpA (empresa) | 76.123.456-0 | Sin siniestros |
+| Constructora Los Andes Ltda. (empresa) | 77.654.321-7 | 2 siniestros en 12 meses |
+| Servicios Técnicos Norte S.A. (empresa) | 96.555.444-0 | 4 siniestros en 12 meses |
+
+Patentes: KXTR52, LBHT31, GZCP84 (auto y flotas); JKT45 (moto), FJPL73 (taxi) y RSTV11 (ya tiene SOAP) en el SOAP. Cualquier otro RUT válido recibe un historial simulado.
 
 ## En Hostinger
 

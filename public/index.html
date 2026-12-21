@@ -33,6 +33,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.side-help,.probar{scroll-margin-top:90px}
+.verprueba{margin-left:auto;background:none;border:0;color:var(--brand);font:inherit;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -105,10 +107,28 @@ a.logo{text-decoration:none}
 .tot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 6px;font-size:15px}
 .tot.big{font-size:18px;font-weight:600;color:var(--brand)}
 .side-help{position:sticky;top:90px}
+.crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0;font-size:14px;color:var(--mut)}
+.crumbs a{color:var(--brand);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.backlink{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;margin:0 0 10px;color:var(--brand);font-weight:600;cursor:pointer;min-height:36px;font-size:15px}
+.backlink:hover{text-decoration:underline;text-underline-offset:3px}
+.steps li.done{cursor:pointer}.steps li.done:hover b{color:var(--brand);text-decoration:underline}
+.sep{border:0;border-top:1px solid var(--line);margin:8px 0 18px}
+.hist{display:flex;gap:10px;align-items:flex-start;background:var(--alu);border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:15px}
+.hist b{font-weight:600}
+.xls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border:1px dashed var(--brand-2);background:var(--brand-soft);border-radius:10px;padding:16px;margin-bottom:16px}
+.xls p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.xls .actions{margin:0}
+.probar h3{font-size:16px;margin:0}
+.persona{display:grid;gap:2px;text-align:left;min-height:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:14px;width:100%}
+.persona:hover{border-color:var(--brand)}
+.persona b{font-weight:600;color:var(--ink)}.persona span{color:var(--mut);font-size:13px}
+.plist{display:grid;gap:6px}
+
 .vista .card,.vista .steps{scroll-margin-top:84px}
 #ltb td:first-child{white-space:nowrap}
 #v-cot .top{min-height:44px;justify-content:flex-end}
-@media(max-width:640px){#v-cot .top{min-height:0;padding:0}}
+@media(max-width:640px){#v-cot .top{min-height:0;padding:10px 0}#v-cot .top .crumbs{display:flex}}
 </style>
 <header class="site" id="siteHead">
   <div class="site-in">
@@ -128,16 +148,16 @@ a.logo{text-decoration:none}
   <section class="hero">
     <div>
       <h1>Seguros para tu auto y tu empresa</h1>
-      <p class="bienv">Cotiza en línea y ve el precio antes de dejar tus datos.</p>
+      <p class="bienv">Cotiza en línea. Con tu RUT revisamos tu historial y te mostramos el precio real.</p>
     </div>
-    <ul class="trust"><li>Precio sin registrarte</li><li>Tres cotizadores en un solo lugar</li><li>Te ayudamos por WhatsApp</li></ul>
+    <ul class="trust"><li>SOAP sin registrarte</li><li>Precio real según tu historial</li><li>Tres cotizadores en un solo lugar</li><li>Te ayudamos por WhatsApp</li></ul>
   </section>
   <section aria-labelledby="cluT">
     <h2 id="cluT" class="sech">¿Qué quieres cotizar?</h2>
     <div class="cluster">
       <a class="prod" href="#soap"><span class="tag">Obligatorio</span><h3>SOAP</h3><p>El seguro obligatorio para circular, vigente hasta el <span id="hVig">31 de marzo de 2027</span>. Escribe tu patente y págalo en minutos.</p><span class="from" id="hSoapFrom">Desde $4.990</span><span class="go">Cotizar SOAP →</span></a>
-      <a class="prod" href="#auto"><span class="tag">Nuevo</span><h3>Seguro de auto</h3><p>Terceros, pérdida total o todo riesgo. Tu precio en un minuto, con el deducible que elijas.</p><span class="from">3 planes · precio mensual</span><span class="go">Cotizar mi auto →</span></a>
-      <a class="prod" href="#flotas"><span class="tag">Empresas</span><h3>Miniflotas</h3><p>De 3 a 10 vehículos de tu empresa en una sola póliza, con precio indicativo al instante.</p><span class="from">Hasta 10% de descuento por volumen</span><span class="go">Cotizar mi flota →</span></a>
+      <a class="prod" href="#auto"><span class="tag">Nuevo</span><h3>Seguro de auto</h3><p>Terceros, pérdida total o todo riesgo. Tu precio según tu historial, con el deducible que elijas.</p><span class="from">3 planes · precio mensual</span><span class="go">Cotizar mi auto →</span></a>
+      <a class="prod" href="#flotas"><span class="tag">Empresas</span><h3>Miniflotas</h3><p>De 3 a 25 vehículos de tu empresa en una sola póliza. Sube tu planilla Excel y ve el precio indicativo al instante.</p><span class="from">Hasta 12% de descuento por volumen</span><span class="go">Cotizar mi flota →</span></a>
     </div>
     <a class="crmcard" href="#crm"><div><b>Acceso equipo · CRM</b><p>Ventas SOAP, cotizaciones de auto y flotas, campañas, corredores y precios.</p></div><span class="btn ghost sm">Entrar al CRM</span></a>
   </section>
@@ -145,7 +165,7 @@ a.logo{text-decoration:none}
     <h2 id="howT" class="sech">Cómo funciona</h2>
     <ol class="how">
       <li><b>Elige qué cotizar</b><p>SOAP, seguro de auto o la flota de tu empresa.</p></li>
-      <li><b>Ve tu precio</b><p>Con la patente y un par de preguntas. Sin RUT ni correo.</p></li>
+      <li><b>Ve tu precio</b><p>Con la patente y tus datos: con el RUT revisamos tu historial de siniestros.</p></li>
       <li><b>Contrata o te llamamos</b><p>Guarda la cotización, contrata en línea o pide que te contacte un ejecutivo.</p></li>
     </ol>
   </section>
@@ -154,12 +174,13 @@ a.logo{text-decoration:none}
 
 <!-- ===================== SEGURO DE AUTO ===================== -->
 <main id="v-auto" class="vista" hidden>
-  <section class="hero sm"><div><h1>Seguro de auto</h1><p class="bienv">Tu precio en un minuto. Los datos de contacto solo te los pedimos para guardar o contratar.</p></div></section>
+  <nav class="crumbs" aria-label="Ruta"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>Seguro de auto</span><button type="button" class="linkbtn verprueba" data-ver="#v-auto .side-help">Datos de prueba ↓</button></nav>
+  <section class="hero sm"><div><h1>Seguro de auto</h1><p class="bienv">Con tu RUT revisamos tu historial de siniestros y te mostramos el precio real de 3 planes.</p></div></section>
   <div class="cgrid">
     <div>
       <ol class="steps" id="aSteps" aria-label="Pasos">
         <li data-s="1"><b>1. Tu auto</b><small>Patente o modelo</small></li>
-        <li data-s="2"><b>2. Tú y tu auto</b><small>3 preguntas</small></li>
+        <li data-s="2"><b>2. Tus datos</b><small>Para revisar tu historial</small></li>
         <li data-s="3"><b>3. Tu precio</b><small>Elige plan y deducible</small></li>
       </ol>
       <section class="card" id="a1" aria-labelledby="a1t">
@@ -195,145 +216,164 @@ a.logo{text-decoration:none}
         </fieldset>
         <div class="alert warn" id="aComercial" hidden><b>Ese uso no se cotiza en línea.</b> Escríbenos y un ejecutivo te prepara una propuesta para taxis o autos de aplicaciones.</div>
         <p class="msg err" id="a1Msg" style="margin-top:12px"></p>
-        <div class="actions"><button class="btn acc" type="button" id="a1Go">Continuar</button></div>
+        <div class="actions"><a class="btn ghost" href="#inicio">Volver al inicio</a><button class="btn acc" type="button" id="a1Go">Continuar</button></div>
       </section>
       <section class="card" id="a2" hidden aria-labelledby="a2t">
-        <h2 id="a2t" tabindex="-1">Tú y tu auto</h2>
-        <p class="sub">Tres preguntas que cambian el precio. No te pedimos RUT ni correo.</p>
+        <button class="backlink" type="button" data-atras="auto">← Atrás</button>
+        <h2 id="a2t" tabindex="-1">Tus datos</h2>
+        <p class="sub">Con tu RUT revisamos tu historial de siniestros: así el precio que ves es el real.</p>
+        <div class="row2">
+          <div class="fld"><label for="aRut">RUT</label><input class="inp" id="aRut" autocomplete="off" placeholder="12.345.678-5"><p class="msg" id="aRutMsg"></p></div>
+          <div class="fld"><label for="aNom">Nombre y apellido</label><input class="inp" id="aNom" autocomplete="name"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="aMail">Correo</label><input class="inp" id="aMail" type="email" autocomplete="email"></div>
+          <div class="fld"><label for="aCel">Celular</label><div class="pre"><span>+56</span><input class="inp" id="aCel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678"></div></div>
+        </div>
         <div class="row2">
           <div class="fld"><label for="aEdad">Edad de quien lo maneja más</label><select class="inp" id="aEdad"><option value="">Elige</option><option value="18-24">18 a 24 años</option><option value="25-29">25 a 29 años</option><option value="30-59">30 a 59 años</option><option value="60+">60 años o más</option></select></div>
           <div class="fld"><label for="aRegion">¿Dónde duerme el auto?</label><select class="inp regiones" id="aRegion"></select></div>
         </div>
-        <fieldset class="elige"><legend>Siniestros con este u otro auto en los últimos 3 años</legend>
-          <label><input type="radio" name="aSin" value="0" checked> Ninguno</label>
-          <label><input type="radio" name="aSin" value="1"> 1</label>
-          <label><input type="radio" name="aSin" value="2"> 2 o más</label>
-        </fieldset>
+        <label class="check" id="aConsWrap"><input type="checkbox" id="aCons"><span>Autorizo a Bolívar Seguros a revisar mi historial de siniestros con mi RUT y a contactarme por esta cotización.</span></label>
+        <label class="check"><input type="checkbox" id="aOfertas"><span>Quiero recibir ofertas de otros seguros <small>Opcional</small></span></label>
         <p class="msg err" id="a2Msg" style="margin-top:12px"></p>
-        <div class="actions"><button class="btn ghost" type="button" id="a2Back">Volver</button><button class="btn acc" type="button" id="a2Go">Ver mi precio</button></div>
+        <div class="actions"><button class="btn ghost" type="button" data-atras="auto">Volver</button><button class="btn acc" type="button" id="a2Go">Ver mi precio</button></div>
       </section>
       <section class="card" id="a3" hidden aria-labelledby="a3t">
+        <button class="backlink" type="button" data-atras="auto">← Cambiar mis datos</button>
         <h2 id="a3t" tabindex="-1">Tu precio</h2>
         <p class="sub" id="a3Sub"></p>
+        <div class="hist" id="aHist"></div>
         <p class="lbl" style="margin:0">Deducible</p>
         <p class="hint">Lo que pagas tú en cada choque. Con un deducible más alto, la cuota baja.</p>
         <div class="dedseg" id="aDed" role="group" aria-label="Deducible"></div>
         <div class="planes" id="aPlanes" role="radiogroup" aria-label="Plan"></div>
         <p class="hint" style="margin-top:-6px">Precio mensual en pesos, en 12 cuotas. Válido por 30 días y sujeto a inspección del vehículo. Precios ilustrativos de la demo.</p>
-        <div id="aGuardar" class="box2">
-          <h3 style="font-size:18px;margin-bottom:4px">Guárdala o contrátala</h3>
-          <p class="hint" style="margin-bottom:14px">Te la enviamos por WhatsApp y correo. Si quieres contratar, un ejecutivo te llama para agendar la inspección.</p>
-          <div class="fld"><label for="aNom">Nombre</label><input class="inp" id="aNom" autocomplete="name"></div>
-          <div class="row2">
-            <div class="fld"><label for="aMail">Correo</label><input class="inp" id="aMail" type="email" autocomplete="email"></div>
-            <div class="fld"><label for="aCel">Celular</label><div class="pre"><span>+56</span><input class="inp" id="aCel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678"></div></div>
-          </div>
-          <label class="check" id="aConsWrap"><input type="checkbox" id="aCons"><span>Autorizo a Bolívar Seguros a usar estos datos para enviarme esta cotización y contactarme sobre ella.</span></label>
-          <label class="check"><input type="checkbox" id="aOfertas"><span>Quiero recibir ofertas de otros seguros <small>Opcional</small></span></label>
-          <p class="msg err" id="a3Msg"></p>
-          <div class="actions"><button class="btn acc" type="button" id="aContratar">Quiero contratarlo</button><button class="btn ghost" type="button" id="aSave">Guardar y enviármela</button><button class="linkbtn" type="button" id="a3Back">Cambiar mis respuestas</button></div>
-        </div>
+        <p class="msg err" id="a3Msg"></p>
+        <div class="actions"><button class="btn acc" type="button" id="aContratar">Quiero contratarlo</button><button class="btn ghost" type="button" id="aSave">Enviármela por correo y WhatsApp</button></div>
         <div class="alert info" id="aDone" hidden></div>
       </section>
     </div>
     <aside class="side-help">
       <div class="ticket">
         <div class="tk-h"><b>Tu cotización</b><span class="k" id="atVeh">Escribe tu patente para empezar</span></div>
-        <div class="price empty num" id="atPrice">$0</div>
+        <div class="price empty num" id="atPrice">$ —</div>
         <div class="k" id="atPlan">al mes</div>
         <p class="hint" style="margin-top:16px">¿Te falta el SOAP? <a href="#soap" class="linkbtn">Sácalo aquí</a></p>
       </div>
       <div class="probar" style="margin-top:16px">
-        <p><b>Para probar,</b> usa una de estas patentes:</p>
-        <div class="chips">
+        <h3>Datos para probar</h3>
+        <p class="hint">1. Una patente:</p>
+        <div class="chips" style="margin-top:0">
           <button class="chip" type="button" data-ap="KXTR52">Toyota RAV4 <span class="num">KXTR52</span></button>
           <button class="chip" type="button" data-ap="LBHT31">Suzuki Swift <span class="num">LBHT31</span></button>
           <button class="chip" type="button" data-ap="GZCP84">Mitsubishi L200 <span class="num">GZCP84</span></button>
         </div>
-        <p class="hint">Cualquier otra patente pasa al ingreso manual.</p>
+        <p class="hint">2. Una persona (cada una tiene otro historial de siniestros):</p>
+        <div class="plist" id="aPersonas"></div>
+        <p class="hint">Otro RUT válido recibe un historial simulado.</p>
       </div>
     </aside>
   </div>
-  <p class="mini-pie">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas.</p>
+  <p class="mini-pie">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas. El historial de siniestros es simulado.</p>
 </main>
 
 <!-- ===================== MINIFLOTAS ===================== -->
 <main id="v-flota" class="vista" hidden>
-  <section class="hero sm"><div><h1>Seguro para miniflotas</h1><p class="bienv">De 3 a 10 vehículos de tu empresa. Ves un precio indicativo al instante y un ejecutivo te llama para cerrar la propuesta.</p></div></section>
-  <ol class="steps" id="fSteps" aria-label="Pasos">
-    <li data-s="1"><b>1. Tu empresa</b><small>RUT y rubro</small></li>
-    <li data-s="2"><b>2. Tus vehículos</b><small>De 3 a 10</small></li>
-    <li data-s="3"><b>3. Cobertura y precio</b><small>Precio indicativo</small></li>
-    <li data-s="4"><b>4. Solicitar propuesta</b><small>Te llamamos</small></li>
-  </ol>
-  <section class="card" id="f1" aria-labelledby="f1t">
-    <h2 id="f1t" tabindex="-1">Tu empresa</h2>
-    <p class="sub">Con el rubro sabemos qué coberturas te sirven.</p>
-    <div class="row2">
-      <div class="fld"><label for="fRut">RUT de la empresa</label><input class="inp" id="fRut" placeholder="76.123.456-0" autocomplete="off"><p class="msg" id="fRutMsg"></p></div>
-      <div class="fld"><label for="fRazon">Razón social</label><input class="inp" id="fRazon" autocomplete="organization"></div>
+  <nav class="crumbs" aria-label="Ruta"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>Miniflotas</span><button type="button" class="linkbtn verprueba" data-ver="#v-flota .side-help">Datos de prueba ↓</button></nav>
+  <section class="hero sm"><div><h1>Seguro para miniflotas</h1><p class="bienv">De 3 a 25 vehículos de tu empresa. Sube tu planilla Excel, ve el precio indicativo según tu historial y un ejecutivo te llama para cerrar la propuesta.</p></div></section>
+  <div class="cgrid">
+    <div>
+      <ol class="steps" id="fSteps" aria-label="Pasos">
+        <li data-s="1"><b>1. Empresa y contacto</b><small>Para revisar el historial</small></li>
+        <li data-s="2"><b>2. Vehículos</b><small>Planilla Excel o uno a uno</small></li>
+        <li data-s="3"><b>3. Precio y propuesta</b><small>Precio indicativo</small></li>
+      </ol>
+      <section class="card" id="f1" aria-labelledby="f1t">
+        <h2 id="f1t" tabindex="-1">Tu empresa</h2>
+        <p class="sub">Con el RUT de la empresa revisamos su historial de siniestros.</p>
+        <div class="row2">
+          <div class="fld"><label for="fRut">RUT de la empresa</label><input class="inp" id="fRut" placeholder="76.123.456-0" autocomplete="off"><p class="msg" id="fRutMsg"></p></div>
+          <div class="fld"><label for="fRazon">Razón social</label><input class="inp" id="fRazon" autocomplete="organization"></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="fRubro">Rubro</label><select class="inp" id="fRubro"></select></div>
+          <div class="fld"><label for="fRegion">Región donde operan</label><select class="inp regiones" id="fRegion"></select></div>
+        </div>
+        <div class="alert warn" id="fExcl" hidden><b>Ese rubro no se cotiza en línea.</b> Taxis, apps de transporte, rent a car, transporte público y sustancias peligrosas los cotiza un ejecutivo. Escríbenos y te ayudamos.</div>
+        <hr class="sep">
+        <h3 style="font-size:18px;margin-bottom:12px">¿Quién cotiza?</h3>
+        <div class="row2">
+          <div class="fld"><label for="fNom">Nombre y apellido</label><input class="inp" id="fNom" autocomplete="name"></div>
+          <div class="fld"><label for="fRutC">Tu RUT</label><input class="inp" id="fRutC" autocomplete="off" placeholder="11.111.111-1"><p class="msg" id="fRutCMsg"></p></div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="fMail">Correo</label><input class="inp" id="fMail" type="email" autocomplete="email"></div>
+          <div class="fld"><label for="fCel">Celular</label><div class="pre"><span>+56</span><input class="inp" id="fCel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678"></div></div>
+        </div>
+        <div class="fld"><label for="fCargo">Cargo <span class="opt">(opcional)</span></label><input class="inp" id="fCargo" autocomplete="organization-title"></div>
+        <label class="check" id="fConsWrap"><input type="checkbox" id="fCons"><span>Autorizo a Bolívar Seguros a revisar el historial de siniestros de la empresa y a contactarme por esta cotización.</span></label>
+        <label class="check"><input type="checkbox" id="fOfertas"><span>Quiero recibir ofertas de otros seguros para empresas <small>Opcional</small></span></label>
+        <p class="msg err" id="f1Msg"></p>
+        <div class="actions"><a class="btn ghost" href="#inicio">Volver al inicio</a><button class="btn acc" type="button" id="f1Go">Continuar</button></div>
+      </section>
+      <section class="card" id="f2" hidden aria-labelledby="f2t">
+        <button class="backlink" type="button" data-atras="flotas">← Atrás</button>
+        <h2 id="f2t" tabindex="-1">Tus vehículos</h2>
+        <p class="sub">Livianos y comerciales de hasta 3.500 kg. <span id="fCount" class="num"></span></p>
+        <div class="xls">
+          <div><b>Sube la planilla de tu flota</b><p>Descarga la plantilla, completa un vehículo por fila y súbela: cotizamos todos los de la planilla.</p></div>
+          <div class="actions"><a class="btn ghost sm" href="/plantilla-miniflotas.xlsx" download>Descargar plantilla Excel</a><label class="btn sm" for="fFile" style="cursor:pointer">Subir Excel</label><input type="file" id="fFile" accept=".xlsx,.csv" class="sr"></div>
+        </div>
+        <p class="msg" id="fFileMsg"></p>
+        <div class="vscroll"><table class="vtab"><thead><tr><th>Patente</th><th>Tipo</th><th>Año</th><th>Marca y modelo</th><th>Uso</th><th>Conductor</th><th><span class="sr">Quitar</span></th></tr></thead><tbody id="fVeh"></tbody></table></div>
+        <div class="actions"><button class="btn ghost sm" type="button" id="fAdd">Agregar vehículo</button><button class="linkbtn" type="button" id="fPasteT">Pegar una lista de patentes</button><button class="linkbtn" type="button" id="fClear">Vaciar la lista</button></div>
+        <div id="fPasteBox" hidden class="fld" style="margin-top:8px"><label for="fPaste">Una patente por línea o separadas por coma</label><textarea class="inp" id="fPaste" rows="3" placeholder="KXTR52, GZCP84, LBHT31"></textarea><div class="actions" style="margin-top:0"><button class="btn sm" type="button" id="fPasteGo">Agregar a la lista</button></div></div>
+        <p class="hint">¿Más de 25 vehículos o camiones pesados? Un ejecutivo te prepara una propuesta a medida.</p>
+        <p class="msg err" id="f2Msg"></p>
+        <div class="actions"><button class="btn ghost" type="button" data-atras="flotas">Volver</button><button class="btn acc" type="button" id="f2Go">Ver precio</button></div>
+      </section>
+      <section class="card" id="f3" hidden aria-labelledby="f3t">
+        <button class="backlink" type="button" data-atras="flotas">← Cambiar vehículos</button>
+        <h2 id="f3t" tabindex="-1">Precio indicativo</h2>
+        <p class="sub">Elige un plan para toda la flota. Puedes cambiar el de un vehículo en la tabla.</p>
+        <div class="hist" id="fHist"></div>
+        <div class="row2">
+          <div class="fld"><label for="fRc">Responsabilidad civil</label><select class="inp" id="fRc"><option value="1000">Hasta UF 1.000</option><option value="1500">Hasta UF 1.500</option><option value="2000">Hasta UF 2.000</option></select></div>
+          <div class="fld"><label for="fDed">Deducible</label><select class="inp" id="fDed"><option value="0">Sin deducible</option><option value="3">UF 3</option><option value="5" selected>UF 5</option><option value="10">UF 10</option><option value="15">UF 15</option></select></div>
+        </div>
+        <div class="actions" style="margin:0 0 12px"><label class="check" style="margin:0"><input type="checkbox" id="fGps"><span>Los vehículos tienen GPS</span></label><label class="check" style="margin:0"><input type="checkbox" id="fRecinto"><span>Duermen en un recinto cerrado</span></label></div>
+        <fieldset class="elige" style="margin-bottom:12px"><legend>Plan de la flota</legend>
+          <label><input type="radio" name="fPlan" value="completa" checked> Cobertura completa</label>
+          <label><input type="radio" name="fPlan" value="pt_rc"> Pérdida total + RC</label>
+          <label><input type="radio" name="fPlan" value="rc"> Solo RC</label>
+        </fieldset>
+        <div class="vscroll"><table class="vtab"><thead><tr><th>Patente</th><th>Vehículo</th><th>Plan</th><th class="r">Al mes</th></tr></thead><tbody id="fPrecios"></tbody></table></div>
+        <div id="fTot"></div>
+        <p class="hint">Puede moverse ±15% con la inspección y la siniestralidad formal. Los vehículos de más de 15 años van solo con RC. Precios ilustrativos de la demo.</p>
+        <div class="fld" style="max-width:360px"><label for="fHora">¿Cuándo te acomoda que te llamemos?</label><select class="inp" id="fHora"><option>Lo antes posible</option><option>En la mañana</option><option>En la tarde</option></select></div>
+        <p class="msg err" id="f3Msg"></p>
+        <div class="actions"><button class="btn ghost" type="button" data-atras="flotas">Volver</button><button class="btn acc" type="button" id="f3Go">Solicitar propuesta formal</button></div>
+      </section>
+      <section class="card done-hero" id="f4" hidden aria-labelledby="f4t">
+        <h2 id="f4t" class="big" tabindex="-1">Recibimos tu solicitud</h2>
+        <p class="pol num" id="fFolio"></p>
+        <p id="fDoneTxt"></p>
+        <div class="actions"><a class="btn ghost" href="#inicio">Volver al inicio</a><button class="btn ghost" type="button" id="fOtra">Cotizar otra flota</button></div>
+      </section>
     </div>
-    <div class="row2">
-      <div class="fld"><label for="fRubro">Rubro</label><select class="inp" id="fRubro"></select></div>
-      <div class="fld"><label for="fRegion">Región donde operan</label><select class="inp regiones" id="fRegion"></select></div>
-    </div>
-    <div class="alert warn" id="fExcl" hidden><b>Ese rubro no se cotiza en línea.</b> Taxis, apps de transporte, rent a car, transporte público y sustancias peligrosas los cotiza un ejecutivo. Escríbenos y te ayudamos.</div>
-    <p class="msg err" id="f1Msg"></p>
-    <div class="actions"><button class="btn acc" type="button" id="f1Go">Continuar</button></div>
-  </section>
-  <section class="card" id="f2" hidden aria-labelledby="f2t">
-    <h2 id="f2t" tabindex="-1">Tus vehículos</h2>
-    <p class="sub">Escribe las patentes y completamos lo que podamos. Livianos y comerciales de hasta 3.500 kg. <span id="fCount" class="num"></span></p>
-    <div class="vscroll"><table class="vtab"><thead><tr><th>Patente</th><th>Tipo</th><th>Año</th><th>Marca y modelo</th><th>Uso</th><th>Conductor</th><th><span class="sr">Quitar</span></th></tr></thead><tbody id="fVeh"></tbody></table></div>
-    <div class="actions"><button class="btn ghost sm" type="button" id="fAdd">Agregar vehículo</button><button class="linkbtn" type="button" id="fPasteT">Pegar una lista de patentes</button></div>
-    <div id="fPasteBox" hidden class="fld" style="margin-top:8px"><label for="fPaste">Una patente por línea o separadas por coma</label><textarea class="inp" id="fPaste" rows="3" placeholder="KXTR52, GZCP84, LBHT31"></textarea><div class="actions" style="margin-top:0"><button class="btn sm" type="button" id="fPasteGo">Agregar a la lista</button></div></div>
-    <p class="hint">¿Más de 10 vehículos o camiones pesados? Un ejecutivo te prepara una propuesta a medida.</p>
-    <p class="msg err" id="f2Msg"></p>
-    <div class="actions"><button class="btn ghost" type="button" id="f2Back">Volver</button><button class="btn acc" type="button" id="f2Go">Continuar</button></div>
-  </section>
-  <section class="card" id="f3" hidden aria-labelledby="f3t">
-    <h2 id="f3t" tabindex="-1">Cobertura y precio indicativo</h2>
-    <p class="sub">Elige un plan para toda la flota. Puedes cambiar el de un vehículo en la tabla.</p>
-    <div class="row3">
-      <div class="fld"><label for="fSin">Siniestros de la flota en 12 meses</label><select class="inp" id="fSin"><option value="0">Ninguno</option><option value="1">1</option><option value="2">2</option><option value="3">3 o más</option></select></div>
-      <div class="fld"><label for="fRc">Responsabilidad civil</label><select class="inp" id="fRc"><option value="1000">Hasta UF 1.000</option><option value="1500">Hasta UF 1.500</option><option value="2000">Hasta UF 2.000</option></select></div>
-      <div class="fld"><label for="fDed">Deducible</label><select class="inp" id="fDed"><option value="0">Sin deducible</option><option value="3">UF 3</option><option value="5" selected>UF 5</option><option value="10">UF 10</option><option value="15">UF 15</option></select></div>
-    </div>
-    <div class="actions" style="margin:0 0 12px"><label class="check" style="margin:0"><input type="checkbox" id="fGps"><span>Los vehículos tienen GPS</span></label><label class="check" style="margin:0"><input type="checkbox" id="fRecinto"><span>Duermen en un recinto cerrado</span></label></div>
-    <fieldset class="elige" style="margin-bottom:12px"><legend>Plan de la flota</legend>
-      <label><input type="radio" name="fPlan" value="completa" checked> Cobertura completa</label>
-      <label><input type="radio" name="fPlan" value="pt_rc"> Pérdida total + RC</label>
-      <label><input type="radio" name="fPlan" value="rc"> Solo RC</label>
-    </fieldset>
-    <div class="vscroll"><table class="vtab"><thead><tr><th>Patente</th><th>Vehículo</th><th>Plan</th><th class="r">Al mes</th></tr></thead><tbody id="fPrecios"></tbody></table></div>
-    <div id="fTot"></div>
-    <p class="hint">Precio indicativo: puede moverse ±15% según la siniestralidad real y la inspección. Los vehículos de más de 15 años van solo con RC. Precios ilustrativos de la demo.</p>
-    <div class="actions"><button class="btn ghost" type="button" id="f3Back">Volver</button><button class="btn acc" type="button" id="f3Go">Solicitar propuesta</button></div>
-  </section>
-  <section class="card" id="f4" hidden aria-labelledby="f4t">
-    <h2 id="f4t" tabindex="-1">¿A quién llamamos?</h2>
-    <p class="sub">Un ejecutivo revisa tu flota y te llama en menos de 2 horas hábiles con la propuesta formal.</p>
-    <div class="row2">
-      <div class="fld"><label for="fNom">Nombre</label><input class="inp" id="fNom" autocomplete="name"></div>
-      <div class="fld"><label for="fCargo">Cargo <span class="opt">(opcional)</span></label><input class="inp" id="fCargo" autocomplete="organization-title"></div>
-    </div>
-    <div class="row2">
-      <div class="fld"><label for="fMail">Correo</label><input class="inp" id="fMail" type="email" autocomplete="email"></div>
-      <div class="fld"><label for="fCel">Celular</label><div class="pre"><span>+56</span><input class="inp" id="fCel" inputmode="tel" autocomplete="tel-national" placeholder="9 1234 5678"></div></div>
-    </div>
-    <div class="fld"><label for="fHora">¿Cuándo te acomoda que llamemos?</label><select class="inp" id="fHora"><option>Lo antes posible</option><option>En la mañana</option><option>En la tarde</option></select></div>
-    <label class="check" id="fConsWrap"><input type="checkbox" id="fCons"><span>Autorizo a Bolívar Seguros a usar estos datos para preparar la propuesta y contactarme.</span></label>
-    <label class="check"><input type="checkbox" id="fOfertas"><span>Quiero recibir ofertas de otros seguros para empresas <small>Opcional</small></span></label>
-    <p class="msg err" id="f4Msg"></p>
-    <div class="actions"><button class="btn ghost" type="button" id="f4Back">Volver</button><button class="btn acc" type="button" id="f4Go">Enviar solicitud</button></div>
-  </section>
-  <section class="card done-hero" id="f5" hidden aria-labelledby="f5t">
-    <h2 id="f5t" class="big" tabindex="-1">Recibimos tu solicitud</h2>
-    <p class="pol num" id="fFolio"></p>
-    <p id="fDoneTxt"></p>
-    <div class="actions"><a class="btn ghost" href="#inicio">Volver al inicio</a><button class="btn ghost" type="button" id="fOtra">Cotizar otra flota</button></div>
-  </section>
-  <p class="mini-pie">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas.</p>
+    <aside class="side-help">
+      <div class="probar">
+        <h3>Datos para probar</h3>
+        <p class="hint">1. Una empresa (cada una tiene otro historial). Completa también el contacto:</p>
+        <div class="plist" id="fEmpresas"></div>
+        <p class="hint">2. La planilla de ejemplo, con 8 vehículos:</p>
+        <a class="btn ghost sm" href="/ejemplo-miniflota-8-vehiculos.xlsx" download>Descargar ejemplo (8 vehículos)</a>
+        <p class="hint">Súbela en el paso 2. También puedes pegar patentes como KXTR52, GZCP84 y LBHT31.</p>
+      </div>
+    </aside>
+  </div>
+  <p class="mini-pie">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas. El historial de siniestros es simulado.</p>
 </main>
 
 <!-- ===================== COTIZADOR ===================== -->
@@ -378,6 +418,7 @@ h1,h2{text-wrap:balance}
 </style>
 <main id="v-cot">
   <header class="top">
+    <nav class="crumbs" aria-label="Ruta" style="margin-right:auto;padding:0"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>SOAP</span><button type="button" class="linkbtn verprueba" data-ver="#v-cot footer .probar">Datos de prueba ↓</button></nav>
     <nav aria-label="Secciones del SOAP"><a href="#coberturas" data-ir="coberturas">Coberturas</a><a href="#faq" data-ir="faq">Preguntas frecuentes</a></nav>
     <span class="canal" id="canalTag" hidden></span>
   </header>
@@ -1137,7 +1178,7 @@ $('logoutBtn').addEventListener('click',async ()=>{ try{ await api('/api/logout'
 function route(){
   const h = location.hash.slice(1);
   if(h.startsWith('r=')){ retomarDesdeEnlace(h.slice(2)); return; }
-  const v = vistaDe(h); mostrarVista(v);
+  const v = vistaDe(h); mostrarVista(v); marcarEntrada(v);
   if(v==='crm') entrarCrm();
   else if(v==='soap'){ Q.cotCode = h.startsWith('cot-') ? h.slice(4) : 'web'; applyCot(); if(!SOAP_INIT){ SOAP_INIT=true; offerResume(); } }
 }
@@ -1762,11 +1803,69 @@ const BP = BolivarPrecios;
 const celOk = c => String(c||'').replace(/\D/g,'').length>=8;
 const mailOk = m => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(m||'').trim());
 const TIPOS_AUTO = {auto:'Automóvil',sw:'Station wagon',jeep:'Jeep o todo terreno',camioneta:'Camioneta',furgon:'Furgón'};
+
+/* ====================== PASOS Y BOTÓN ATRÁS ====================== */
+const PASO = {auto:1, flotas:1};
 function pasos(listId, n){ $(listId).querySelectorAll('li').forEach(li=>{ const s=Number(li.dataset.s); li.classList.toggle('on',s===n); li.classList.toggle('done',s<n); if(s===n) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current'); }); }
-function irA(prefix, total, n, listId){ for(let i=1;i<=total;i++){ const el=$(prefix+i); if(el) el.hidden = i!==n; } if(listId) pasos(listId, Math.min(n, $(listId).children.length)); const h=$(prefix+n) && $(prefix+n).querySelector('h2'); if(h){ h.focus({preventScroll:true}); $(prefix+n).scrollIntoView({behavior:'smooth',block:'start'}); } }
+function pintarPaso(v, n){
+  const pre=v==='auto'?'a':'f', total=v==='auto'?3:4;
+  for(let i=1;i<=total;i++){ const el=$(pre+i); if(el) el.hidden = i!==n; }
+  pasos(v==='auto'?'aSteps':'fSteps', n); PASO[v]=n;
+  const sec=$(pre+n), h=sec && sec.querySelector('h2');
+  if(h){ h.focus({preventScroll:true}); const top=$(v==='auto'?'aSteps':'fSteps').getBoundingClientRect().top; if(top<0||top>innerHeight*.6) $(v==='auto'?'aSteps':'fSteps').scrollIntoView({behavior:'smooth',block:'start'}); }
+}
+const puedeIr = (v,n) => v==='auto' ? (n===1 || (n===2 && !!A.veh) || (n===3 && !!A.q)) : (n===1 || (n===2 && F.ok1) || (n===3 && !!F.q) || (n===4 && F.enviado));
+function ir(v, n){ pintarPaso(v, n); history.pushState({v, paso:n}, '', location.href); }
+function atras(v){
+  const n=PASO[v];
+  if(n<=1){ location.hash='#inicio'; return; }
+  if(history.state && history.state.v===v && history.state.paso===n) history.back(); else pintarPaso(v, n-1);
+}
+document.querySelectorAll('[data-atras]').forEach(b=>b.addEventListener('click',()=>atras(b.dataset.atras)));
+[['aSteps','auto'],['fSteps','flotas']].forEach(([id,v])=>$(id).addEventListener('click',e=>{ const li=e.target.closest('li.done'); if(li && PASO[v]!==4) ir(v, Number(li.dataset.s)); }));
+addEventListener('popstate',e=>{
+  const s=e.state; if(!s || !s.paso || vistaDe(location.hash.slice(1))!==s.v) return;
+  if(s.v==='soap'){ if(Q.step<4 && s.paso<Q.step){ SOAP_POP=true; setStep(s.paso); SOAP_POP=false; } return; }
+  if(s.v==='flotas' && PASO.flotas===4 && s.paso<4) { pintarPaso('flotas',4); return; }
+  pintarPaso(s.v, puedeIr(s.v,s.paso) ? s.paso : 1);
+});
+/* El SOAP también deja usar la flecha "atrás" del navegador entre sus pasos. */
+let SOAP_POP=false;
+{ const original=setStep; setStep=function(n,quiet){ original(n,quiet); if(!quiet && !SOAP_POP && VISTA==='soap' && n>1 && n<4 && !(history.state && history.state.v==='soap' && history.state.paso===n)) history.pushState({v:'soap',paso:n},'',location.href); }; }
+function marcarEntrada(v){ if(v==='auto'||v==='flotas') history.replaceState({v, paso:PASO[v]}, '', location.href); else if(v==='soap') history.replaceState({v, paso:Q.step||1}, '', location.href); }
+
+/* ====================== DATOS DE PRUEBA ====================== */
+const PERSONAS_PRUEBA = [
+  {rut:'12.345.678-5', nombre:'Camila Andrea Fuentes Rojas', mail:'camila.fuentes@example.com', cel:'9 1234 5678', hist:'Sin siniestros'},
+  {rut:'11.111.111-1', nombre:'Juan Pablo Soto Díaz', mail:'juanpablo.soto@example.com', cel:'9 8765 4321', hist:'1 siniestro'},
+  {rut:'16.543.210-K', nombre:'Valentina Muñoz Lagos', mail:'valentina.munoz@example.com', cel:'9 5550 1010', hist:'2 o más siniestros'},
+  {rut:'15.999.888-6', nombre:'Diego Andrés Paredes Silva', mail:'diego.paredes@example.com', cel:'9 4440 2020', hist:'Sin siniestros, 60 años o más'}
+];
+const EMPRESAS_PRUEBA = [
+  {rut:'76.123.456-0', razon:'Reparto Sur SpA', rubro:'reparto', region:'RM', hist:'Sin siniestros', contacto:0},
+  {rut:'77.654.321-7', razon:'Constructora Los Andes Ltda.', rubro:'construccion', region:'V', hist:'2 siniestros en 12 meses', contacto:1},
+  {rut:'96.555.444-0', razon:'Servicios Técnicos Norte S.A.', rubro:'servicios', region:'II', hist:'4 siniestros en 12 meses', contacto:3}
+];
+$('aPersonas').innerHTML=PERSONAS_PRUEBA.map((p,i)=>'<button class="persona" type="button" data-pi="'+i+'"><b>'+esc(p.nombre)+'</b><span class="num">'+esc(p.rut)+' · '+esc(p.hist)+'</span></button>').join('');
+$('aPersonas').querySelectorAll('[data-pi]').forEach(b=>b.addEventListener('click',()=>{
+  const p=PERSONAS_PRUEBA[Number(b.dataset.pi)];
+  if(PASO.auto===1){ if(!A.veh){ $('aPat').value='KXTR52'; aBuscar(); } $('a1Go').click(); }
+  if(PASO.auto!==2) return;
+  $('aRut').value=p.rut; $('aNom').value=p.nombre; $('aMail').value=p.mail; $('aCel').value=p.cel; $('aEdad').value=p.rut.startsWith('15.')?'60+':p.rut.startsWith('16.')?'18-24':'30-59'; if(!$('aRegion').value) $('aRegion').value='RM'; $('aCons').checked=true; msg('aRutMsg','');
+  toast('Datos de prueba listos: toca «Ver mi precio».');
+}));
+$('fEmpresas').innerHTML=EMPRESAS_PRUEBA.map((e,i)=>'<button class="persona" type="button" data-ei="'+i+'"><b>'+esc(e.razon)+'</b><span class="num">'+esc(e.rut)+' · '+esc(e.hist)+'</span></button>').join('');
+$('fEmpresas').querySelectorAll('[data-ei]').forEach(b=>b.addEventListener('click',()=>{
+  const e=EMPRESAS_PRUEBA[Number(b.dataset.ei)], p=PERSONAS_PRUEBA[e.contacto];
+  if(PASO.flotas!==1) pintarPaso('flotas',1);
+  $('fRut').value=e.rut; $('fRazon').value=e.razon; $('fRubro').value=e.rubro; $('fRegion').value=e.region; $('fExcl').hidden=true; $('f1Go').disabled=false;
+  $('fNom').value=p.nombre; $('fRutC').value=p.rut; $('fMail').value=p.mail; $('fCel').value=p.cel; $('fCargo').value='Jefe de operaciones'; $('fCons').checked=true; msg('fRutMsg',''); msg('fRutCMsg','');
+  toast('Datos de prueba listos: toca «Continuar».');
+}));
+function rutCampo(inp, msgId){ const v=inp.value.trim(); if(!v){ msg(msgId,''); inp.removeAttribute('aria-invalid'); return null; } const r=rutParse(v); if(r&&r.ok){ inp.value=rutFmt(r); msg(msgId,''); inp.removeAttribute('aria-invalid'); return r; } msg(msgId,'Revisa el RUT: el dígito verificador no coincide.','err'); inp.setAttribute('aria-invalid','true'); return null; }
 
 /* ====================== COTIZADOR DE AUTO ====================== */
-const A = {veh:null, fuente:'', perfil:null, plan:'pt_rc', ded:5, q:null, id:null, token:null, enviado:false};
+const A = {veh:null, fuente:'', perfil:null, plan:'pt_rc', ded:5, q:null, id:null, token:null, res:null};
 const radio = n => (document.querySelector('input[name='+n+']:checked')||{}).value;
 function aNuevo(){ return radio('aNuevo')==='nuevo'; }
 function aSyncModo(){
@@ -1795,7 +1894,7 @@ $('aBuscar').addEventListener('click',aBuscar);
 $('aPat').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); aBuscar(); } });
 $('aPat').addEventListener('input',()=>{ A.veh=null; $('aVehBox').hidden=true; msg('aPatMsg',''); aTicket(); });
 $('aVehEdit').addEventListener('click',()=>{ const v=A.veh||{}; $('aTipo').value=v.tipo||''; $('aAnio').value=v.anio||''; $('aMarca').value=v.marca||''; $('aModelo').value=v.modelo||''; A.veh=null; A.fuente='manual'; $('aVehBox').hidden=true; $('aVehForm').hidden=false; $('aVehNote').textContent='Corrige lo que no coincida.'; });
-document.querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{ document.querySelector('input[name=aNuevo][value=usado]').checked=true; aSyncModo(); $('aPat').value=b.dataset.ap; aBuscar(); $('a1').scrollIntoView({behavior:'smooth',block:'start'}); }));
+document.querySelectorAll('[data-ap]').forEach(b=>b.addEventListener('click',()=>{ if(PASO.auto!==1) pintarPaso('auto',1); document.querySelector('input[name=aNuevo][value=usado]').checked=true; aSyncModo(); $('aPat').value=b.dataset.ap; aBuscar(); }));
 function aVehDeForm(){
   const anio=Number($('aAnio').value), max=new Date().getFullYear()+1;
   const v={tipo:$('aTipo').value, marca:$('aMarca').value.trim(), modelo:$('aModelo').value.trim(), anio};
@@ -1813,59 +1912,60 @@ $('a1Go').addEventListener('click',()=>{
     const r=aVehDeForm(); if(typeof r==='string'){ msg('a1Msg',r,'err'); return; }
     v=r; A.fuente= aNuevo()?'manual':(A.fuente||'manual');
   }
-  A.veh={...v, nuevo:aNuevo()}; A.id=null; A.token=null; A.enviado=false;
-  irA('a',3,2,'aSteps'); aTicket();
+  A.veh={...v, nuevo:aNuevo()}; A.q=null; A.id=null;
+  ir('auto',2); aTicket();
 });
-$('a2Back').addEventListener('click',()=>irA('a',3,1,'aSteps'));
-$('a3Back').addEventListener('click',()=>irA('a',3,2,'aSteps'));
+$('aRut').addEventListener('blur',()=>{ const r=rutCampo($('aRut'),'aRutMsg'); if(r && RUTS[r.body] && !$('aNom').value.trim()){ const p=RUTS[r.body]; $('aNom').value=[p.nom,p.ap1,p.ap2].filter(Boolean).join(' '); } });
 $('a2Go').addEventListener('click',async ()=>{
   msg('a2Msg','');
-  const perfil={edad:$('aEdad').value, region:$('aRegion').value, siniestros:radio('aSin'), uso:radio('aUso')};
-  if(!perfil.edad){ msg('a2Msg','Elige la edad de quien lo maneja más.','err'); return; }
-  if(!perfil.region){ msg('a2Msg','Elige la región donde duerme el auto.','err'); return; }
-  A.perfil=perfil; A.id=null; A.token=null; A.enviado=false;
-  aCalcular(); irA('a',3,3,'aSteps'); $('aGuardar').hidden=false; $('aDone').hidden=true;
+  const r=rutParse($('aRut').value), nom=$('aNom').value.trim(), mail=$('aMail').value.trim(), cel=$('aCel').value.trim();
+  if(!r||!r.ok){ msg('a2Msg','Revisa tu RUT.','err'); $('aRut').focus(); return; }
+  if(!nom){ msg('a2Msg','Escribe tu nombre y apellido.','err'); $('aNom').focus(); return; }
+  if(!mailOk(mail)){ msg('a2Msg','Revisa tu correo.','err'); $('aMail').focus(); return; }
+  if(!celOk(cel)){ msg('a2Msg','Revisa tu celular: son 9 dígitos.','err'); $('aCel').focus(); return; }
+  if(!$('aEdad').value){ msg('a2Msg','Elige la edad de quien lo maneja más.','err'); $('aEdad').focus(); return; }
+  if(!$('aRegion').value){ msg('a2Msg','Elige la región donde duerme el auto.','err'); $('aRegion').focus(); return; }
+  if(!$('aCons').checked){ $('aConsWrap').setAttribute('aria-invalid','true'); msg('a2Msg','Marca la autorización para revisar tu historial.','err'); return; }
+  $('aConsWrap').removeAttribute('aria-invalid');
+  const b=$('a2Go'); b.disabled=true; b.textContent='Revisando tu historial…';
   try{
-    const r=await api('/api/auto/cotizaciones',{method:'POST',body:{patente:aNuevo()?'':normPat($('aPat').value), vehiculo:{...A.veh, fuente:A.fuente||'manual'}, perfil:A.perfil, plan:A.plan, deducible:A.ded}});
-    A.id=r.id; A.token=r.token;
-  }catch(e){ console.error(e); }
+    const res=await api('/api/auto/cotizaciones',{method:'POST',body:{patente:aNuevo()?'':normPat($('aPat').value), vehiculo:{...A.veh, fuente:A.fuente||'manual'}, perfil:{edad:$('aEdad').value, region:$('aRegion').value, uso:radio('aUso')}, contacto:{rut:rutFmt(r), nombre:nom, email:mail, celular:'+56'+cel.replace(/\D/g,'').replace(/^56/,'')}, consentimiento:true, ofertas:$('aOfertas').checked, plan:A.plan, deducible:A.ded}});
+    A.id=res.id; A.token=res.token; A.res=res; A.perfil=res.perfil; A.plan=res.plan; A.ded=res.deducible;
+    $('aDone').hidden=true; aCalcular(); ir('auto',3);
+  }catch(e){ msg('a2Msg',e.message||'No pudimos calcular el precio. Intenta de nuevo.','err'); }
+  finally{ b.disabled=false; b.textContent='Ver mi precio'; }
 });
 function aCalcular(){
   A.q=BP.cotizarAuto(A.veh, A.perfil, A.ded); if(!A.q) return;
   const disp=A.q.planes.filter(p=>p.disponible);
   if(!disp.some(p=>p.id===A.plan)) A.plan=(disp.find(p=>p.id==='pt_rc')||disp[0]).id;
-  const v=A.veh;
+  const v=A.veh, n=Number(A.perfil.siniestros);
   $('a3Sub').textContent=[TIPOS_AUTO[v.tipo],v.marca,v.modelo,v.anio].filter(Boolean).join(' · ')+'. Valor referencial '+clp(A.q.valor)+'.';
+  $('aHist').innerHTML='<span aria-hidden="true">'+(n?'⚠':'✓')+'</span><span><b>'+(n===0?'Sin siniestros':n===1?'1 siniestro':'2 o más siniestros')+' en los últimos 3 años</b> según tu historial'+(A.res && A.res.historialFuente==='simulado'?' (simulado)':'')+'. '+(n?'Esto sube el precio.':'Por eso no tienes recargo.')+'</span>';
   $('aDed').innerHTML=BP.AUTO.deducibles.map(d=>'<button type="button" aria-pressed="'+(d===A.ded)+'" data-d="'+d+'">'+(d?'UF '+d:'Sin deducible')+'</button>').join('');
   $('aDed').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ A.ded=Number(b.dataset.d); aCalcular(); aSync(); }));
-  $('aPlanes').innerHTML=A.q.planes.map(p=>'<label class="plan">'+(p.id==='pt_rc'?'<span class="rec">El más elegido</span>':'')+'<input type="radio" name="aPlan" value="'+p.id+'"'+(p.id===A.plan?' checked':'')+(p.disponible?'':' disabled')+'><b>'+esc(p.nombre)+'</b><span class="pp">'+(p.disponible?clp(p.mensual)+' <small>al mes</small>':'—')+'</span><span class="cv">'+esc(p.cubre)+'</span><span class="cv">'+(p.disponible?(p.deducible?'Deducible UF '+p.deducible:(p.id==='terceros'?'Sin deducible':'Sin deducible')):'No disponible para autos de más de 12 años')+'</span></label>').join('');
+  $('aPlanes').innerHTML=A.q.planes.map(p=>'<label class="plan">'+(p.id==='pt_rc'?'<span class="rec">El más elegido</span>':'')+'<input type="radio" name="aPlan" value="'+p.id+'"'+(p.id===A.plan?' checked':'')+(p.disponible?'':' disabled')+'><b>'+esc(p.nombre)+'</b><span class="pp">'+(p.disponible?clp(p.mensual)+' <small>al mes</small>':'—')+'</span><span class="cv">'+esc(p.cubre)+'</span><span class="cv">'+(p.disponible?(p.deducible?'Deducible UF '+p.deducible:'Sin deducible'):'No disponible para autos de más de 12 años')+'</span></label>').join('');
   $('aPlanes').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{ A.plan=r.value; aTicket(); aSync(); }));
   aTicket();
 }
 let A_SYNC=null;
 function aSync(){ if(!A.id) return; clearTimeout(A_SYNC); A_SYNC=setTimeout(()=>{ api('/api/auto/cotizaciones/'+encodeURIComponent(A.id),{method:'PUT',headers:{'X-Token':A.token},body:{plan:A.plan,deducible:A.ded}}).catch(console.error); },500); }
 function aTicket(){
-  const v=A.veh, p=A.q && A.perfil && A.q.planes.find(x=>x.id===A.plan);
+  const v=A.veh, p=A.q && A.q.planes.find(x=>x.id===A.plan);
   $('atVeh').textContent = v ? [v.marca,v.modelo,v.anio].filter(Boolean).join(' ') : 'Escribe tu patente para empezar';
-  $('atPrice').textContent = p ? clp(p.mensual) : '$0'; $('atPrice').classList.toggle('empty',!p);
-  $('atPlan').textContent = p ? 'al mes · '+p.nombre+(p.deducible?' · deducible UF '+p.deducible:'') : 'al mes';
+  $('atPrice').textContent = p ? clp(p.mensual) : '$ —'; $('atPrice').classList.toggle('empty',!p);
+  $('atPlan').textContent = p ? 'al mes · '+p.nombre+(p.deducible?' · deducible UF '+p.deducible:'') : (v ? 'Deja tus datos para ver el precio' : 'Con tu patente y tus datos te mostramos el precio');
 }
 async function aEnviar(accion){
   msg('a3Msg','');
-  const nom=$('aNom').value.trim(), mail=$('aMail').value.trim(), cel=$('aCel').value.trim();
-  if(!nom){ msg('a3Msg','Escribe tu nombre.','err'); $('aNom').focus(); return; }
-  if(!mailOk(mail)){ msg('a3Msg','Revisa tu correo.','err'); $('aMail').focus(); return; }
-  if(!celOk(cel)){ msg('a3Msg','Revisa tu celular: son 9 dígitos.','err'); $('aCel').focus(); return; }
-  if(!$('aCons').checked){ $('aConsWrap').setAttribute('aria-invalid','true'); msg('a3Msg','Marca la autorización para que podamos enviarte la cotización.','err'); return; }
-  $('aConsWrap').removeAttribute('aria-invalid');
   const btns=[$('aSave'),$('aContratar')]; btns.forEach(b=>b.disabled=true);
   try{
-    if(!A.id){ const r=await api('/api/auto/cotizaciones',{method:'POST',body:{patente:aNuevo()?'':normPat($('aPat').value), vehiculo:{...A.veh, fuente:A.fuente||'manual'}, perfil:A.perfil, plan:A.plan, deducible:A.ded}}); A.id=r.id; A.token=r.token; }
-    const r=await api('/api/auto/cotizaciones/'+encodeURIComponent(A.id),{method:'PUT',headers:{'X-Token':A.token},body:{plan:A.plan,deducible:A.ded,contacto:{nombre:nom,email:mail,celular:'+56'+cel.replace(/\D/g,'').replace(/^56/,'')},consentimiento:true,ofertas:$('aOfertas').checked,accion}});
-    A.enviado=true;
+    clearTimeout(A_SYNC);
+    const r=await api('/api/auto/cotizaciones/'+encodeURIComponent(A.id),{method:'PUT',headers:{'X-Token':A.token},body:{plan:A.plan,deducible:A.ded,accion}});
+    const nom=$('aNom').value.trim().split(' ')[0];
     $('aDone').innerHTML = accion==='contratar'
-      ? '<b>¡Listo, '+esc(nom.split(' ')[0])+'!</b> Tu folio es <span class="num">'+esc(r.folio)+'</span>. Un ejecutivo te llama hoy para confirmar tus datos y agendar la inspección de tu auto. Plan '+esc(r.planNombre)+' por '+esc(clp(r.total))+' al mes.'
-      : '<b>Cotización guardada.</b> Folio <span class="num">'+esc(r.folio)+'</span>. Te la enviamos a '+esc(mail)+' y por WhatsApp (en la demo el envío es simulado). Puedes volver cuando quieras.';
+      ? '<b>¡Listo, '+esc(nom)+'!</b> Tu folio es <span class="num">'+esc(r.folio)+'</span>. Un ejecutivo te llama hoy para confirmar tus datos y agendar la inspección. Plan '+esc(r.planNombre)+' por '+esc(clp(r.total))+' al mes.'
+      : '<b>Te la enviamos.</b> Folio <span class="num">'+esc(r.folio)+'</span>, a '+esc($('aMail').value.trim())+' y por WhatsApp (en la demo el envío es simulado).';
     $('aDone').hidden=false; $('aDone').scrollIntoView({behavior:'smooth',block:'center'});
   }catch(e){ msg('a3Msg',e.message||'No pudimos guardar. Intenta de nuevo.','err'); }
   finally{ btns.forEach(b=>b.disabled=false); }
@@ -1874,27 +1974,40 @@ $('aSave').addEventListener('click',()=>aEnviar('guardar'));
 $('aContratar').addEventListener('click',()=>aEnviar('contratar'));
 
 /* ====================== COTIZADOR DE MINIFLOTAS ====================== */
-const F = {rows:[], q:null};
+const F = {rows:[], q:null, ok1:false, id:null, token:null, siniestros:0, fuente:'', enviado:false};
 const FL = BP.FLOTA;
 $('fRubro').innerHTML='<option value="">Elige</option>'+Object.entries(FL.rubros).map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');
 $('fRubro').addEventListener('change',()=>{ const ex=FL.excluidos.includes($('fRubro').value); $('fExcl').hidden=!ex; $('f1Go').disabled=ex; });
-$('fRut').addEventListener('blur',()=>{ const r=rutParse($('fRut').value); if(!$('fRut').value.trim()){ msg('fRutMsg',''); return; } if(r&&r.ok){ $('fRut').value=rutFmt(r); msg('fRutMsg',''); $('fRut').removeAttribute('aria-invalid'); } else { msg('fRutMsg','Revisa el RUT: el dígito verificador no coincide.','err'); $('fRut').setAttribute('aria-invalid','true'); } });
+$('fRut').addEventListener('blur',()=>{ const r=rutCampo($('fRut'),'fRutMsg'); const e=r && EMPRESAS_PRUEBA.find(x=>rutClean(x.rut)===r.body+r.dv); if(e && !$('fRazon').value.trim()) $('fRazon').value=e.razon; });
+$('fRutC').addEventListener('blur',()=>{ const r=rutCampo($('fRutC'),'fRutCMsg'); if(r && RUTS[r.body] && !$('fNom').value.trim()){ const p=RUTS[r.body]; $('fNom').value=[p.nom,p.ap1,p.ap2].filter(Boolean).join(' '); } });
+function fDatos(){
+  const r=rutParse($('fRut').value), rc=rutParse($('fRutC').value);
+  if(!r||!r.ok) return ['Revisa el RUT de la empresa.','fRut'];
+  if(!$('fRazon').value.trim()) return ['Escribe la razón social.','fRazon'];
+  if(!$('fRubro').value) return ['Elige el rubro.','fRubro'];
+  if(!$('fRegion').value) return ['Elige la región.','fRegion'];
+  if(!$('fNom').value.trim()) return ['Escribe tu nombre y apellido.','fNom'];
+  if(!rc||!rc.ok) return ['Revisa tu RUT.','fRutC'];
+  if(!mailOk($('fMail').value)) return ['Revisa tu correo.','fMail'];
+  if(!celOk($('fCel').value)) return ['Revisa tu celular: son 9 dígitos.','fCel'];
+  if(!$('fCons').checked) return ['Marca la autorización para revisar el historial de la empresa.','fCons'];
+  return null;
+}
 $('f1Go').addEventListener('click',()=>{
   msg('f1Msg','');
-  const r=rutParse($('fRut').value);
-  if(!r||!r.ok){ msg('f1Msg','Revisa el RUT de la empresa.','err'); $('fRut').focus(); return; }
-  if(!$('fRazon').value.trim()){ msg('f1Msg','Escribe la razón social.','err'); $('fRazon').focus(); return; }
-  if(!$('fRubro').value){ msg('f1Msg','Elige el rubro.','err'); return; }
-  if(!$('fRegion').value){ msg('f1Msg','Elige la región.','err'); return; }
+  const e=fDatos(); if(e){ msg('f1Msg',e[0],'err'); $(e[1]).focus(); if(e[1]==='fCons') $('fConsWrap').setAttribute('aria-invalid','true'); return; }
+  $('fConsWrap').removeAttribute('aria-invalid');
+  F.ok1=true; F.q=null; F.id=null;
   while(F.rows.length<FL.min) F.rows.push(fNueva());
-  fRender(); irA('f',5,2,'fSteps');
+  fRender(); ir('flotas',2);
 });
-function fNueva(p){ return {patente:p||'', tipo:'', anio:'', marca:'', modelo:'', uso:'pasajeros', conductor:'fijo', plan:''}; }
-function fPadron(r){ const p=normPat(r.patente), d=PADRON[p]; if(d && TIPOS_AUTO[d.tipo]){ r.tipo=d.tipo; r.anio=d.anio; r.marca=d.marca; r.modelo=d.modelo; r.fuente='padron'; } else if(d && d.tipo==='furgon'){ r.tipo='furgon'; } }
+function fNueva(p){ return {patente:p||'', tipo:'', anio:'', marca:'', modelo:'', uso:'pasajeros', conductor:'fijo', plan:'', fuente:'manual'}; }
+function fPadron(r){ const p=normPat(r.patente), d=PADRON[p]; if(d && TIPOS_AUTO[d.tipo]){ if(!r.tipo) r.tipo=d.tipo; if(!r.anio) r.anio=d.anio; if(!r.marca){ r.marca=d.marca; r.modelo=d.modelo; } if(r.fuente!=='excel') r.fuente='padron'; } }
 function fRender(){
   const opt=(o,v)=>Object.entries(o).map(([k,n])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');
   $('fVeh').innerHTML=F.rows.map((r,i)=>'<tr data-i="'+i+'"><td><input class="inp num" data-k="patente" value="'+esc(r.patente)+'" maxlength="8" style="width:110px;text-transform:uppercase" aria-label="Patente del vehículo '+(i+1)+'"></td><td><select class="inp" data-k="tipo" aria-label="Tipo del vehículo '+(i+1)+'"><option value="">Elige</option>'+opt(TIPOS_AUTO,r.tipo)+'</select></td><td><input class="inp num" data-k="anio" value="'+esc(r.anio)+'" inputmode="numeric" maxlength="4" style="width:80px" aria-label="Año del vehículo '+(i+1)+'"></td><td><input class="inp" data-k="marca" value="'+esc([r.marca,r.modelo].filter(Boolean).join(' '))+'" placeholder="Opcional" aria-label="Marca y modelo del vehículo '+(i+1)+'"></td><td><select class="inp" data-k="uso" aria-label="Uso del vehículo '+(i+1)+'">'+opt({pasajeros:'Pasajeros',carga:'Carga',reparto:'Reparto'},r.uso)+'</select></td><td><select class="inp" data-k="conductor" aria-label="Conductor del vehículo '+(i+1)+'">'+opt({fijo:'Fijo',rotativo:'Rotativo'},r.conductor)+'</select></td><td><button class="x" type="button" data-del="'+i+'" aria-label="Quitar vehículo '+(i+1)+'">×</button></td></tr>').join('');
-  $('fCount').textContent=F.rows.length+' de '+FL.max+' vehículos.';
+  const n=F.rows.filter(r=>r.patente).length;
+  $('fCount').textContent=n+' de '+FL.max+' vehículos como máximo (mínimo '+FL.min+').';
   $('fAdd').disabled=F.rows.length>=FL.max;
   $('fVeh').querySelectorAll('[data-k]').forEach(el=>el.addEventListener('change',()=>{
     const r=F.rows[Number(el.closest('tr').dataset.i)], k=el.dataset.k;
@@ -1905,15 +2018,66 @@ function fRender(){
   $('fVeh').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{ F.rows.splice(Number(b.dataset.del),1); fRender(); }));
 }
 $('fAdd').addEventListener('click',()=>{ if(F.rows.length<FL.max){ F.rows.push(fNueva()); fRender(); $('fVeh').querySelector('tr:last-child input').focus(); } });
+$('fClear').addEventListener('click',()=>{ F.rows=[fNueva(),fNueva(),fNueva()]; fRender(); msg('fFileMsg',''); });
 $('fPasteT').addEventListener('click',()=>{ $('fPasteBox').hidden=!$('fPasteBox').hidden; if(!$('fPasteBox').hidden) $('fPaste').focus(); });
-$('fPasteGo').addEventListener('click',()=>{
-  const pats=$('fPaste').value.split(/[\s,;]+/).map(normPat).filter(Boolean);
+function fAgregar(lista){
   F.rows=F.rows.filter(r=>r.patente||r.tipo||r.anio);
-  let n=0; for(const p of pats){ if(F.rows.length>=FL.max) break; if(F.rows.some(r=>r.patente===p)) continue; const r=fNueva(p); fPadron(r); F.rows.push(r); n++; }
-  $('fPaste').value=''; $('fPasteBox').hidden=true; fRender();
-  toast(n? 'Agregamos '+n+(n===1?' vehículo.':' vehículos.')+(pats.length>n?' Algunas patentes estaban repetidas o pasaban el máximo de '+FL.max+'.':'') : 'No agregamos patentes nuevas.');
+  let n=0, rep=0, fuera=0;
+  for(const r of lista){ if(F.rows.some(x=>x.patente===r.patente)){ rep++; continue; } if(F.rows.length>=FL.max){ fuera++; continue; } fPadron(r); F.rows.push(r); n++; }
+  while(F.rows.length<FL.min) F.rows.push(fNueva());
+  fRender(); return {n,rep,fuera};
+}
+$('fPasteGo').addEventListener('click',()=>{
+  const r=fAgregar($('fPaste').value.split(/[\s,;]+/).map(normPat).filter(Boolean).map(p=>fNueva(p)));
+  $('fPaste').value=''; $('fPasteBox').hidden=true;
+  toast(r.n? 'Agregamos '+r.n+(r.n===1?' vehículo.':' vehículos.') : 'No agregamos patentes nuevas.');
 });
-$('f2Back').addEventListener('click',()=>irA('f',5,1,'fSteps'));
+/* --- Planilla Excel (.xlsx) o CSV: se lee en el navegador --- */
+async function leerXlsx(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf), td=new TextDecoder();
+  let e=u8.length-22; while(e>=0 && dv.getUint32(e,true)!==0x06054b50) e--;
+  if(e<0) throw new Error('El archivo no es un Excel válido (.xlsx).');
+  const n=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true); const files={};
+  for(let i=0;i<n;i++){ const nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true); files[td.decode(u8.subarray(p+46,p+46+nl))]={m:dv.getUint16(p+10,true), size:dv.getUint32(p+20,true), off:dv.getUint32(p+42,true)}; p+=46+nl+xl+cl; }
+  async function get(name){ const f=files[name]; if(!f) return null; const s=f.off+30+dv.getUint16(f.off+26,true)+dv.getUint16(f.off+28,true), data=u8.subarray(s,s+f.size);
+    if(f.m===0) return td.decode(data);
+    if(typeof DecompressionStream==='undefined') throw new Error('Tu navegador no puede leer Excel. Guárdalo como CSV y súbelo.');
+    return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+  const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+  let hoja='xl/worksheets/sheet1.xml';
+  try{ const wb=xml(await get('xl/workbook.xml')), rels=xml(await get('xl/_rels/workbook.xml.rels')); const s1=wb.getElementsByTagName('sheet')[0]; const rid=s1.getAttribute('r:id')||s1.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'); const rel=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid); if(rel){ const t=rel.getAttribute('Target').replace(/^\/?xl\//,'').replace(/^\//,''); hoja='xl/'+t; } }catch(err){}
+  const ss=[]; const sx=await get('xl/sharedStrings.xml'); if(sx) [...xml(sx).getElementsByTagName('si')].forEach(si=>ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  const hx=await get(hoja); if(!hx) throw new Error('No encontramos la hoja con los vehículos.');
+  const col=ref=>{ let c=0; for(const ch of ref.replace(/\d/g,'')) c=c*26+ch.charCodeAt(0)-64; return c-1; };
+  return [...xml(hx).getElementsByTagName('row')].map(row=>{ const out=[]; [...row.getElementsByTagName('c')].forEach(c=>{ const t=c.getAttribute('t'), v=c.getElementsByTagName('v')[0]; let val=''; if(t==='s') val=ss[Number(v&&v.textContent)]||''; else if(t==='inlineStr') val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''); else val=v?v.textContent:''; out[col(c.getAttribute('r')||'A')]=String(val).trim(); }); return out; });
+}
+function leerCsv(txt){ const sep=(txt.split('\n')[0].match(/;/g)||[]).length>(txt.split('\n')[0].match(/,/g)||[]).length?';':','; return txt.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(sep).map(x=>x.replace(/^"|"$/g,'').trim())); }
+const sinTilde = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function tipoDe(s){ const t=sinTilde(s); if(!t) return ''; if(t.startsWith('station')||t==='sw') return 'sw'; if(t.startsWith('jeep')||t.includes('todo terreno')||t==='suv') return 'jeep'; if(t.startsWith('camioneta')||t.includes('pick')) return 'camioneta'; if(t.startsWith('furgon')||t.startsWith('van')) return 'furgon'; if(t.startsWith('auto')||t.startsWith('sedan')||t.startsWith('hatch')) return 'auto'; return ''; }
+function filasAVehiculos(filas){
+  const h=filas.findIndex(f=>f.some(c=>sinTilde(c)==='patente'));
+  if(h<0) throw new Error('No encontramos la columna «Patente». Usa la plantilla.');
+  const idx=k=>filas[h].findIndex(c=>sinTilde(c)===k);
+  const iP=idx('patente'), iT=idx('tipo'), iA=[idx('ano'),idx('año')].find(i=>i>=0), iM=idx('marca'), iMo=idx('modelo'), iU=idx('uso'), iC=idx('conductor');
+  const out=[], malos=[];
+  filas.slice(h+1).forEach((f,i)=>{ const pat=normPat(f[iP]); if(!pat) return; if(!patOk(pat)){ malos.push('fila '+(h+i+2)); return; }
+    const u=sinTilde(f[iU]), c=sinTilde(f[iC]);
+    out.push({...fNueva(pat), tipo:tipoDe(f[iT]), anio:String(f[iA]??'').replace(/\D/g,'').slice(0,4), marca:iM>=0?(f[iM]||''):'', modelo:iMo>=0?(f[iMo]||''):'', uso:['pasajeros','carga','reparto'].includes(u)?u:'pasajeros', conductor:c==='rotativo'?'rotativo':'fijo', fuente:'excel'}); });
+  return {out, malos};
+}
+$('fFile').addEventListener('change',async ()=>{
+  const f=$('fFile').files[0]; if(!f) return; msg('fFileMsg','Leyendo '+f.name+'…','info');
+  try{
+    const filas = /\.csv$/i.test(f.name) ? leerCsv(await f.text()) : await leerXlsx(await f.arrayBuffer());
+    const {out,malos}=filasAVehiculos(filas);
+    if(!out.length) throw new Error('La planilla no tiene vehículos. Escribe uno por fila desde la fila 2.');
+    F.rows=F.rows.filter(r=>r.patente||r.tipo||r.anio);
+    const r=fAgregar(out);
+    const falta=F.rows.filter(x=>x.patente && (!x.tipo||!x.anio)).length;
+    msg('fFileMsg','Cargamos '+r.n+(r.n===1?' vehículo':' vehículos')+' de '+f.name+'.'+(r.rep?' '+r.rep+' repetidos no se agregaron.':'')+(r.fuera?' '+r.fuera+' quedaron fuera porque en línea se cotizan hasta '+FL.max+': un ejecutivo cotiza el resto.':'')+(malos.length?' Patentes no válidas en '+malos.join(', ')+'.':'')+(falta?' Completa el tipo o el año que faltan en '+falta+(falta===1?' fila.':' filas.'):''), r.fuera||malos.length||falta?'err':'ok');
+  }catch(e){ msg('fFileMsg',e.message||'No pudimos leer la planilla.','err'); }
+  $('fFile').value='';
+});
 function fValidar(){
   const max=new Date().getFullYear()+1, vistas=new Set();
   F.rows=F.rows.filter(r=>r.patente||r.tipo||r.anio);
@@ -1927,53 +2091,61 @@ function fValidar(){
   if(F.rows.length>FL.max) return 'En línea cotizamos hasta '+FL.max+' vehículos.';
   return '';
 }
-$('f2Go').addEventListener('click',()=>{ const e=fValidar(); fRender(); if(e){ msg('f2Msg',e,'err'); return; } msg('f2Msg',''); fCalcular(); irA('f',5,3,'fSteps'); });
-function fEntrada(){ return {plan:radio('fPlan'), rc:Number($('fRc').value), deducible:Number($('fDed').value), siniestros:Number($('fSin').value), gps:$('fGps').checked, recinto:$('fRecinto').checked, region:$('fRegion').value, vehiculos:F.rows.map(r=>({patente:r.patente,tipo:r.tipo,anio:Number(r.anio),marca:r.marca,modelo:r.modelo,uso:r.uso,conductor:r.conductor,plan:r.plan,fuente:r.fuente||'manual'}))}; }
-function fCalcular(){
-  const q=F.q=BP.cotizarFlota(fEntrada()); if(!q) return;
-  const opts=v=>'<option value="">Plan de la flota</option>'+Object.entries(FL.planNombre).map(([k,n])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');
-  $('fPrecios').innerHTML=q.items.map((it,i)=>{ const r=F.rows[i]; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[r.tipo],r.marca,r.modelo,r.anio].filter(Boolean).join(' · '))+'</td><td>'+(it.forzado?'Solo RC <small class="hint">(más de 15 años)</small>':'<select class="inp" data-pi="'+i+'" aria-label="Plan de '+esc(fmtPat(it.patente))+'">'+opts(r.plan)+'</select>')+'</td><td class="r num">'+esc(clp(it.mensual))+'</td></tr>'; }).join('');
-  $('fPrecios').querySelectorAll('[data-pi]').forEach(s=>s.addEventListener('change',()=>{ F.rows[Number(s.dataset.pi)].plan=s.value; fCalcular(); }));
-  $('fTot').innerHTML='<div class="tot"><span>Subtotal</span><span class="num">'+clp(BP.r10(q.bruto/12))+' al mes</span></div>'+(q.descuentoPct?'<div class="tot"><span>Descuento por '+q.items.length+' vehículos ('+q.descuentoPct+'%)</span><span class="num">− '+clp(BP.r10(q.descuento/12))+'</span></div>':'')+'<div class="tot big"><span>Precio indicativo</span><span class="num">'+clp(q.mensual)+' al mes</span></div><p class="hint" style="margin:0 6px 8px">Rango esperado: entre '+clp(q.rango[0])+' y '+clp(q.rango[1])+' al mes. Anual: '+clp(q.anual)+'.</p>';
-}
-['fSin','fRc','fDed','fGps','fRecinto'].forEach(id=>$(id).addEventListener('change',fCalcular));
-document.querySelectorAll('input[name=fPlan]').forEach(r=>r.addEventListener('change',fCalcular));
-$('f3Back').addEventListener('click',()=>irA('f',5,2,'fSteps'));
-$('f3Go').addEventListener('click',()=>irA('f',5,4,'fSteps'));
-$('f4Back').addEventListener('click',()=>irA('f',5,3,'fSteps'));
-$('f4Go').addEventListener('click',async ()=>{
-  msg('f4Msg','');
-  const nom=$('fNom').value.trim(), mail=$('fMail').value.trim(), cel=$('fCel').value.trim();
-  if(!nom){ msg('f4Msg','Escribe tu nombre.','err'); $('fNom').focus(); return; }
-  if(!mailOk(mail)){ msg('f4Msg','Revisa tu correo.','err'); $('fMail').focus(); return; }
-  if(!celOk(cel)){ msg('f4Msg','Revisa tu celular: son 9 dígitos.','err'); $('fCel').focus(); return; }
-  if(!$('fCons').checked){ $('fConsWrap').setAttribute('aria-invalid','true'); msg('f4Msg','Marca la autorización para que podamos preparar la propuesta.','err'); return; }
-  $('fConsWrap').removeAttribute('aria-invalid');
-  const b=$('f4Go'); b.disabled=true;
+function fOpciones(){ return {plan:radio('fPlan'), rc:Number($('fRc').value), deducible:Number($('fDed').value), gps:$('fGps').checked, recinto:$('fRecinto').checked}; }
+const fVehiculos = () => F.rows.map(r=>({patente:r.patente,tipo:r.tipo,anio:Number(r.anio),marca:r.marca,modelo:r.modelo,uso:r.uso,conductor:r.conductor,plan:r.plan,fuente:r.fuente||'manual'}));
+$('f2Go').addEventListener('click',async ()=>{
+  const e=fValidar(); fRender(); if(e){ msg('f2Msg',e,'err'); return; } msg('f2Msg','');
+  const b=$('f2Go'); b.disabled=true; b.textContent='Revisando el historial…';
   try{
-    const e=fEntrada();
-    const r=await api('/api/flotas/solicitudes',{method:'POST',body:{...e, empresa:{rut:$('fRut').value,razon:$('fRazon').value.trim(),rubro:$('fRubro').value,region:$('fRegion').value}, contacto:{nombre:nom,cargo:$('fCargo').value.trim(),email:mail,celular:'+56'+cel.replace(/\D/g,'').replace(/^56/,''),horario:$('fHora').value}, consentimiento:true, ofertas:$('fOfertas').checked}});
+    const res=await api('/api/flotas/cotizaciones',{method:'POST',body:{...fOpciones(), vehiculos:fVehiculos(),
+      empresa:{rut:$('fRut').value,razon:$('fRazon').value.trim(),rubro:$('fRubro').value,region:$('fRegion').value},
+      contacto:{nombre:$('fNom').value.trim(),rut:$('fRutC').value,cargo:$('fCargo').value.trim(),email:$('fMail').value.trim(),celular:'+56'+$('fCel').value.replace(/\D/g,'').replace(/^56/,'')},
+      consentimiento:true, ofertas:$('fOfertas').checked}});
+    F.id=res.id; F.token=res.token; F.siniestros=res.siniestros; F.fuente=res.historialFuente; F.enviado=false;
+    fCalcular(); ir('flotas',3);
+  }catch(err){ msg('f2Msg',err.message||'No pudimos calcular el precio. Intenta de nuevo.','err'); }
+  finally{ b.disabled=false; b.textContent='Ver precio'; }
+});
+let F_SYNC=null;
+function fSync(){ if(!F.id) return; clearTimeout(F_SYNC); F_SYNC=setTimeout(()=>{ api('/api/flotas/cotizaciones/'+encodeURIComponent(F.id),{method:'PUT',headers:{'X-Token':F.token},body:{...fOpciones(), planes:F.rows.map(r=>r.plan||'')}}).catch(console.error); },600); }
+function fCalcular(){
+  const q=F.q=BP.cotizarFlota({...fOpciones(), siniestros:F.siniestros, region:$('fRegion').value, vehiculos:fVehiculos()}); if(!q) return;
+  const n=F.siniestros;
+  $('fHist').innerHTML='<span aria-hidden="true">'+(n?'⚠':'✓')+'</span><span><b>'+(n===0?'Sin siniestros':n+(n===1?' siniestro':' siniestros'))+' en los últimos 12 meses</b> según el historial de '+esc($('fRazon').value.trim().replace(/\.$/,''))+(F.fuente==='simulado'?' (simulado)':'')+'. '+(n?'Esto sube el precio.':'Por eso no tiene recargo.')+'</span>';
+  const opts=v=>'<option value="">Plan de la flota</option>'+Object.entries(FL.planNombre).map(([k,nm])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(nm)+'</option>').join('');
+  $('fPrecios').innerHTML=q.items.map((it,i)=>{ const r=F.rows[i]; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[r.tipo],r.marca,r.modelo,r.anio].filter(Boolean).join(' · '))+'</td><td>'+(it.forzado?'Solo RC <small class="hint">(más de 15 años)</small>':'<select class="inp" data-pi="'+i+'" aria-label="Plan de '+esc(fmtPat(it.patente))+'">'+opts(r.plan)+'</select>')+'</td><td class="r num">'+esc(clp(it.mensual))+'</td></tr>'; }).join('');
+  $('fPrecios').querySelectorAll('[data-pi]').forEach(s=>s.addEventListener('change',()=>{ F.rows[Number(s.dataset.pi)].plan=s.value; fCalcular(); fSync(); }));
+  $('fTot').innerHTML='<div class="tot"><span>Subtotal ('+q.items.length+' vehículos)</span><span class="num">'+clp(BP.r10(q.bruto/12))+' al mes</span></div>'+(q.descuentoPct?'<div class="tot"><span>Descuento por volumen ('+q.descuentoPct+'%)</span><span class="num">− '+clp(BP.r10(q.descuento/12))+'</span></div>':'')+'<div class="tot big"><span>Precio indicativo</span><span class="num">'+clp(q.mensual)+' al mes</span></div><p class="hint" style="margin:0 6px 8px">Rango esperado: entre '+clp(q.rango[0])+' y '+clp(q.rango[1])+' al mes. Anual: '+clp(q.anual)+'.</p>';
+}
+['fRc','fDed','fGps','fRecinto'].forEach(id=>$(id).addEventListener('change',()=>{ fCalcular(); fSync(); }));
+document.querySelectorAll('input[name=fPlan]').forEach(r=>r.addEventListener('change',()=>{ fCalcular(); fSync(); }));
+$('f3Go').addEventListener('click',async ()=>{
+  msg('f3Msg',''); const b=$('f3Go'); b.disabled=true;
+  try{
+    clearTimeout(F_SYNC);
+    const r=await api('/api/flotas/cotizaciones/'+encodeURIComponent(F.id),{method:'PUT',headers:{'X-Token':F.token},body:{...fOpciones(), planes:F.rows.map(x=>x.plan||''), accion:'solicitar', horario:$('fHora').value}});
+    F.enviado=true;
     $('fFolio').textContent='Folio '+r.folio;
     $('fDoneTxt').innerHTML='Tu precio indicativo es <b class="num">'+esc(clp(r.total))+' al mes</b> por '+r.items.length+' vehículos'+(r.descuentoPct?', con '+r.descuentoPct+'% de descuento por volumen':'')+'. Un ejecutivo te llama '+esc($('fHora').value.toLowerCase())+' (en menos de 2 horas hábiles) con la propuesta formal y para coordinar las inspecciones.';
-    irA('f',5,5,'fSteps'); pasos('fSteps',5);
-  }catch(err){ msg('f4Msg',err.message||'No pudimos enviar la solicitud. Intenta de nuevo.','err'); }
+    ir('flotas',4); pasos('fSteps',4);
+  }catch(err){ msg('f3Msg',err.message||'No pudimos enviar la solicitud. Intenta de nuevo.','err'); }
   finally{ b.disabled=false; }
 });
-$('fOtra').addEventListener('click',()=>{ F.rows=[]; ['fRut','fRazon','fNom','fCargo','fMail','fCel'].forEach(id=>$(id).value=''); $('fRubro').value=''; $('fRegion').value=''; $('fCons').checked=false; irA('f',5,1,'fSteps'); });
+$('fOtra').addEventListener('click',()=>{ Object.assign(F,{rows:[],q:null,ok1:false,id:null,token:null,enviado:false}); ['fRut','fRazon','fNom','fRutC','fCargo','fMail','fCel'].forEach(id=>$(id).value=''); $('fRubro').value=''; $('fRegion').value=''; $('fCons').checked=false; msg('fFileMsg',''); ir('flotas',1); });
 pasos('aSteps',1); pasos('fSteps',1);
 
 /* ====================== CRM: AUTO Y FLOTAS ====================== */
-const EST_LEAD = {cotizado:'Vio el precio', guardo:'Guardó cotización', quiere_contratar:'Quiere contratar', solicitud:'Solicitud recibida', evaluacion:'En evaluación', propuesta:'Propuesta enviada', inspeccion:'Inspección pendiente', emitido:'Emitida', perdido:'Perdido'};
-const EST_POR = {auto:['cotizado','guardo','quiere_contratar','inspeccion','emitido','perdido'], flota:['solicitud','evaluacion','propuesta','inspeccion','emitido','perdido']};
+const EST_LEAD = {cotizado:'Cotizó (vio el precio)', guardo:'Pidió que se la enviaran', quiere_contratar:'Quiere contratar', solicitud:'Solicitud recibida', evaluacion:'En evaluación', propuesta:'Propuesta enviada', inspeccion:'Inspección pendiente', emitido:'Emitida', perdido:'Perdido'};
+const EST_POR = {auto:['cotizado','guardo','quiere_contratar','inspeccion','emitido','perdido'], flota:['cotizado','solicitud','evaluacion','propuesta','inspeccion','emitido','perdido']};
 const BADGE_LEAD = {cotizado:'b-cotizado', guardo:'b-datos', quiere_contratar:'b-seguimiento', solicitud:'b-seguimiento', evaluacion:'b-datos', propuesta:'b-datos', inspeccion:'b-datos', emitido:'b-pagado', perdido:'b-perdido'};
 let CUR_LEAD=null;
 const leadNombre = v => v.producto==='flota' ? ((v.empresa||{}).razon||'Empresa') : ((v.contacto||{}).nombre || 'Sin datos aún');
 const leadDetalle = v => v.producto==='flota' ? (v.vehiculos||[]).length+' vehículos · '+(v.planNombre||'') : [fmtPat(v.patente||'')||'Nuevo', (v.vehiculo||{}).marca, (v.vehiculo||{}).modelo, v.planNombre].filter(Boolean).join(' · ');
 function rLeads(){
   const L=S.leads.filter(inPeriod), au=L.filter(v=>v.producto==='auto'), fl=L.filter(v=>v.producto==='flota');
-  const cont=au.filter(v=>v.contacto), quiere=au.filter(v=>v.estado==='quiere_contratar'||v.estado==='inspeccion'||v.estado==='emitido');
-  const primaFl=fl.reduce((a,v)=>a+(v.total||0),0);
-  $('lKpis').innerHTML=[['Vieron precio de auto',au.length,''],['Dejaron contacto',cont.length+(au.length?' · '+Math.round(cont.length/au.length*100)+'%':''),''],['Quieren contratar',quiere.length,'hl'],['Solicitudes de flota',fl.length,''],['Flotas: prima indicativa al mes',clp(primaFl),'']].map(([l,v,c])=>'<div class="box kpi '+c+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div></div>').join('');
+  const quiere=au.filter(v=>['quiere_contratar','inspeccion','emitido'].includes(v.estado)), envio=au.filter(v=>v.estado==='guardo'), sol=fl.filter(v=>v.estado!=='cotizado');
+  const primaFl=sol.reduce((a,v)=>a+(v.total||0),0);
+  $('lKpis').innerHTML=[['Cotizaciones de auto',au.length,''],['Pidieron que se la enviaran',envio.length,''],['Quieren contratar auto',quiere.length,'hl'],['Flotas cotizadas',fl.length,''],['Flotas que pidieron propuesta',sol.length,''],['Prima indicativa de esas flotas al mes',clp(primaFl),'']].map(([l,v,c])=>'<div class="box kpi '+c+'"><div class="l">'+esc(l)+'</div><div class="v">'+esc(v)+'</div></div>').join('');
   const le=$('le'); if(le.options.length<=1) le.insertAdjacentHTML('beforeend',Object.entries(EST_LEAD).map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join(''));
   const q=$('lq').value.trim().toLowerCase(), p=$('lp').value, e=le.value;
   const rows=S.leads.filter(v=>(!p||v.producto===p)&&(!e||v.estado===e)&&(!q||[v.folio,v.patente,leadNombre(v),(v.contacto||{}).nombre,(v.empresa||{}).rut,(v.vehiculos||[]).map(x=>x.patente).join(' ')].join(' ').toLowerCase().includes(q)));
@@ -1986,14 +2158,14 @@ function openLead(id){
   const c=v.contacto||{}, reg=k=>(REGIONES.find(r=>r[0]===k)||[k,k])[1];
   $('dlLT').textContent=(v.folio||'')+' · '+(v.producto==='flota'?'Miniflota':'Seguro de auto');
   $('dlLSub').textContent=leadNombre(v)+' · '+fdate(v.creadoEn)+(v.ejemplo?' · dato de ejemplo':'');
-  let kv=[['Contacto',[c.nombre,c.cargo].filter(Boolean).join(', ')||'Sin datos aún'],['Correo',c.email||'—'],['Celular',c.celular||'—']];
+  let kv=[['Contacto',[c.nombre,c.cargo].filter(Boolean).join(', ')||'Sin datos aún'],['RUT contacto',c.rut||'—'],['Correo',c.email||'—'],['Celular',c.celular||'—']];
   if(v.producto==='flota'){
     const em=v.empresa||{};
-    kv=kv.concat([['Empresa',em.razon+' · '+em.rut],['Rubro',FL.rubros[em.rubro]||em.rubro],['Región',reg(em.region)],['Prefiere que llamen',c.horario||'—'],['Plan',v.planNombre+' · RC UF '+(v.rc||1000).toLocaleString('es-CL')+' · deducible '+(v.deducible?'UF '+v.deducible:'no')],['Historial',(v.siniestros||0)+' siniestros en 12 meses'+(v.gps?' · GPS':'')+(v.recinto?' · recinto cerrado':'')],['Precio indicativo',clp(v.total)+' al mes'+(v.descuentoPct?' (con '+v.descuentoPct+'% por volumen)':'')+' · rango '+clp((v.rango||[])[0])+' a '+clp((v.rango||[])[1])]]);
+    kv=kv.concat([['Empresa',em.razon+' · '+em.rut],['Rubro',FL.rubros[em.rubro]||em.rubro],['Región',reg(em.region)],['Prefiere que llamen',c.horario||'—'],['Plan',v.planNombre+' · RC UF '+(v.rc||1000).toLocaleString('es-CL')+' · deducible '+(v.deducible?'UF '+v.deducible:'no')],['Historial',(v.siniestros||0)+' siniestros en 12 meses ('+(v.historialFuente||'—')+')'+(v.gps?' · GPS':'')+(v.recinto?' · recinto cerrado':'')],['Precio indicativo',clp(v.total)+' al mes'+(v.descuentoPct?' (con '+v.descuentoPct+'% por volumen)':'')+' · rango '+clp((v.rango||[])[0])+' a '+clp((v.rango||[])[1])]]);
     $('dlLVeh').innerHTML='<div class="scroll" style="margin-bottom:16px"><table class="t static"><thead><tr><th>Patente</th><th>Vehículo</th><th>Uso</th><th>Plan</th><th class="r">Al mes</th></tr></thead><tbody>'+(v.items||[]).map((it,i)=>{ const x=(v.vehiculos||[])[i]||{}; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[x.tipo],x.marca,x.modelo,x.anio].filter(Boolean).join(' · '))+'</td><td>'+esc(({pasajeros:'Pasajeros',carga:'Carga',reparto:'Reparto'}[x.uso]||x.uso)+' · conductor '+x.conductor)+'</td><td>'+esc(it.planNombre)+'</td><td class="r num">'+esc(clp(it.mensual))+'</td></tr>'; }).join('')+'</tbody></table></div>';
   } else {
     const ve=v.vehiculo||{}, pf=v.perfil||{};
-    kv=kv.concat([['Vehículo',[fmtPat(v.patente||'')||'Nuevo sin patente',TIPOS_AUTO[ve.tipo],ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')],['Origen datos',ve.fuente==='padron'?'Padrón':'Ingreso manual'],['Perfil',pf.edad+' años · '+reg(pf.region)+' · '+(pf.siniestros==='0'?'sin siniestros':pf.siniestros+' siniestro(s)')+' · uso '+(pf.uso==='mixto'?'particular y trabajo':'particular')],['Plan elegido',(v.planNombre||'—')+' · '+clp(v.total)+' al mes'+(v.deducible?' · deducible UF '+v.deducible:'')],['Otros planes',(v.planes||[]).filter(p=>p.disponible).map(p=>p.nombre+' '+clp(p.mensual)).join(' · ')||'—'],['Ofertas',v.ofertas?'Acepta recibir ofertas':'No']]);
+    kv=kv.concat([['Vehículo',[fmtPat(v.patente||'')||'Nuevo sin patente',TIPOS_AUTO[ve.tipo],ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')],['Origen datos',ve.fuente==='padron'?'Padrón':'Ingreso manual'],['Perfil',pf.edad+' años · '+reg(pf.region)+' · uso '+(pf.uso==='mixto'?'particular y trabajo':'particular')],['Historial',(pf.siniestros==='0'?'Sin siniestros':pf.siniestros==='1'?'1 siniestro':'2 o más siniestros')+' en 3 años ('+(v.historialFuente||'—')+')'],['Plan elegido',(v.planNombre||'—')+' · '+clp(v.total)+' al mes'+(v.deducible?' · deducible UF '+v.deducible:'')],['Otros planes',(v.planes||[]).filter(p=>p.disponible).map(p=>p.nombre+' '+clp(p.mensual)).join(' · ')||'—'],['Ofertas',v.ofertas?'Acepta recibir ofertas':'No']]);
     $('dlLVeh').innerHTML='';
   }
   $('dlLKv').innerHTML=kv.map(([k,x])=>'<dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd>').join('');
@@ -2027,6 +2199,8 @@ document.querySelectorAll('dialog').forEach(d=>{ d.addEventListener('click',e=>{
 fillTipoSelect(); refreshPrice(); setStep(1,true); route();
 document.querySelectorAll('[data-ir]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); const t=$(a.dataset.ir); if(t){ t.scrollIntoView({behavior:'smooth',block:'start'}); if(t.tagName==='DIV') t.closest('.ticket')?.focus?.(); } }));
 cargarCatalogo();
+
+document.addEventListener('click',e=>{const b=e.target.closest('.verprueba');if(!b)return;const t=document.querySelector(b.dataset.ver);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}});
 }
 </script>
 </body>
