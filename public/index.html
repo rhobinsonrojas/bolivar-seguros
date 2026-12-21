@@ -34,6 +34,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .side-help,.probar{scroll-margin-top:90px}
+.hero .lead{margin:12px 0 0;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:#e3f1fa;max-width:54ch}
+.hero.sm{padding:32px 0 30px!important}
+.rel{margin:56px 0 0}.rel .sech{font-size:23px}
+.cluster.c2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:760px){.cluster.c2{grid-template-columns:minmax(0,1fr)}}
+.vista .faq{max-width:760px;margin:56px 0 0}
+#soapProbar h3{font-size:16px;margin:0}
+
 a.btn{text-decoration:none}
 .asist{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#e6f6fb;border:1px solid #78bed9;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .planes6{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -197,7 +204,7 @@ a.logo{text-decoration:none}
 <!-- ===================== SEGURO DE AUTO ===================== -->
 <main id="v-auto" class="vista" hidden>
   <nav class="crumbs" aria-label="Ruta"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>Seguro de auto</span><button type="button" class="linkbtn verprueba" data-ver="#v-auto .side-help">Datos de prueba ↓</button></nav>
-  <section class="hero sm"><div><h1>Seguro de auto</h1><p class="bienv">Con tu RUT revisamos tu historial de siniestros y te mostramos el precio real de 6 planes.</p></div></section>
+  <section class="hero sm"><div><h1>Seguro de auto</h1><p class="lead">6 planes con el precio real según tu historial. Eliges el deducible y contratas en línea.</p></div></section>
   <div class="cgrid">
     <div>
 <div class="asist" data-asist hidden><span></span><a class="linkbtn" href="#crm">Volver al CRM</a></div>
@@ -300,13 +307,29 @@ a.logo{text-decoration:none}
       </div>
     </aside>
   </div>
+  <section class="faq" id="faqAuto" aria-labelledby="faqAT">
+    <h2 id="faqAT">Preguntas frecuentes</h2>
+    <details><summary>¿Por qué me piden el RUT antes de ver el precio?</summary><p>Con tu RUT revisamos tu historial de siniestros de los últimos 3 años. Así el precio que ves es el real y no cambia después. Si no has tenido siniestros, no tienes recargo.</p></details>
+    <details><summary>¿Qué plan me conviene?</summary><p>Si tu auto es nuevo o vale más de unos $8 millones, un plan con daños propios (L Estándar, L o XL) te protege también en un choque. Si es más antiguo, el Plan M cubre robo y pérdida total por menos. El Plan S es solo para daños a terceros.</p></details>
+    <details><summary>¿Qué es el deducible?</summary><p>Es lo que pagas tú en cada choque antes de que pague el seguro. Con un deducible más alto la cuota baja. Solo aplica a los planes con daños propios.</p></details>
+    <details><summary>¿Hay que inspeccionar el auto?</summary><p>Sí, los autos usados se inspeccionan antes de que parta la cobertura. Te contactamos para agendarla. Los autos nuevos, con factura, no la necesitan.</p></details>
+    <details><summary>¿Puedo cambiar de plan después?</summary><p>Sí, al renovar puedes subir o bajar de plan. Si necesitas cambiarlo antes, escríbenos y lo revisamos.</p></details>
+    <details><summary>¿Incluye el SOAP?</summary><p>No. El SOAP es obligatorio y se contrata aparte. Lo puedes sacar aquí mismo en minutos.</p></details>
+  </section>
+  <section class="rel" aria-labelledby="relAuto">
+    <h2 class="sech" id="relAuto">También te puede servir</h2>
+    <div class="cluster c2">
+      <a class="prod" href="#soap"><span class="tag">Obligatorio</span><h3>SOAP</h3><p>Sin SOAP no puedes circular ni sacar el permiso. Escribe tu patente y págalo en minutos.</p><span class="go">Cotizar SOAP →</span></a>
+      <a class="prod" href="#flotas"><span class="tag">Empresas</span><h3>Miniflotas</h3><p>De 3 a 25 vehículos de tu empresa en una póliza, con hasta 12% de descuento por volumen.</p><span class="go">Cotizar mi flota →</span></a>
+    </div>
+  </section>
   <p class="mini-pie">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas. El historial de siniestros es simulado.</p>
 </main>
 
 <!-- ===================== MINIFLOTAS ===================== -->
 <main id="v-flota" class="vista" hidden>
   <nav class="crumbs" aria-label="Ruta"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>Miniflotas</span><button type="button" class="linkbtn verprueba" data-ver="#v-flota .side-help">Datos de prueba ↓</button></nav>
-  <section class="hero sm"><div><h1>Seguro para miniflotas</h1><p class="bienv">De 3 a 25 vehículos de tu empresa. Sube tu planilla Excel, ve el precio indicativo según tu historial y un ejecutivo te llama para cerrar la propuesta.</p></div></section>
+  <section class="hero sm"><div><h1>Seguro para miniflotas</h1><p class="lead">De 3 a 25 vehículos en una póliza. Sube tu planilla Excel y ve el precio de toda la flota.</p></div></section>
   <div class="cgrid">
     <div>
 <div class="asist" data-asist hidden><span></span><a class="linkbtn" href="#crm">Volver al CRM</a></div>
@@ -397,6 +420,22 @@ a.logo{text-decoration:none}
       </div>
     </aside>
   </div>
+  <section class="faq" id="faqFlota" aria-labelledby="faqFT">
+    <h2 id="faqFT">Preguntas frecuentes</h2>
+    <details><summary>¿Desde cuántos vehículos es una miniflota?</summary><p>Desde 3 y hasta 25 vehículos livianos o comerciales de hasta 3.500 kg. Si tienes más, o camiones pesados, un ejecutivo te prepara una propuesta a medida.</p></details>
+    <details><summary>¿Cómo cargo mis vehículos?</summary><p>Descarga la plantilla Excel, escribe un vehículo por fila (patente, tipo, año, marca, modelo, uso y conductor) y súbela. Cotizamos todos los de la planilla. También puedes agregarlos uno a uno o pegar una lista de patentes.</p></details>
+    <details><summary>¿Por qué el precio es indicativo?</summary><p>Porque falta la inspección de los vehículos y revisar la siniestralidad formal de la empresa. El precio final puede moverse cerca de un 15% hacia arriba o hacia abajo.</p></details>
+    <details><summary>¿Puedo tener planes distintos dentro de la flota?</summary><p>Sí. Eliges un plan para toda la flota y en la tabla cambias el de cada vehículo. Los vehículos de más de 15 años van solo con el Plan S.</p></details>
+    <details><summary>¿Cómo funciona el descuento por volumen?</summary><p>Es automático: 5% desde 3 vehículos, 10% desde 6 y 12% desde 11. Si tienen GPS o duermen en un recinto cerrado, el precio baja un poco más.</p></details>
+    <details><summary>¿Qué rubros no se cotizan en línea?</summary><p>Taxis y apps de transporte, rent a car, transporte público de pasajeros y transporte de sustancias peligrosas. Para esos casos llámanos.</p></details>
+  </section>
+  <section class="rel" aria-labelledby="relFlota">
+    <h2 class="sech" id="relFlota">También te puede servir</h2>
+    <div class="cluster c2">
+      <a class="prod" href="#auto"><span class="tag">Particulares</span><h3>Seguro de auto</h3><p>6 planes, desde solo daños a terceros hasta la cobertura más completa, con el precio según tu historial.</p><span class="go">Cotizar mi auto →</span></a>
+      <a class="prod" href="#soap"><span class="tag">Obligatorio</span><h3>SOAP</h3><p>Sin SOAP no puedes circular ni sacar el permiso. Escribe tu patente y págalo en minutos.</p><span class="go">Cotizar SOAP →</span></a>
+    </div>
+  </section>
   <p class="mini-pie">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas. El historial de siniestros es simulado.</p>
 </main>
 
@@ -442,21 +481,17 @@ h1,h2{text-wrap:balance}
 </style>
 <main id="v-cot">
   <header class="top">
-    <nav class="crumbs" aria-label="Ruta" style="margin-right:auto;padding:0"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>SOAP</span><button type="button" class="linkbtn verprueba" data-ver="#v-cot footer .probar">Datos de prueba ↓</button></nav>
+    <nav class="crumbs" aria-label="Ruta" style="margin-right:auto;padding:0"><a href="#inicio">← Inicio</a><span aria-hidden="true">/</span><span>SOAP</span><button type="button" class="linkbtn verprueba" data-ver="#soapProbar">Datos de prueba ↓</button></nav>
     <nav aria-label="Secciones del SOAP"><a href="#coberturas" data-ir="coberturas">Coberturas</a><a href="#faq" data-ir="faq">Preguntas frecuentes</a></nav>
     <span class="canal" id="canalTag" hidden></span>
   </header>
 
-  <section class="hero">
+  <section class="hero sm">
     <div>
       <h1 id="heroTitle">Tu SOAP en minutos</h1>
+      <p class="lead">Escribe tu patente, ve el precio al tiro y recibe la póliza en tu correo.</p>
       <p class="bienv" id="heroSub" hidden></p>
     </div>
-    <ul class="trust">
-      <li>Precio sin registrarte</li>
-      <li>Coberturas de la Ley Jacinta</li>
-      <li>Póliza al instante</li>
-    </ul>
   </section>
 
   <style>
@@ -655,6 +690,26 @@ h1,h2{text-wrap:balance}
         <hr>
         <ul id="tkLines"><li><span>Precio</span><span id="tkBase">—</span></li><li class="disc" id="tkDiscRow" hidden><span id="tkDiscLbl">Descuento convenio</span><span id="tkDisc"></span></li><li><span><b>Total</b></span><span id="tkTotal">—</span></li></ul>
       </div>
+      <div class="probar" id="soapProbar">
+      <h3>Datos para probar</h3>
+      <p class="hint">1. Una patente:</p>
+      <div class="chips">
+        <button class="chip" type="button" data-p="KXTR52">Station wagon <span class="num">KXTR52</span></button>
+        <button class="chip" type="button" data-p="LBHT31">Auto <span class="num">LBHT31</span></button>
+        <button class="chip" type="button" data-p="JKT45">Moto <span class="num">JKT45</span></button>
+        <button class="chip" type="button" data-p="FJPL73">Taxi <span class="num">FJPL73</span></button>
+        <button class="chip" type="button" data-p="RSTV11">Con SOAP vigente <span class="num">RSTV11</span></button>
+      </div>
+      <p class="hint">Cualquier otra patente pasa al ingreso manual.</p>
+      <p class="hint">2. Una persona (en el paso 2):</p>
+      <div class="chips">
+        <button class="chip" type="button" data-rut="12.345.678-5" data-mail="camila.fuentes@example.com" data-cel="9123 4567">Camila Fuentes <span class="num">12.345.678-5</span></button>
+        <button class="chip" type="button" data-rut="11.111.111-1" data-mail="juanpablo.soto@example.com" data-cel="9876 5432">Juan Pablo Soto <span class="num">11.111.111-1</span></button>
+        <button class="chip" type="button" data-rut="16.543.210-K" data-mail="valentina.munoz@example.com" data-cel="9555 0101">Valentina Muñoz <span class="num">16.543.210-K</span></button>
+        <button class="chip" type="button" data-rut="15.999.888-6" data-mail="diego.paredes@example.com" data-cel="9444 2020">Diego Paredes <span class="num">15.999.888-6</span></button>
+      </div>
+      <p class="hint">Un RUT inventado no pasa: revisamos el dígito verificador. Para pagar se abre una pasarela de prueba con una tarjeta ficticia.</p>
+    </div>
       <section class="cob" id="coberturas" aria-labelledby="cobT">
         <h2 id="cobT">Qué cubre tu SOAP</h2>
         <p class="hint">Por persona, con la Ley Jacinta.</p>
@@ -675,28 +730,16 @@ h1,h2{text-wrap:balance}
     <details><summary>¿Hasta cuándo dura?</summary><p>El SOAP de los vehículos particulares vence el 31 de marzo de cada año. El que contratas hoy queda vigente hasta el 31 de marzo de 2027.</p></details>
     <details><summary>Si la cobertura es igual, ¿por qué cambia el precio?</summary><p>La póliza es una sola para todas las compañías: la elabora la CMF y está depositada con el código POL320260028. Lo que cambia entre aseguradoras es el precio y la atención.</p></details>
   </section>
+  <section class="rel" aria-labelledby="relSoap">
+    <h2 class="sech" id="relSoap">También te puede servir</h2>
+    <div class="cluster c2">
+      <a class="prod" href="#auto"><span class="tag">Particulares</span><h3>Seguro de auto</h3><p>6 planes, desde solo daños a terceros hasta la cobertura más completa, con el precio según tu historial.</p><span class="go">Cotizar mi auto →</span></a>
+      <a class="prod" href="#flotas"><span class="tag">Empresas</span><h3>Miniflotas</h3><p>De 3 a 25 vehículos de tu empresa en una póliza, con hasta 12% de descuento por volumen.</p><span class="go">Cotizar mi flota →</span></a>
+    </div>
+  </section>
   <footer class="pie">
     <div class="logo"><i aria-hidden="true"></i>Bolívar <span>Seguros</span></div>
     <nav aria-label="Pie"><a href="#coberturas" data-ir="coberturas">Coberturas</a><a href="#faq" data-ir="faq">Preguntas frecuentes</a><a href="#crm" id="navCrm">Acceso equipo</a></nav>
-    <div class="probar">
-      <p><b>¿Quieres verlo funcionar?</b> Usa una de estas patentes:</p>
-      <div class="chips">
-        <button class="chip" type="button" data-p="KXTR52">Station wagon <span class="num">KXTR52</span></button>
-        <button class="chip" type="button" data-p="LBHT31">Auto <span class="num">LBHT31</span></button>
-        <button class="chip" type="button" data-p="JKT45">Moto <span class="num">JKT45</span></button>
-        <button class="chip" type="button" data-p="FJPL73">Taxi <span class="num">FJPL73</span></button>
-        <button class="chip" type="button" data-p="RSTV11">Con SOAP vigente <span class="num">RSTV11</span></button>
-      </div>
-      <p class="hint">Cualquier otra patente pasa al ingreso manual.</p>
-      <p><b>Para tus datos,</b> usa una de estas personas (en el paso 2):</p>
-      <div class="chips">
-        <button class="chip" type="button" data-rut="12.345.678-5" data-mail="camila.fuentes@example.com" data-cel="9123 4567">Camila Fuentes <span class="num">12.345.678-5</span></button>
-        <button class="chip" type="button" data-rut="11.111.111-1" data-mail="juanpablo.soto@example.com" data-cel="9876 5432">Juan Pablo Soto <span class="num">11.111.111-1</span></button>
-        <button class="chip" type="button" data-rut="16.543.210-K" data-mail="valentina.munoz@example.com" data-cel="9555 0101">Valentina Muñoz <span class="num">16.543.210-K</span></button>
-        <button class="chip" type="button" data-rut="15.999.888-6" data-mail="diego.paredes@example.com" data-cel="9444 2020">Diego Paredes <span class="num">15.999.888-6</span></button>
-      </div>
-      <p class="hint">Un RUT inventado no pasa: revisamos el dígito verificador. Para pagar se abre una pasarela de prueba con una tarjeta ficticia.</p>
-    </div>
     <p class="hint">Sitio de demostración. Bolívar Seguros es una marca ficticia: no vende seguros ni emite pólizas válidas.</p>
   </footer>
 </main>
