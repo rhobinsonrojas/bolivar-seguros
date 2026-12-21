@@ -61,17 +61,17 @@
     premium: ['AUDI', 'BMW', 'MERCEDES-BENZ', 'MERCEDES', 'VOLVO', 'LEXUS', 'PORSCHE', 'LAND ROVER', 'JAGUAR', 'MINI'],
     /* Seis planes por nivel de cobertura (S, M, L, XL), al estilo del mercado chileno. */
     planes: [
-      { id: 's', nombre: 'Plan S', corto: 'Solo daños a terceros', fijo: 110000, pct: 0.003, conDeducible: false, rc: 500,
+      { id: 's', puntos: ['Daños a terceros hasta UF 500', 'Defensa penal', 'Grúa y asistencia 24/7'], nombre: 'Plan S', corto: 'Solo daños a terceros', fijo: 110000, pct: 0.003, conDeducible: false, rc: 500,
         cubre: 'Daños a terceros hasta UF 500, defensa penal, grúa y asistencia 24/7' },
-      { id: 'm_est', nombre: 'Plan M Estándar', corto: 'Robo y pérdida total', fijo: 80000, pct: 0.011, conDeducible: false, rc: 500, maxAntiguedad: 20,
+      { id: 'm_est', puntos: ['Robo, hurto y pérdida total', 'Terceros hasta UF 500', 'Grúa y asistencia 24/7'], nombre: 'Plan M Estándar', corto: 'Robo y pérdida total', fijo: 80000, pct: 0.011, conDeducible: false, rc: 500, maxAntiguedad: 20,
         cubre: 'Robo, hurto y pérdida total, daños a terceros hasta UF 500 y grúa' },
-      { id: 'm', nombre: 'Plan M', corto: 'Robo y pérdida total +', fijo: 90000, pct: 0.014, conDeducible: false, rc: 1000, maxAntiguedad: 20,
+      { id: 'm', puntos: ['Robo y pérdida total', 'Terceros hasta UF 1.000', 'Daños en el extranjero', 'Asiento pasajero UF 400'], nombre: 'Plan M', corto: 'Robo y pérdida total +', fijo: 90000, pct: 0.014, conDeducible: false, rc: 1000, maxAntiguedad: 20,
         cubre: 'Robo y pérdida total, terceros hasta UF 1.000, daños en el extranjero y asiento pasajero UF 400' },
-      { id: 'l_est', nombre: 'Plan L Estándar', corto: 'Daños propios', fijo: 70000, pct: 0.026, conDeducible: true, rc: 500, maxAntiguedad: 20,
+      { id: 'l_est', puntos: ['Choques, robo y pérdida total', 'Terceros hasta UF 500', 'Taller multimarca', 'Auto de reemplazo 15 días'], nombre: 'Plan L Estándar', corto: 'Daños propios', fijo: 70000, pct: 0.026, conDeducible: true, rc: 500, maxAntiguedad: 20,
         cubre: 'Choques, robo y pérdida total, terceros hasta UF 500, taller multimarca y auto de reemplazo 15 días' },
-      { id: 'l', nombre: 'Plan L', corto: 'Daños propios +', fijo: 80000, pct: 0.032, conDeducible: true, rc: 1500, maxAntiguedad: 20,
+      { id: 'l', puntos: ['Choques, robo y pérdida total', 'Terceros hasta UF 1.500', 'Daños en el extranjero', 'Auto de reemplazo 30 días'], nombre: 'Plan L', corto: 'Daños propios +', fijo: 80000, pct: 0.032, conDeducible: true, rc: 1500, maxAntiguedad: 20,
         cubre: 'Choques, robo y pérdida total, terceros hasta UF 1.500, extranjero y auto de reemplazo 30 días' },
-      { id: 'xl', nombre: 'Plan XL', corto: 'La más completa', fijo: 100000, pct: 0.040, conDeducible: true, rc: 3000, maxAntiguedad: 20,
+      { id: 'xl', puntos: ['Todo lo del Plan L', 'Terceros hasta UF 3.000', 'Accesorios sin tope', 'Auto de reemplazo 45 días', 'Asistencia plus y grúa 300 km'], nombre: 'Plan XL', corto: 'La más completa', fijo: 100000, pct: 0.040, conDeducible: true, rc: 3000, maxAntiguedad: 20,
         cubre: 'Todo lo del L con terceros hasta UF 3.000, accesorios sin tope, auto de reemplazo 45 días y asistencia plus' }
     ],
     planDefecto: 'l',
@@ -106,6 +106,11 @@
     min: 3, max: 25,
     planes: { completa: 'l', pt_rc: 'm', rc: 's' },
     planNombre: { completa: 'Plan L · daños propios', pt_rc: 'Plan M · robo y pérdida total', rc: 'Plan S · solo terceros' },
+    planInfo: {
+      completa: { nombre: 'Plan L', corto: 'Daños propios', puntos: ['Choques, robo y pérdida total', 'Responsabilidad civil a elección', 'Taller multimarca', 'Auto de reemplazo 15 días'] },
+      pt_rc: { nombre: 'Plan M', corto: 'Robo y pérdida total', puntos: ['Robo, hurto y pérdida total', 'Responsabilidad civil a elección', 'Grúa y asistencia 24/7'] },
+      rc: { nombre: 'Plan S', corto: 'Solo daños a terceros', puntos: ['Responsabilidad civil a elección', 'Defensa penal', 'Grúa y asistencia 24/7'] }
+    },
     rc: { 1000: 1, 1500: 1.04, 2000: 1.08 },
     usoVeh: { pasajeros: 1, carga: 1.1, reparto: 1.18 },
     conductor: { fijo: 1, rotativo: 1.1 },
@@ -135,7 +140,7 @@
       const disponible = !(p.maxAntiguedad && ant > p.maxAntiguedad);
       const lista = Math.round((p.fijo + valor * p.pct) * fe * fs * fu * AUTO.region(perfil.region) * (p.conDeducible ? AUTO.deducible[ded] : 1));
       const anual = Math.round(lista * (1 - dsc / 100));
-      return { id: p.id, nombre: p.nombre, corto: p.corto, cubre: p.cubre, disponible, deducible: p.conDeducible ? ded : 0, anual, mensual: r10(anual / 12), mensualLista: r10(lista / 12) };
+      return { id: p.id, nombre: p.nombre, corto: p.corto, cubre: p.cubre, puntos: p.puntos, disponible, deducible: p.conDeducible ? ded : 0, anual, mensual: r10(anual / 12), mensualLista: r10(lista / 12) };
     });
     return { valor, deducible: ded, descuentoPct: dsc, planes };
   }

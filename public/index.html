@@ -37,6 +37,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 a.btn{text-decoration:none}
 .asist{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#e6f6fb;border:1px solid #78bed9;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .planes6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.planes .plan{border-top:4px solid var(--line);padding-bottom:12px;transition:border-color .15s,box-shadow .15s}
+.planes .plan:hover{border-color:#78bed9;box-shadow:0 4px 14px rgba(0,75,155,.10)}
+.planes .plan:has(input:checked){border-top-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand),0 6px 18px rgba(0,75,155,.16)}
+.planes .plan.reco{border-top-color:#03a5cf}
+.planes .plan ul{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:4px;font-size:14px;color:var(--ink)}
+.planes .plan li{padding-left:20px;position:relative;line-height:1.35}.planes .plan li::before{content:"✓";position:absolute;left:0;color:#0384a6;font-weight:700}
+.planes .plan .pick{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:38px;border-radius:8px;border:1px solid var(--brand);color:var(--brand);font-weight:600;font-size:14px}
+.planes .plan:has(input:checked) .pick{background:var(--brand);color:#fff}
+.planes .plan:has(input:disabled) .pick{border-color:var(--line);color:var(--mut)}
+.planes .plan .rec{background:#03a5cf;color:#06283d}
+.planes .plan .ded{font-size:13px;color:var(--mut)}
+.planes.planes3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.planes.planes3,.planes.planes6{grid-template-columns:minmax(0,1fr)}}
 .plan .sub2{font-size:13px;font-weight:600;color:var(--brand-2);margin-top:-4px}
 .plan s{font-size:14px;color:var(--mut);font-weight:500}
 .compara{margin:-6px 0 18px}.compara summary{cursor:pointer;font-weight:600;color:var(--brand);padding:6px 0}
@@ -107,7 +119,8 @@ a.logo{text-decoration:none}
 .plan:has(input:focus-visible){outline:2px solid var(--brand-2);outline-offset:2px}
 .plan:has(input:disabled){opacity:.5;cursor:not-allowed}
 .plan b{font-size:16px}
-.plan .pp{font:600 28px/1.1 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--brand)}
+
+.plan .pp{font:700 30px/1.1 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--brand)}
 .plan .pp small{font-size:14px;font-weight:500;color:var(--mut)}
 .plan .cv{font-size:14px;color:var(--mut)}
 .plan .rec{position:absolute;top:-10px;right:12px;font-size:11px;font-weight:600;background:var(--brand);color:#fff;padding:2px 8px;border-radius:999px}
@@ -359,18 +372,16 @@ a.logo{text-decoration:none}
       <section class="card" id="f3" hidden aria-labelledby="f3t">
         <button class="backlink" type="button" data-atras="flotas">← Cambiar vehículos</button>
         <h2 id="f3t" tabindex="-1">Precio indicativo</h2>
-        <p class="sub">Elige un plan para toda la flota. Puedes cambiar el de un vehículo en la tabla.</p>
+        <p class="sub">Elige un plan para toda la flota. Si un vehículo necesita otro, lo cambias en la tabla de abajo.</p>
         <div class="hist" id="fHist"></div>
+        <p class="lbl" style="margin:0 0 4px">Elige el plan de la flota</p>
+        <div class="planes planes3" id="fPlanes" role="radiogroup" aria-label="Plan de la flota"></div>
+        <p class="lbl" style="margin:4px 0 8px">Ajusta la cobertura</p>
         <div class="row2">
           <div class="fld"><label for="fRc">Responsabilidad civil</label><select class="inp" id="fRc"><option value="1000">Hasta UF 1.000</option><option value="1500">Hasta UF 1.500</option><option value="2000">Hasta UF 2.000</option></select></div>
           <div class="fld"><label for="fDed">Deducible</label><select class="inp" id="fDed"></select></div>
         </div>
         <div class="actions" style="margin:0 0 12px"><label class="check" style="margin:0"><input type="checkbox" id="fGps"><span>Los vehículos tienen GPS</span></label><label class="check" style="margin:0"><input type="checkbox" id="fRecinto"><span>Duermen en un recinto cerrado</span></label></div>
-        <fieldset class="elige" style="margin-bottom:12px"><legend>Plan de la flota</legend>
-          <label><input type="radio" name="fPlan" value="completa" checked> Plan L · daños propios</label>
-          <label><input type="radio" name="fPlan" value="pt_rc"> Plan M · robo y pérdida total</label>
-          <label><input type="radio" name="fPlan" value="rc"> Plan S · solo terceros</label>
-        </fieldset>
         <div class="vscroll"><table class="vtab"><thead><tr><th>Patente</th><th>Vehículo</th><th>Plan</th><th class="r">Al mes</th></tr></thead><tbody id="fPrecios"></tbody></table></div>
         <div id="fTot"></div>
         <p class="hint">Puede moverse ±15% con la inspección y la siniestralidad formal. Los vehículos de más de 15 años van solo con el Plan S. Precios ilustrativos de la demo.</p>
@@ -2013,8 +2024,8 @@ function aCalcular(){
   $('aDed').innerHTML=BP.AUTO.deducibles.map(d=>'<button type="button" aria-pressed="'+(d===A.ded)+'" data-d="'+d+'">'+(d?'UF '+d:'Sin deducible')+'</button>').join('');
   $('aDed').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ A.ded=Number(b.dataset.d); aCalcular(); aSync(); }));
   $('aPlanes').classList.add('planes6');
-  $('aPlanes').innerHTML=A.q.planes.map(p=>'<label class="plan">'+(p.id===BP.AUTO.planDefecto?'<span class="rec">El más elegido</span>':'')+'<input type="radio" name="aPlan" value="'+p.id+'"'+(p.id===A.plan?' checked':'')+(p.disponible?'':' disabled')+'><b>'+esc(p.nombre)+'</b><span class="sub2">'+esc(p.corto)+'</span><span class="pp">'+(p.disponible?clp(p.mensual)+' <small>al mes</small>':'—')+'</span>'+(p.disponible&&A.desc?'<s class="num">'+esc(clp(p.mensualLista))+'</s>':'')+'<span class="cv">'+esc(p.cubre)+'</span><span class="cv">'+(p.disponible?(p.deducible?'Deducible UF '+p.deducible:'Sin deducible'):'No disponible para autos de más de 20 años')+'</span></label>').join('');
-  $('aPlanes').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{ A.plan=r.value; aTicket(); aComparar(); aSync(); }));
+  $('aPlanes').innerHTML=A.q.planes.map(p=>'<label class="plan'+(p.id===BP.AUTO.planDefecto?' reco':'')+'">'+(p.id===BP.AUTO.planDefecto?'<span class="rec">El más elegido</span>':'')+'<input type="radio" name="aPlan" value="'+p.id+'"'+(p.id===A.plan?' checked':'')+(p.disponible?'':' disabled')+'><b>'+esc(p.nombre)+'</b><span class="sub2">'+esc(p.corto)+'</span><span class="pp">'+(p.disponible?clp(p.mensual)+' <small>al mes</small>':'—')+'</span>'+(p.disponible&&A.desc?'<s class="num">'+esc(clp(p.mensualLista))+'</s>':'')+'<ul>'+(p.puntos||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><span class="ded">'+(p.disponible?(p.deducible?'Deducible UF '+p.deducible:'Sin deducible'):'No disponible para autos de más de 20 años')+'</span><span class="pick" aria-hidden="true">'+(p.id===A.plan?'Plan elegido ✓':'Elegir este plan')+'</span></label>').join('');
+  $('aPlanes').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{ A.plan=r.value; aCalcular(); aSync(); }));
   aComparar(); aTicket();
   $('aCrm').hidden=!sesGuardada();
 }
@@ -2062,7 +2073,7 @@ $('aSave').addEventListener('click',()=>aEnviar('guardar'));
 $('aContratar').addEventListener('click',()=>aEnviar('contratar'));
 
 /* ====================== COTIZADOR DE MINIFLOTAS ====================== */
-const F = {rows:[], q:null, ok1:false, id:null, token:null, siniestros:0, fuente:'', enviado:false, descG:0, gestion:null};
+const F = {plan:'completa', rows:[], q:null, ok1:false, id:null, token:null, siniestros:0, fuente:'', enviado:false, descG:0, gestion:null};
 const FL = BP.FLOTA;
 $('fDed').innerHTML=BP.AUTO.deducibles.map(d=>'<option value="'+d+'"'+(d===5?' selected':'')+'>'+(d?'UF '+d:'Sin deducible')+'</option>').join('');
 $('fRubro').innerHTML='<option value="">Elige</option>'+Object.entries(FL.rubros).map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('');
@@ -2180,7 +2191,7 @@ function fValidar(){
   if(F.rows.length>FL.max) return 'En línea cotizamos hasta '+FL.max+' vehículos.';
   return '';
 }
-function fOpciones(){ return {plan:radio('fPlan'), rc:Number($('fRc').value), deducible:Number($('fDed').value), gps:$('fGps').checked, recinto:$('fRecinto').checked}; }
+function fOpciones(){ return {plan:F.plan||'completa', rc:Number($('fRc').value), deducible:Number($('fDed').value), gps:$('fGps').checked, recinto:$('fRecinto').checked}; }
 const fVehiculos = () => F.rows.map(r=>({patente:r.patente,tipo:r.tipo,anio:Number(r.anio),marca:r.marca,modelo:r.modelo,uso:r.uso,conductor:r.conductor,plan:r.plan,fuente:r.fuente||'manual'}));
 $('f2Go').addEventListener('click',async ()=>{
   const e=fValidar(); fRender(); if(e){ msg('f2Msg',e,'err'); return; } msg('f2Msg','');
@@ -2199,7 +2210,10 @@ let F_SYNC=null;
 function fSync(){ if(!F.id) return; clearTimeout(F_SYNC); F_SYNC=setTimeout(()=>{ api('/api/flotas/cotizaciones/'+encodeURIComponent(F.id),{method:'PUT',headers:{'X-Token':F.token},body:{...fOpciones(), planes:F.rows.map(r=>r.plan||'')}}).catch(console.error); },600); }
 function fCalcular(){
   const q=F.q=BP.cotizarFlota({...fOpciones(), siniestros:F.siniestros, region:$('fRegion').value, vehiculos:fVehiculos(), descGestion:F.descG}); if(!q) return;
-  const n=F.siniestros;
+  const n=F.siniestros, vs=fVehiculos(), propios=vs.filter(v=>v.plan).length;
+  $('fPlanes').innerHTML=Object.entries(FL.planInfo).map(([k,pi])=>{ const qq=BP.cotizarFlota({...fOpciones(), plan:k, siniestros:F.siniestros, region:$('fRegion').value, vehiculos:vs.map(v=>({...v,plan:''})), descGestion:F.descG}); const sel=k===q.plan;
+    return '<label class="plan'+(k==='completa'?' reco':'')+'">'+(k==='completa'?'<span class="rec">Recomendado</span>':'')+'<input type="radio" name="fPlan" value="'+k+'"'+(sel?' checked':'')+'><b>'+esc(pi.nombre)+'</b><span class="sub2">'+esc(pi.corto)+'</span><span class="pp">'+(qq?clp(qq.mensual)+' <small>al mes</small>':'—')+'</span><span class="ded">Toda la flota ('+vs.length+' vehículos)</span><ul>'+pi.puntos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><span class="pick" aria-hidden="true">'+(sel?'Plan elegido ✓':'Elegir este plan')+'</span></label>'; }).join('')+(propios?'<p class="hint" style="grid-column:1/-1;margin:0">'+propios+(propios===1?' vehículo tiene':' vehículos tienen')+' otro plan elegido en la tabla: el total de abajo ya lo considera.</p>':'');
+  $('fPlanes').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{ F.plan=r.value; fCalcular(); fSync(); }));
   $('fHist').innerHTML='<span aria-hidden="true">'+(n?'⚠':'✓')+'</span><span><b>'+(n===0?'Sin siniestros':n+(n===1?' siniestro':' siniestros'))+' en los últimos 12 meses</b> según el historial de '+esc($('fRazon').value.trim().replace(/\.$/,''))+(F.fuente==='simulado'?' (simulado)':'')+'. '+(n?'Esto sube el precio.':'Por eso no tiene recargo.')+'</span>';
   const opts=v=>'<option value="">Plan de la flota</option>'+Object.entries(FL.planNombre).map(([k,nm])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+esc(nm)+'</option>').join('');
   $('fPrecios').innerHTML=q.items.map((it,i)=>{ const r=F.rows[i]; return '<tr><td class="num">'+esc(fmtPat(it.patente))+'</td><td>'+esc([TIPOS_AUTO[r.tipo],r.marca,r.modelo,r.anio].filter(Boolean).join(' · '))+'</td><td>'+(it.forzado?'Solo RC <small class="hint">(más de 15 años)</small>':'<select class="inp" data-pi="'+i+'" aria-label="Plan de '+esc(fmtPat(it.patente))+'">'+opts(r.plan)+'</select>')+'</td><td class="r num">'+esc(clp(it.mensual))+'</td></tr>'; }).join('');
@@ -2207,7 +2221,6 @@ function fCalcular(){
   $('fTot').innerHTML='<div class="tot"><span>Subtotal ('+q.items.length+' vehículos)</span><span class="num">'+clp(BP.r10(q.bruto/12))+' al mes</span></div>'+(q.descuentoPct?'<div class="tot"><span>Descuento por volumen ('+q.descuentoPct+'%)</span><span class="num">− '+clp(BP.r10(q.descuento/12))+'</span></div>':'')+(q.descGestionPct?'<div class="tot"><span>Descuento especial'+(F.gestion&&F.gestion.nombre?' de '+esc(F.gestion.nombre):'')+' ('+q.descGestionPct+'%)</span><span class="num">− '+clp(BP.r10(q.descGestion/12))+'</span></div>':'')+'<div class="tot big"><span>Precio indicativo</span><span class="num">'+clp(q.mensual)+' al mes</span></div><p class="hint" style="margin:0 6px 8px">Rango esperado: entre '+clp(q.rango[0])+' y '+clp(q.rango[1])+' al mes. Anual: '+clp(q.anual)+'.</p>';
 }
 ['fRc','fDed','fGps','fRecinto'].forEach(id=>$(id).addEventListener('change',()=>{ fCalcular(); fSync(); }));
-document.querySelectorAll('input[name=fPlan]').forEach(r=>r.addEventListener('change',()=>{ fCalcular(); fSync(); }));
 $('f3Go').addEventListener('click',async ()=>{
   msg('f3Msg',''); const b=$('f3Go'); b.disabled=true;
   try{
@@ -2229,14 +2242,14 @@ async function retomarFlota(par){
     F.rows=(r.vehiculos||[]).map(v=>({...v, anio:String(v.anio||'')})); F.id=r.id; F.token=tk; F.siniestros=r.siniestros; F.fuente=r.historialFuente; F.ok1=true; F.enviado=false; F.descG=r.descGestionPct||0; F.gestion=r.gestion;
     if(r.empresa){ $('fRazon').value=r.empresa.razon||''; $('fRegion').value=r.empresa.region||''; }
     if(!$('fNom').value) $('fNom').value=r.nombre||'';
-    const pr=document.querySelector('input[name=fPlan][value="'+r.plan+'"]'); if(pr) pr.checked=true;
+    F.plan=r.plan||'completa';
     $('fRc').value=String(r.rc||1000); $('fDed').value=String(r.deducible!=null?r.deducible:5); $('fGps').checked=!!r.gps; $('fRecinto').checked=!!r.recinto;
     fRender(); fCalcular(); $('fCrm').hidden=!sesGuardada();
     history.replaceState({v:'flotas',paso:2},'','#flotas'); pintarPaso('flotas',3); history.pushState({v:'flotas',paso:3},'','#flotas');
     toast('Aquí está la cotización '+r.folio+(F.descG?', con '+F.descG+'% de descuento especial':'')+'.');
   }catch(e){ history.replaceState(null,'','#flotas'); pintarPaso('flotas',1); marcarEntrada('flotas'); toast('No encontramos esa cotización. Puedes cotizar de nuevo.'); }
 }
-$('fOtra').addEventListener('click',()=>{ Object.assign(F,{rows:[],q:null,ok1:false,id:null,token:null,enviado:false,descG:0,gestion:null}); ['fRut','fRazon','fNom','fRutC','fCargo','fMail','fCel'].forEach(id=>$(id).value=''); $('fRubro').value=''; $('fRegion').value=''; $('fCons').checked=false; msg('fFileMsg',''); ir('flotas',1); });
+$('fOtra').addEventListener('click',()=>{ Object.assign(F,{plan:'completa',rows:[],q:null,ok1:false,id:null,token:null,enviado:false,descG:0,gestion:null}); ['fRut','fRazon','fNom','fRutC','fCargo','fMail','fCel'].forEach(id=>$(id).value=''); $('fRubro').value=''; $('fRegion').value=''; $('fCons').checked=false; msg('fFileMsg',''); ir('flotas',1); });
 pasos('aSteps',1); pasos('fSteps',1);
 
 /* ====================== CRM: AUTO Y FLOTAS ====================== */
