@@ -7,7 +7,7 @@ Usa solo datos de prueba.
 - **Inicio** (`/`): menú del sitio y acceso a los tres cotizadores y al CRM.
 - **Seguro de auto** (`/#auto`): 1) el auto (patente o modelo), 2) nombre, RUT, correo y celular, 3) precio mensual de 6 planes (S, M Estándar, M, L Estándar, L y XL, con la estructura de planes del mercado chileno) y tabla para compararlos; deducible de 0 a UF 50 en los planes con daños propios. El precio se muestra después de los datos porque depende del historial de siniestros del RUT.
 - **Miniflotas** (`/#flotas`): 1) empresa (RUT) y contacto, 2) vehículos, a mano o subiendo la plantilla Excel (`public/plantilla-miniflotas.xlsx`), 3) precio indicativo por vehículo y total, de 3 a 25 vehículos, con descuento por volumen y ajuste por siniestros de la empresa; termina en una solicitud para un ejecutivo.
-- **CRM para ejecutivos y corredores**: al entrar se elige el rol. Desde «Auto y flotas» se retoma cualquier cotización del sitio: cambiar plan, deducible (y RC, GPS o recinto en flotas), aplicar un descuento especial (hasta 15% ejecutivo, 10% corredor; el servidor lo controla) y enviarla por WhatsApp, correo o enlace. El cliente abre el enlace (`#ra=` auto, `#rf=` flota) y ve el precio con el descuento. Con sesión abierta, el equipo también puede cotizar por un cliente en el mismo sitio (cotización asistida). Un corredor ve solo sus cotizaciones y ventas y no puede editar campañas, corredores ni precios.
+- **CRM con usuarios y perfiles**: cada persona entra con su correo y su contraseña. Su perfil (Administrador, Jefatura comercial, Ejecutivo de ventas, Corredor o uno nuevo) define qué cotizaciones ve (todas, las suyas y sin dueño, o las de su corredora), su descuento máximo y si puede gestionar, mover (asignar) cotizaciones, editar campañas, listas, corredores, eliminar o administrar usuarios. El servidor valida cada permiso. Desde «Cotizaciones de auto» y «Cotizaciones de flotas» se retoma cualquier cotización del sitio: cambiar plan, deducible (y RC, GPS o recinto en flotas), aplicar un descuento especial (con el tope de su perfil; el servidor lo controla) y enviarla por WhatsApp, correo o enlace. El cliente abre el enlace (`#ra=` auto, `#rf=` flota) y ve el precio con el descuento. Con sesión abierta, el equipo también puede cotizar por un cliente en el mismo sitio (cotización asistida). 
 - Todos los pasos tienen **botón Volver** y responden a la flecha atrás del navegador.
 - **CRM interno** (`/#crm`, con contraseña): ventas, campañas, corredores, listas de precios, comisiones, liquidación mensual y la pestaña «Auto y flotas».
 
@@ -29,7 +29,7 @@ Reglas de seguridad del prototipo:
 - La página pública **no descarga ventas ni datos de clientes**. Para saber si una patente ya tiene SOAP solo recibe un "sí" o un "no".
 - Para **ver una póliza** hay que escribir la patente y el RUT del propietario.
 - Cada cotización tiene un **token**: solo quien lo tiene puede seguir editándola. El enlace de seguimiento lo usa para retomar desde otro dispositivo.
-- El **CRM pide contraseña** (`CRM_PASSWORD`). La sesión dura 12 horas.
+- El **CRM pide correo y contraseña** por usuario (contraseñas con scrypt). Al primer arranque se crean usuarios de prueba (`admin@bolivar.demo`, `jefatura@bolivar.demo`, `ejecutivo@bolivar.demo` y dos corredores) con la contraseña `CRM_PASSWORD`. Cambiar una contraseña cierra las otras sesiones. La sesión dura 12 horas.
 - No se indexa en buscadores (`noindex` y `robots.txt`).
 
 ## Probarlo en tu computador
@@ -39,7 +39,7 @@ npm install
 npm run dev
 ```
 
-Abre http://localhost:3000. La contraseña del CRM en local es `demo-local`.
+Abre http://localhost:3000. En el CRM entra con `admin@bolivar.demo` y la contraseña `demo-local` (local).
 Los datos quedan en `data/db.json`; para partir de cero, bórralo.
 
 ### Datos de prueba
@@ -63,7 +63,7 @@ Patentes: KXTR52, LBHT31, GZCP84 (auto y flotas); JKT45 (moto), FJPL73 (taxi) y 
 - Es una **aplicación Node.js** que se publica desde este repositorio, rama `main`.
 - Cada `git push` vuelve a publicarla.
 - Variables de entorno (hPanel → el sitio → Node.js → Variables de entorno):
-  - `CRM_PASSWORD`: contraseña del CRM. **Obligatoria**; sin ella el CRM no abre.
+  - `CRM_PASSWORD`: contraseña inicial de los usuarios de prueba que se crean al primer arranque. **Obligatoria** mientras no existan usuarios.
   - `SESSION_SECRET`: clave aleatoria larga para firmar la sesión.
   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`: las crea Hostinger al configurar la base MySQL del sitio.
   - `SEED_EJEMPLOS`: pon `0` para no cargar los datos de ejemplo.

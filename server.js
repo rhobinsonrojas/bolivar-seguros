@@ -229,15 +229,16 @@ function precioAuto(veh, perfil, plan, deducible, descuentoPct) {
   return { valorReferencial: q.valor, deducible: q.deducible, descuentoPct: q.descuentoPct, plan: elegido.id, planNombre: elegido.nombre, total: elegido.mensual, totalLista: elegido.mensualLista, anual: elegido.anual, planes: q.planes.map(p => ({ id: p.id, nombre: p.nombre, mensual: p.mensual, mensualLista: p.mensualLista, disponible: p.disponible })) };
 }
 /* Lo que ve el cliente: sin datos internos (notas, comisiones, token). */
-const gestionPublica = g => g ? { nombre: g.nombre, rol: g.rol } : null;
+const gestionPublica = g => g ? { nombre: g.nombre, rol: g.rol, perfil: g.perfil || '' } : null;
 const publicaAuto = v => ({ id: v.id, folio: v.folio, producto: 'auto', patente: v.patente, vehiculo: v.vehiculo, perfil: v.perfil, historialFuente: v.historialFuente, plan: v.plan, planNombre: v.planNombre, deducible: v.deducible, descuentoPct: v.descuentoPct || 0, total: v.total, totalLista: v.totalLista, anual: v.anual, planes: v.planes, estado: v.estado, nombre: ((v.contacto || {}).nombre || '').split(' ')[0], gestion: gestionPublica(v.gestion) });
 /* Quién cotiza: el cliente en el sitio, o alguien del equipo con sesión en el CRM (cotización asistida). */
 function origen(req) {
-  const s = leerSesion(req);
-  if (!s || !s.rol) return { cotizador: 'web', canal: 'directo' };
-  return { cotizador: 'crm', canal: s.rol, corredorId: s.corredorId || '', creadoPor: s.nombre + ' (' + rolTxt(s.rol) + ')', gestion: { nombre: s.nombre, rol: s.rol, corredorId: s.corredorId || '' } };
+  const s = sesionDe(req);
+  if (!s) return { cotizador: 'web', canal: 'directo' };
+  return { cotizador: 'crm', canal: s.rol, corredorId: s.corredorId || '', creadoPor: s.nombre + ' (' + s.perfilNombre + ')', creadoPorId: s.uid, asignadoA: s.uid, asignadoNombre: s.nombre, gestion: { nombre: s.nombre, rol: s.rol, perfil: s.perfilNombre, uid: s.uid, corredorId: s.corredorId || '' } };
 }
 const rolTxt = r => r === 'corredor' ? 'corredor' : 'ejecutivo';
+const quienTxt = g => g.nombre + ' (' + (g.perfil || rolTxt(g.rol)) + ')';
 
 /* Cotizar: se piden los datos de contacto y el RUT antes del precio, porque la siniestralidad sale del RUT. */
 app.post('/api/auto/cotizaciones', limitador(60, 60 * 60e3), asincrono(async (req, res) => {
@@ -255,7 +256,7 @@ app.post('/api/auto/cotizaciones', limitador(60, 60 * 60e3), asincrono(async (re
   if (!precio) return res.status(400).json({ error: 'No pudimos calcular el precio' });
   const now = Date.now(), id = nuevoId(), o = origen(req);
   const hist0 = [{ t: now, ev: EVENTOS_AUTO.cotizado + ' · historial: ' + perfil.siniestros + ' siniestro(s) en 3 años (' + h.fuente + ')' }];
-  if (o.gestion) hist0.unshift({ t: now, ev: 'Cotización asistida por ' + o.gestion.nombre + ' (' + rolTxt(o.gestion.rol) + ')' });
+  if (o.gestion) hist0.unshift({ t: now, ev: 'Cotización asistida por ' + quienTxt(o.gestion) });
   const venta = { producto: 'auto', ...precio, patente, vehiculo: veh, perfil, historialFuente: h.fuente, estado: 'cotizado', ...o, contacto, consentimiento: true, ofertas: !!b.ofertas, folio: 'BA-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: hist0, notas: [], ejemplo: false };
   await store.guardar('ventas', id, venta);
   res.status(201).json({ ...publicaAuto({ ...venta, id }), token: venta.token });
@@ -327,7 +328,7 @@ app.post('/api/flotas/cotizaciones', limitador(30, 60 * 60e3), asincrono(async (
   if (!precio) return res.status(400).json({ error: 'No pudimos calcular el precio' });
   const now = Date.now(), id = nuevoId(), o = origen(req);
   const hist0 = [{ t: now, ev: 'Cotizó ' + f.vehiculos.length + ' vehículos · ' + clpTxt(precio.total) + '/mes indicativo · historial: ' + h.siniestros + ' siniestro(s) en 12 meses (' + h.fuente + ')' }];
-  if (o.gestion) hist0.unshift({ t: now, ev: 'Cotización asistida por ' + o.gestion.nombre + ' (' + rolTxt(o.gestion.rol) + ')' });
+  if (o.gestion) hist0.unshift({ t: now, ev: 'Cotización asistida por ' + quienTxt(o.gestion) });
   const venta = { producto: 'flota', empresa: f.empresa, siniestros: h.siniestros, historialFuente: h.fuente, ...precio, contacto, consentimiento: true, ofertas: !!b.ofertas, estado: 'cotizado', ...o, folio: 'BF-' + now.toString(36).toUpperCase().slice(-6), token: token(), creadoEn: now, actualizadoEn: now, historial: hist0, notas: [], ejemplo: false };
   await store.guardar('ventas', id, venta);
   res.status(201).json({ ...publicaFlota({ ...venta, id }), token: venta.token });
@@ -365,31 +366,133 @@ function leerSesion(req) {
   if (!b || !f || !igual(f, crypto.createHmac('sha256', SECRETO).update(b).digest('base64url'))) return null;
   try { const p = JSON.parse(Buffer.from(b, 'base64url').toString()); return p.exp > Date.now() ? p : null; } catch (e) { return null; }
 }
-const conSesion = (req, res, next) => leerSesion(req) ? next() : res.status(401).json({ error: 'Inicia sesión para entrar al CRM.' });
 const cookie = (valor, maxAge) => `bs_sesion=${valor}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${process.env.NODE_ENV === 'development' ? '' : '; Secure'}`;
 
-app.post('/api/login', limitador(10, 15 * 60e3), asincrono(async (req, res) => {
-  if (!CLAVE_CRM) return res.status(503).json({ error: 'Falta configurar la contraseña del CRM (variable CRM_PASSWORD en Hostinger).' });
-  const b = req.body || {};
-  if (!igual(String(b.password || ''), CLAVE_CRM)) return res.status(401).json({ error: 'Contraseña incorrecta.' });
-  /* Demo: una sola contraseña y la persona dice quién es. En producción, un usuario por persona. */
-  const rol = b.rol === 'corredor' ? 'corredor' : 'ejecutivo';
-  let corredorId = '', nombre = txt(b.nombre, 60);
-  if (rol === 'corredor') {
-    const cor = (await catalogo()).corredores.find(r => r.id === String(b.corredorId || '') && r.activo !== false);
-    if (!cor) return res.status(400).json({ error: 'Elige tu corredora.' });
-    corredorId = cor.id; nombre = nombre || cor.nombre;
+/* ---------- Usuarios y perfiles ----------
+   Cada persona entra con su correo y su contraseña. Su perfil dice qué puede ver, crear, editar y mover. */
+const PERMISOS = {
+  gestionar: 'Gestionar cotizaciones: continuar, cambiar plan, descuento, estado y notas',
+  asignar: 'Mover cotizaciones: asignarlas a otro usuario',
+  campanas: 'Crear y editar campañas',
+  listas: 'Crear y editar listas de precios, precio general, vigencia y UF',
+  corredores: 'Crear y editar corredores y sus comisiones',
+  borrar: 'Eliminar campañas, listas y corredores',
+  usuarios: 'Administrar usuarios y perfiles'
+};
+const ALCANCES = { todo: 'Ve todas las cotizaciones', asignadas: 'Ve las cotizaciones asignadas a él, las que creó y las que aún no tienen dueño', corredor: 'Ve solo las de su corredora' };
+const PERFILES_BASE = [
+  { id: 'admin', nombre: 'Administrador', alcance: 'todo', descMax: 20, permisos: Object.keys(PERMISOS) },
+  { id: 'jefatura', nombre: 'Jefatura comercial', alcance: 'todo', descMax: 20, permisos: ['gestionar', 'asignar', 'campanas', 'listas', 'corredores', 'borrar'] },
+  { id: 'ejecutivo', nombre: 'Ejecutivo de ventas', alcance: 'asignadas', descMax: 15, permisos: ['gestionar'] },
+  { id: 'corredor', nombre: 'Corredor', alcance: 'corredor', descMax: 10, permisos: ['gestionar'] }
+];
+let USR = { u: [], p: [] };
+async function cargarUsuarios() { const [u, p] = await Promise.all([store.listar('usuarios'), store.listar('perfiles')]); USR = { u, p }; return USR; }
+const claveHash = (clave, salt = crypto.randomBytes(16).toString('hex')) => ({ salt, hash: crypto.scryptSync(String(clave), salt, 32).toString('hex') });
+const claveOk = (u, clave) => !!(u && u.hash && u.salt) && igual(crypto.scryptSync(String(clave), u.salt, 32).toString('hex'), u.hash);
+async function sembrarUsuarios() {
+  await cargarUsuarios();
+  if (!USR.p.length) for (const { id, ...d } of PERFILES_BASE) await store.guardar('perfiles', id, { ...d, creadoEn: Date.now() });
+  if (!USR.u.length && CLAVE_CRM) {
+    /* Usuarios de prueba: todos parten con la contraseña CRM_PASSWORD; cámbiala desde el CRM. */
+    const cors = (await catalogo()).corredores.filter(r => r.activo !== false);
+    const demo = [['admin', 'Administrador Bolívar', 'admin@bolivar.demo', 'admin', ''], ['jefatura', 'Carolina Pérez', 'jefatura@bolivar.demo', 'jefatura', ''], ['ejecutivo', 'Matías Soto', 'ejecutivo@bolivar.demo', 'ejecutivo', '']];
+    cors.slice(0, 2).forEach(r => demo.push(['cor-' + r.id, r.nombre, r.id + '@corredor.demo', 'corredor', r.id]));
+    for (const [id, nombre, email, perfilId, corredorId] of demo) await store.guardar('usuarios', id, { nombre, email, perfilId, corredorId, activo: true, demo: true, ...claveHash(CLAVE_CRM), claveV: 1, creadoEn: Date.now() });
   }
-  const ses = { exp: Date.now() + HORAS_SESION * 3600e3, rol, corredorId, nombre: nombre || 'Ejecutivo Bolívar' };
-  res.set('Set-Cookie', cookie(firmar(ses), HORAS_SESION * 3600));
-  res.json({ ok: true, rol, corredorId, nombre: ses.nombre });
+  await cargarUsuarios();
+}
+function sesionUsuario(uid, cv) {
+  const u = USR.u.find(x => x.id === uid);
+  if (!u || u.activo === false || (cv != null && (u.claveV || 0) !== cv)) return null;
+  const p = USR.p.find(x => x.id === u.perfilId); if (!p) return null;
+  const alcance = ALCANCES[p.alcance] ? p.alcance : 'asignadas';
+  if (alcance === 'corredor' && !u.corredorId) return null;
+  const permisos = {}; Object.keys(PERMISOS).forEach(k => { permisos[k] = (p.permisos || []).includes(k); });
+  return { uid: u.id, nombre: u.nombre, email: u.email, perfilId: p.id, perfilNombre: p.nombre, alcance, rol: alcance === 'corredor' ? 'corredor' : 'ejecutivo', corredorId: alcance === 'corredor' ? u.corredorId : '', descMax: Math.max(0, Math.min(30, Math.round(Number(p.descMax) || 0))), permisos };
+}
+const sesionDe = req => { const s = leerSesion(req); return s && s.uid ? sesionUsuario(s.uid, s.cv) : null; };
+const conSesion = (req, res, next) => sesionDe(req) ? next() : res.status(401).json({ error: 'Inicia sesión para entrar al CRM.' });
+const puede = perm => (req, res, next) => (sesionDe(req) || {}).permisos?.[perm] ? next() : res.status(403).json({ error: 'Tu perfil no permite hacer esto. Pídeselo a un administrador.' });
+const darSesion = (res, u) => res.set('Set-Cookie', cookie(firmar({ exp: Date.now() + HORAS_SESION * 3600e3, uid: u.id, cv: u.claveV || 0 }), HORAS_SESION * 3600));
+
+app.post('/api/login', limitador(10, 15 * 60e3), asincrono(async (req, res) => {
+  if (!USR.u.length) await sembrarUsuarios();
+  if (!USR.u.length) return res.status(503).json({ error: 'Falta configurar la contraseña del CRM (variable CRM_PASSWORD en Hostinger) para crear los primeros usuarios.' });
+  const b = req.body || {}, email = String(b.email || '').trim().toLowerCase();
+  const u = USR.u.find(x => String(x.email).toLowerCase() === email);
+  if (!u || !claveOk(u, b.password || '')) return res.status(401).json({ error: 'Correo o contraseña incorrectos.' });
+  if (u.activo === false) return res.status(403).json({ error: 'Tu usuario está desactivado. Pide a un administrador que lo active.' });
+  const ses = sesionUsuario(u.id, u.claveV || 0);
+  if (!ses) return res.status(403).json({ error: 'Tu perfil no está completo (por ejemplo, falta tu corredora). Pide ayuda a un administrador.' });
+  await store.guardar('usuarios', u.id, { ...u, ultimoAcceso: Date.now() }); await cargarUsuarios();
+  darSesion(res, u);
+  res.json({ ok: true, sesion: ses });
 }));
+/* Usuarios de prueba que muestra la pantalla de entrada (solo los marcados como demo). */
+app.get('/api/login/demo', (req, res) => { res.set('Cache-Control', 'no-store'); res.json(USR.u.filter(u => u.demo && u.activo !== false).map(u => ({ email: u.email, nombre: u.nombre, perfil: (USR.p.find(p => p.id === u.perfilId) || {}).nombre || '' }))); });
 app.post('/api/logout', (req, res) => { res.set('Set-Cookie', cookie('', 0)); res.json({ ok: true }); });
-const sesionDe = req => { const s = leerSesion(req) || {}; return { rol: s.rol || 'ejecutivo', corredorId: s.corredorId || '', nombre: s.nombre || 'Ejecutivo Bolívar' }; };
-const soloEjecutivo = (req, res, next) => sesionDe(req).rol === 'ejecutivo' ? next() : res.status(403).json({ error: 'Esto solo lo puede cambiar un ejecutivo de Bolívar.' });
-/* Un corredor ve y gestiona solo lo suyo. */
-const esSuya = (ses, v) => ses.rol === 'ejecutivo' || (v.corredorId && v.corredorId === ses.corredorId);
-app.get('/api/crm/sesion', conSesion, (req, res) => res.json({ ok: true, ...sesionDe(req), descMax: Precios.GESTION.descMax[sesionDe(req).rol] }));
+/* Qué cotizaciones ve cada uno: todas, las asignadas a él o las de su corredora. */
+const esSuya = (ses, v) => ses.alcance === 'todo' || (ses.alcance === 'corredor' ? !!v.corredorId && v.corredorId === ses.corredorId : !v.asignadoA || v.asignadoA === ses.uid || v.creadoPorId === ses.uid || (v.gestion || {}).uid === ses.uid);
+app.get('/api/crm/sesion', conSesion, (req, res) => res.json({ ok: true, ...sesionDe(req) }));
+
+const pubUsr = u => ({ id: u.id, nombre: u.nombre, email: u.email, perfilId: u.perfilId, corredorId: u.corredorId || '', activo: u.activo !== false, ultimoAcceso: u.ultimoAcceso || 0, demo: !!u.demo });
+const quedaAdmin = (us, ps) => us.some(u => u.activo !== false && ((ps.find(p => p.id === u.perfilId) || {}).permisos || []).includes('usuarios'));
+const idOk = id => /^[A-Za-z0-9_-]{1,60}$/.test(id);
+app.get('/api/crm/usuarios', conSesion, puede('usuarios'), (req, res) => { res.set('Cache-Control', 'no-store'); res.json({ usuarios: USR.u.map(pubUsr), perfiles: USR.p, permisos: PERMISOS, alcances: ALCANCES }); });
+app.put('/api/crm/usuarios/:id', conSesion, puede('usuarios'), asincrono(async (req, res) => {
+  const id = String(req.params.id), b = req.body || {}, act = USR.u.find(x => x.id === id);
+  if (!idOk(id)) return res.status(400).json({ error: 'Usuario no válido.' });
+  const nombre = txt(b.nombre, 80), email = String(b.email || '').trim().toLowerCase().slice(0, 120), clave = String(b.password || '');
+  if (!nombre) return res.status(400).json({ error: 'Escribe el nombre.' });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Escribe un correo válido.' });
+  if (USR.u.some(x => x.id !== id && String(x.email).toLowerCase() === email)) return res.status(400).json({ error: 'Ya hay un usuario con ese correo.' });
+  const p = USR.p.find(x => x.id === b.perfilId); if (!p) return res.status(400).json({ error: 'Elige un perfil.' });
+  let corredorId = '';
+  if (p.alcance === 'corredor') { const cor = (await catalogo()).corredores.find(r => r.id === b.corredorId); if (!cor) return res.status(400).json({ error: 'Elige la corredora de este usuario.' }); corredorId = cor.id; }
+  if ((!act || clave) && clave.length < 8) return res.status(400).json({ error: 'La contraseña debe tener al menos 8 caracteres.' });
+  const { id: _x, ...base } = act || { creadoEn: Date.now(), claveV: 0 };
+  const nuevo = { ...base, nombre, email, perfilId: p.id, corredorId, activo: b.activo !== false, actualizadoEn: Date.now() };
+  if (clave) Object.assign(nuevo, claveHash(clave), { claveV: (base.claveV || 0) + 1 });
+  if (!quedaAdmin([...USR.u.filter(x => x.id !== id), nuevo], USR.p)) return res.status(400).json({ error: 'Debe quedar al menos un usuario activo que pueda administrar usuarios.' });
+  await store.guardar('usuarios', id, nuevo); await cargarUsuarios();
+  if (id === (leerSesion(req) || {}).uid && clave) darSesion(res, { ...nuevo, id });
+  res.json({ ok: true, usuario: pubUsr({ ...nuevo, id }) });
+}));
+app.delete('/api/crm/usuarios/:id', conSesion, puede('usuarios'), asincrono(async (req, res) => {
+  const id = String(req.params.id);
+  if (id === sesionDe(req).uid) return res.status(400).json({ error: 'No puedes eliminar tu propio usuario.' });
+  if (!quedaAdmin(USR.u.filter(x => x.id !== id), USR.p)) return res.status(400).json({ error: 'Debe quedar al menos un usuario activo que pueda administrar usuarios.' });
+  await store.borrar('usuarios', id); await cargarUsuarios(); res.json({ ok: true });
+}));
+app.put('/api/crm/perfiles/:id', conSesion, puede('usuarios'), asincrono(async (req, res) => {
+  const id = String(req.params.id), b = req.body || {}, act = USR.p.find(x => x.id === id);
+  if (!idOk(id)) return res.status(400).json({ error: 'Perfil no válido.' });
+  const nombre = txt(b.nombre, 50), alcance = ALCANCES[b.alcance] ? b.alcance : null, descMax = Math.round(Number(b.descMax));
+  if (!nombre) return res.status(400).json({ error: 'Ponle un nombre al perfil.' });
+  if (USR.p.some(x => x.id !== id && String(x.nombre).toLowerCase() === nombre.toLowerCase())) return res.status(400).json({ error: 'Ya existe un perfil con ese nombre.' });
+  if (!alcance) return res.status(400).json({ error: 'Elige qué cotizaciones ve.' });
+  if (!(descMax >= 0 && descMax <= 30)) return res.status(400).json({ error: 'El descuento máximo debe estar entre 0% y 30%.' });
+  const permisos = Object.keys(PERMISOS).filter(k => (b.permisos || []).includes(k));
+  if (alcance === 'corredor' && USR.u.some(u => u.perfilId === id && !u.corredorId)) return res.status(400).json({ error: 'Hay usuarios con este perfil sin corredora: asígnales una antes.' });
+  const { id: _x, ...base } = act || { creadoEn: Date.now() };
+  const nuevo = { ...base, nombre, alcance, descMax, permisos, actualizadoEn: Date.now() };
+  if (!quedaAdmin(USR.u, [...USR.p.filter(x => x.id !== id), { ...nuevo, id }])) return res.status(400).json({ error: 'Así nadie podría administrar usuarios. Deja este permiso en al menos un perfil con usuarios activos.' });
+  await store.guardar('perfiles', id, nuevo); await cargarUsuarios(); res.json({ ok: true });
+}));
+app.delete('/api/crm/perfiles/:id', conSesion, puede('usuarios'), asincrono(async (req, res) => {
+  const id = String(req.params.id), n = USR.u.filter(u => u.perfilId === id).length;
+  if (n) return res.status(400).json({ error: 'No se puede eliminar: ' + n + (n === 1 ? ' usuario usa' : ' usuarios usan') + ' este perfil.' });
+  await store.borrar('perfiles', id); await cargarUsuarios(); res.json({ ok: true });
+}));
+app.post('/api/crm/clave', conSesion, limitador(10, 15 * 60e3), asincrono(async (req, res) => {
+  const ses = sesionDe(req), u = USR.u.find(x => x.id === ses.uid), b = req.body || {}, nueva = String(b.nueva || '');
+  if (!claveOk(u, b.actual || '')) return res.status(400).json({ error: 'Tu contraseña actual no es correcta.' });
+  if (nueva.length < 8) return res.status(400).json({ error: 'La nueva contraseña debe tener al menos 8 caracteres.' });
+  const { id: _x, ...base } = u, nuevo = { ...base, ...claveHash(nueva), claveV: (u.claveV || 0) + 1, actualizadoEn: Date.now() };
+  await store.guardar('usuarios', u.id, nuevo); await cargarUsuarios(); darSesion(res, { ...nuevo, id: u.id });
+  res.json({ ok: true });
+}));
 
 app.get('/api/crm/datos', conSesion, asincrono(async (req, res) => {
   const [tarifas, listas, cotizadores, corredores, ventas0, config] = await Promise.all(COLECCIONES.map(c => store.listar(c)));
@@ -397,7 +500,8 @@ app.get('/api/crm/datos', conSesion, asincrono(async (req, res) => {
   const ventas = ventas0.filter(v => esSuya(ses, v));
   ventas.sort((a, b) => (b.creadoEn || 0) - (a.creadoEn || 0));
   res.set('Cache-Control', 'no-store');
-  res.json({ sesion: { ...ses, descMax: Precios.GESTION.descMax[ses.rol] }, tarifas, listas, cotizadores: ses.rol === 'corredor' ? cotizadores.filter(c => c.corredorId === ses.corredorId) : cotizadores, corredores, ventas: ventas.slice(0, 800), config: config.find(c => c.id === 'general') || { vigenciaHasta: '2027-03-31' } });
+  const usuarios = USR.u.filter(u => u.activo !== false).map(u => ({ id: u.id, nombre: u.nombre, perfilId: u.perfilId, corredorId: u.corredorId || '' }));
+  res.json({ sesion: ses, usuarios, perfiles: USR.p.map(p => ({ id: p.id, nombre: p.nombre })), tarifas, listas, cotizadores: ses.rol === 'corredor' ? cotizadores.filter(c => c.corredorId === ses.corredorId) : cotizadores, corredores, ventas: ventas.slice(0, 800), config: config.find(c => c.id === 'general') || { vigenciaHasta: '2027-03-31' } });
 }));
 
 /* Gestionar una cotización de auto o flota desde el CRM: plan, deducible, descuento, estado y nota.
@@ -406,9 +510,18 @@ app.put('/api/crm/cotizaciones/:id', conSesion, asincrono(async (req, res) => {
   const ses = sesionDe(req), b = req.body || {};
   const v = await store.obtener('ventas', String(req.params.id));
   if (!v || !['auto', 'flota'].includes(v.producto) || !esSuya(ses, v)) return res.status(404).json({ error: 'No encontramos esa cotización.' });
-  const max = Precios.GESTION.descMax[ses.rol], desc = b.descuentoPct != null ? Math.round(Number(b.descuentoPct)) : null;
-  if (desc != null && !(desc >= 0 && desc <= max)) return res.status(400).json({ error: 'Como ' + rolTxt(ses.rol) + ' puedes aplicar hasta ' + max + '% de descuento. Para más, pide aprobación a tu jefatura.' });
-  const now = Date.now(), historial = [...(v.historial || [])], quien = ses.nombre + ' (' + rolTxt(ses.rol) + ')';
+  if (!ses.permisos.gestionar) return res.status(403).json({ error: 'Tu perfil puede ver cotizaciones, pero no gestionarlas.' });
+  const max = ses.descMax, desc = b.descuentoPct != null ? Math.round(Number(b.descuentoPct)) : null, dPrev = v.producto === 'auto' ? (v.descuentoPct || 0) : (v.descGestionPct || 0);
+  if (desc != null && desc !== dPrev && !(desc >= 0 && desc <= max)) return res.status(400).json({ error: 'Con tu perfil (' + ses.perfilNombre + ') puedes aplicar hasta ' + max + '% de descuento. Para más, pide aprobación a tu jefatura.' });
+  const now = Date.now(), historial = [...(v.historial || [])], quien = ses.nombre + ' (' + ses.perfilNombre + ')';
+  let asig = null;
+  if (b.asignadoA !== undefined && String(b.asignadoA || '') !== String(v.asignadoA || '')) {
+    if (!ses.permisos.asignar) return res.status(403).json({ error: 'Tu perfil no permite mover cotizaciones a otra persona.' });
+    const dest = b.asignadoA ? USR.u.find(u => u.id === String(b.asignadoA) && u.activo !== false) : null;
+    if (b.asignadoA && !dest) return res.status(400).json({ error: 'Ese usuario no existe o está inactivo.' });
+    asig = { asignadoA: dest ? dest.id : '', asignadoNombre: dest ? dest.nombre : '' };
+    historial.push({ t: now, ev: quien + (dest ? ' asignó la cotización a ' + dest.nombre : ' dejó la cotización sin asignar') });
+  }
   let cambios;
   if (v.producto === 'auto') {
     const d = desc != null ? desc : (v.descuentoPct || 0);
@@ -423,36 +536,50 @@ app.put('/api/crm/cotizaciones/:id', conSesion, asincrono(async (req, res) => {
   if (b.estado && EST.includes(b.estado) && b.estado !== v.estado) { cambios.estado = b.estado; historial.push({ t: now, ev: quien + ' cambió el estado a «' + b.estado + '»' }); }
   if (b.accion === 'enviar') { historial.push({ t: now, ev: quien + ' envió la cotización al cliente (' + (b.medio === 'whatsapp' ? 'WhatsApp' : b.medio === 'correo' ? 'correo' : 'enlace copiado') + ')' }); if (!cambios.estado && ['cotizado', 'guardo', 'solicitud', 'evaluacion'].includes(v.estado)) cambios.estado = v.producto === 'flota' ? 'propuesta' : 'guardo'; }
   const notas = [...(v.notas || [])]; if (txt(b.nota)) notas.push({ t: now, txt: txt(b.nota, 500), por: quien });
-  const gestion = { nombre: ses.nombre, rol: ses.rol, corredorId: ses.corredorId || (v.gestion || {}).corredorId || '', en: now };
-  const nueva = { ...v, ...cambios, gestion, historial, notas, actualizadoEn: now };
+  const gestion = { nombre: ses.nombre, rol: ses.rol, perfil: ses.perfilNombre, uid: ses.uid, corredorId: ses.corredorId || (v.gestion || {}).corredorId || '', en: now };
+  const nueva = { ...v, ...cambios, ...(asig || {}), gestion, historial, notas, actualizadoEn: now };
   await store.guardar('ventas', v.id, nueva);
   res.json(nueva);
 }));
 
 const docValido = (col, id) => COLECCIONES.includes(col) && /^[A-Za-z0-9_-]{1,120}$/.test(id) && (col !== 'config' || id === 'general');
-app.put('/api/crm/doc/:col/:id', conSesion, soloEjecutivo, asincrono(async (req, res) => {
-  const { col, id } = req.params, data = (req.body || {}).data;
+/* Qué permiso pide cada colección del catálogo. */
+const PERM_COL = { tarifas: 'listas', listas: 'listas', config: 'listas', cotizadores: 'campanas', corredores: 'corredores', ventas: 'gestionar' };
+app.put('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+  const { col, id } = req.params, data = (req.body || {}).data, ses = sesionDe(req);
   if (!docValido(col, id) || !data || typeof data !== 'object') return res.status(400).json({ error: 'Documento no válido' });
+  if (!ses.permisos[PERM_COL[col]] || (col === 'ventas' && ses.alcance !== 'todo')) return res.status(403).json({ error: 'Tu perfil no permite hacer este cambio. Pídeselo a un administrador.' });
   await store.guardar(col, id, data);
   if (col !== 'ventas') invalidar();
   res.json({ ok: true });
 }));
 app.patch('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
-  const { col, id } = req.params, data = (req.body || {}).data;
+  const { col, id } = req.params, data = (req.body || {}).data, ses = sesionDe(req);
   if (!docValido(col, id) || !data || typeof data !== 'object') return res.status(400).json({ error: 'Documento no válido' });
   const actual = await store.obtener(col, id);
   if (!actual) return res.status(404).json({ error: 'No existe' });
-  const ses = sesionDe(req);
-  if (ses.rol !== 'ejecutivo' && (col !== 'ventas' || !esSuya(ses, actual))) return res.status(403).json({ error: 'Esto solo lo puede cambiar un ejecutivo de Bolívar.' });
+  if (!ses.permisos[PERM_COL[col]] || (col === 'ventas' && !esSuya(ses, actual))) return res.status(403).json({ error: 'Tu perfil no permite hacer este cambio. Pídeselo a un administrador.' });
   const nuevo = { ...actual, ...data };
-  if (col === 'ventas' && data.estado === 'pagado' && !actual.pagadoEn) nuevo.pagadoEn = Date.now();
+  if (col === 'ventas') {
+    delete nuevo.asignadoA; delete nuevo.asignadoNombre;
+    if (actual.asignadoA) nuevo.asignadoA = actual.asignadoA; if (actual.asignadoNombre) nuevo.asignadoNombre = actual.asignadoNombre;
+    if (data.asignadoA !== undefined && String(data.asignadoA || '') !== String(actual.asignadoA || '')) {
+      if (!ses.permisos.asignar) return res.status(403).json({ error: 'Tu perfil no permite mover cotizaciones a otra persona.' });
+      const dest = data.asignadoA ? USR.u.find(u => u.id === String(data.asignadoA) && u.activo !== false) : null;
+      if (data.asignadoA && !dest) return res.status(400).json({ error: 'Ese usuario no existe o está inactivo.' });
+      nuevo.asignadoA = dest ? dest.id : ''; nuevo.asignadoNombre = dest ? dest.nombre : '';
+      nuevo.historial = [...(nuevo.historial || []), { t: Date.now(), ev: ses.nombre + ' (' + ses.perfilNombre + ')' + (dest ? ' asignó la cotización a ' + dest.nombre : ' dejó la cotización sin asignar') }];
+    }
+    if (data.estado === 'pagado' && !actual.pagadoEn) nuevo.pagadoEn = Date.now();
+  }
   await store.guardar(col, id, nuevo);
   if (col !== 'ventas') invalidar();
   res.json({ ok: true });
 }));
-app.delete('/api/crm/doc/:col/:id', conSesion, soloEjecutivo, asincrono(async (req, res) => {
-  const { col, id } = req.params;
+app.delete('/api/crm/doc/:col/:id', conSesion, asincrono(async (req, res) => {
+  const { col, id } = req.params, ses = sesionDe(req);
   if (!docValido(col, id)) return res.status(400).json({ error: 'Documento no válido' });
+  if (!ses.permisos.borrar || !ses.permisos[PERM_COL[col]] || (col === 'ventas' && ses.alcance !== 'todo')) return res.status(403).json({ error: 'Tu perfil no permite eliminar esto. Pídeselo a un administrador.' });
   await store.borrar(col, id);
   if (col !== 'ventas') invalidar();
   res.json({ ok: true });
@@ -475,6 +602,6 @@ async function sembrar() {
   }
   console.log('Datos de ejemplo cargados.');
 }
-store.iniciar().then(sembrar).then(() => {
+store.iniciar().then(sembrar).then(sembrarUsuarios).then(() => {
   app.listen(PORT, () => console.log(`Bolívar Seguros en el puerto ${PORT} (almacén: ${store.tipo})`));
 }).catch(e => { console.error('No se pudo iniciar', e); process.exit(1); });

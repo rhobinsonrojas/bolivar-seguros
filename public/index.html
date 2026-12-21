@@ -868,6 +868,25 @@ table.t td.r,table.t th.r{text-align:right}
 .sw input:focus-visible+i{outline:2px solid var(--brand);outline-offset:2px}
 .sw input:disabled+i{opacity:.4}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}
+.demoU{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.demoU .lbl{margin:0 0 8px}
+.demoU #demoUL{display:grid;gap:6px}
+.demoU .chip{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--alu);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.demoU .chip:hover{border-color:var(--brand)}
+.demoU .hint{margin:8px 0 0}
+.quien .linkbtn{display:block;margin-top:6px;font-size:13px;padding:0}
+.pc{display:flex;flex-direction:column;min-width:0}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc h3{font-size:18px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .meta{font-size:14px;color:var(--mut);margin:6px 0 4px;min-height:2.6em}
+.pc .dmax{font-size:14px;margin:0 0 10px}
+.pc .perms{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px;font-size:14px}
+.pc .perms li{display:flex;gap:8px;align-items:baseline}
+.pc .perms li::before{content:"✓";color:var(--ok);font-weight:700;width:14px;flex:none}
+.pc .perms li.no{color:var(--mut);text-decoration:line-through}
+.pc .perms li.no::before{content:"–";color:var(--mut)}
+.pc .acts1{margin-top:auto}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 16px}
 .tchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;cursor:pointer}
 .tchip input{accent-color:var(--brand);width:16px;height:16px;margin:0}
 .tchip:has(input:not(:checked)){color:var(--mut);background:var(--alu);text-decoration:line-through}
@@ -881,11 +900,11 @@ table.t td.r,table.t th.r{text-align:right}
     <form id="fLogin" class="box" novalidate>
       <div class="logo" style="margin-bottom:18px"><i aria-hidden="true"></i>Bolívar <span>CRM</span></div>
       <h2 id="loginT" style="font-size:24px;margin-bottom:6px">Entrar al CRM</h2>
-      <p class="hint" style="margin-bottom:18px">Para ejecutivos de Bolívar y corredores. Un corredor ve solo sus cotizaciones y ventas.</p>
-      <div class="fld"><label for="loginRol">Entras como</label><select class="inp" id="loginRol"><option value="ejecutivo">Ejecutivo de Bolívar</option></select></div>
-      <div class="fld"><label for="loginNom">Tu nombre <span class="opt">(aparece en el historial de cada cotización)</span></label><input class="inp" id="loginNom" autocomplete="name" placeholder="Ej.: Carolina Pérez"></div>
+      <p class="hint" style="margin-bottom:18px">Entra con tu correo y tu contraseña. Lo que ves y lo que puedes cambiar depende de tu perfil.</p>
+      <div class="fld"><label for="loginMail">Correo</label><input class="inp" id="loginMail" type="email" autocomplete="username" required placeholder="nombre@empresa.cl"></div>
       <div class="fld"><label for="loginPass">Contraseña</label><input class="inp" id="loginPass" type="password" autocomplete="current-password" required><p class="msg err" id="loginMsg"></p></div>
       <button class="btn acc" type="submit" style="width:100%">Entrar</button>
+      <div class="demoU" id="demoU" hidden><p class="lbl">Usuarios de prueba</p><div id="demoUL"></div><p class="hint">Todos parten con la contraseña del CRM que ya tienes. Cámbiala después en «Cambiar mi contraseña».</p></div>
       <p style="margin:16px 0 0;text-align:center"><a class="linkbtn" href="#inicio">Volver al sitio</a></p>
     </form>
   </section>
@@ -903,6 +922,8 @@ table.t td.r,table.t th.r{text-align:right}
       <button class="tab" role="tab" data-t="lflota" aria-selected="false">Cotizaciones de flotas <span class="cnt" id="cntFlota"></span></button>
       <div class="grp" id="grpRed">Red comercial</div>
       <button class="tab" role="tab" data-t="corredores" aria-selected="false">Corredores <span class="cnt" id="cntCor"></span></button>
+      <div class="grp" id="grpAdm">Administración</div>
+      <button class="tab" role="tab" data-t="usuarios" aria-selected="false">Usuarios y perfiles <span class="cnt" id="cntUsr"></span></button>
       <div class="quien" id="crmQuien"></div>
       <div class="mode" id="modeTxt">Conectando…</div>
       <a class="tab" href="#inicio" id="navCot" style="color:var(--mut);text-decoration:none">Ver el sitio</a>
@@ -974,6 +995,15 @@ table.t td.r,table.t th.r{text-align:right}
         <p class="hint" style="margin-top:12px">El precio que paga el cliente sale en este orden: precios propios de la campaña, la lista que eligió la campaña, la lista de su corredor y, al final, la lista general. Después se aplica el descuento de la campaña. Un tipo apagado en la lista general no se vende en ninguna parte; apagado en otra lista, solo deja de venderse donde se usa esa lista.</p>
       </section>
 
+      <!-- Usuarios y perfiles -->
+      <section class="pane" id="t-usuarios" hidden>
+        <div class="ph"><div><h2>Usuarios y perfiles</h2><p>Cada persona entra con su correo y su contraseña. Su perfil define qué cotizaciones ve, cuánto descuento puede dar y qué puede crear, editar, mover o eliminar.</p></div>
+          <div class="actions" style="margin:0"><button class="btn ghost" type="button" id="newPerf">Nuevo perfil</button><button class="btn acc" type="button" id="newUsr">Nuevo usuario</button></div></div>
+        <div class="box" style="margin-bottom:18px"><h3 style="margin:0 0 12px;font-size:18px">Usuarios</h3><div class="scroll"><table class="t"><thead><tr><th>Nombre</th><th>Correo</th><th>Perfil</th><th>Corredora</th><th>Último acceso</th><th>Estado</th></tr></thead><tbody id="usrtb"></tbody></table></div></div>
+        <div class="anh"><h3>Perfiles</h3><p class="lg">Toca «Editar perfil» para cambiar sus permisos. El cambio corre desde la próxima acción de cada usuario.</p></div>
+        <div class="cards" id="perfCards"></div>
+      </section>
+
       <!-- Auto y flotas -->
       <section class="pane" id="t-leads" hidden>
         <div class="ph"><div><h2 id="leadsTit">Cotizaciones de auto</h2><p>Hechas en el sitio o por el equipo. Toca una para continuarla: cambia el plan o el deducible, aplica un descuento y envíasela al cliente.</p></div><div class="actions" style="margin:0"><a class="btn acc sm" href="#auto" id="leadsNew">Cotizar auto para un cliente</a></div></div>
@@ -982,6 +1012,7 @@ table.t td.r,table.t th.r{text-align:right}
           <input class="inp" id="lq" type="search" placeholder="Buscar por patente, nombre, empresa o folio" aria-label="Buscar">
           <select class="inp" id="lp" aria-label="Producto" hidden><option value="auto">Seguro de auto</option><option value="flota">Miniflotas</option></select>
           <select class="inp" id="le" aria-label="Estado"><option value="">Todos los estados</option></select>
+          <select class="inp" id="la" aria-label="A cargo de"><option value="">Todos los responsables</option></select>
         </div>
         <div class="scroll"><table class="t"><thead><tr><th>Folio</th><th>Fecha</th><th>Producto</th><th>Cliente</th><th>Detalle</th><th>Origen</th><th class="r">Prima al mes</th><th>Estado</th></tr></thead><tbody id="ltb"></tbody></table></div>
       </section>
@@ -1057,7 +1088,10 @@ table.t tfoot td{padding:11px 12px;background:var(--alu)}
   <div class="dh"><div><h3 id="dvT"></h3><div id="dvSub" class="hint"></div></div><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
   <div class="db">
     <dl class="kv" id="dvKv"></dl>
-    <div class="fld"><label for="dvEstado">Estado</label><select class="inp" id="dvEstado"></select></div>
+    <div class="row2">
+      <div class="fld"><label for="dvEstado">Estado</label><select class="inp" id="dvEstado"></select></div>
+      <div class="fld"><label for="dvAsig">A cargo de</label><select class="inp" id="dvAsig"></select></div>
+    </div>
     <div class="fld"><label for="dvNota">Agregar nota</label><textarea class="inp" id="dvNota" rows="2" placeholder="Ej.: Llamé, dice que paga hoy en la tarde"></textarea></div>
     <div class="actions" style="margin:0 0 18px"><button class="btn sm" type="button" id="dvSave">Guardar estado y nota</button><button class="btn sm ghost" type="button" id="dvCopy">Copiar mensaje de seguimiento</button><button class="btn sm ghost" type="button" id="dvDel" style="margin-left:auto;color:var(--bad)">Eliminar cotización</button></div>
     <p class="lbl" style="margin:0 0 8px">Historial</p>
@@ -1223,8 +1257,9 @@ table.t tfoot td{padding:11px 12px;background:var(--alu)}
       <div class="gprev" id="gPrev" aria-live="polite"></div>
       <div class="row2">
         <div class="fld"><label for="dlLEstado">Estado</label><select class="inp" id="dlLEstado"></select></div>
-        <div class="fld"><label for="dlLNota">Nota interna</label><textarea class="inp" id="dlLNota" rows="1" placeholder="Ej.: Llamé, agendamos inspección el jueves"></textarea></div>
+        <div class="fld"><label for="gAsig">A cargo de</label><select class="inp" id="gAsig"></select><p class="hint" id="gAsigHint"></p></div>
       </div>
+      <div class="fld"><label for="dlLNota">Nota interna</label><textarea class="inp" id="dlLNota" rows="1" placeholder="Ej.: Llamé, agendamos inspección el jueves"></textarea></div>
       <p class="msg" id="gMsg"></p>
       <div class="actions" style="margin:0"><button class="btn sm" type="button" id="dlLSave">Guardar cambios</button></div>
       <p class="lbl" style="margin:16px 0 6px">Enviar al cliente</p>
@@ -1234,6 +1269,51 @@ table.t tfoot td{padding:11px 12px;background:var(--alu)}
     <p class="lbl" style="margin:0 0 8px">Historial</p>
     <ul class="tl" id="dlLTl"></ul>
   </div>
+</dialog>
+<dialog id="dUsr" aria-labelledby="duT">
+  <form id="fUsr" novalidate>
+    <div class="dh"><h3 id="duT">Nuevo usuario</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="db">
+      <div class="row2">
+        <div class="fld"><label for="uNom">Nombre y apellido</label><input class="inp" id="uNom" autocomplete="off" required></div>
+        <div class="fld"><label for="uMail">Correo (con este entra)</label><input class="inp" id="uMail" type="email" autocomplete="off" required></div>
+      </div>
+      <div class="fld"><label for="uPerf">Perfil</label><select class="inp" id="uPerf"></select><p class="hint" id="uPerfHint"></p></div>
+      <div class="fld" id="uCorWrap" hidden><label for="uCor">Corredora</label><select class="inp" id="uCor"></select><p class="hint">Este usuario verá solo las cotizaciones de esta corredora.</p></div>
+      <div class="fld"><label for="uPass" id="uPassLbl">Contraseña inicial</label><input class="inp" id="uPass" type="password" autocomplete="new-password"><p class="hint" id="uPassHint"></p></div>
+      <label class="check"><input type="checkbox" id="uAct" checked><span>Activo<small>Un usuario inactivo no puede entrar, pero su historial se mantiene.</small></span></label>
+      <p class="msg err" id="uMsg"></p>
+    </div>
+    <div class="df"><button class="btn ghost" type="button" id="uDel" hidden style="margin-right:auto">Eliminar usuario</button><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn acc" type="submit">Guardar usuario</button></div>
+  </form>
+</dialog>
+<dialog id="dPerf" class="wide" aria-labelledby="dpfT">
+  <form id="fPerf" novalidate>
+    <div class="dh"><h3 id="dpfT">Nuevo perfil</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="db">
+      <div class="row2">
+        <div class="fld"><label for="pNom">Nombre del perfil</label><input class="inp" id="pNom" required placeholder="Ej.: Supervisor de ventas"></div>
+        <div class="fld"><label for="pDesc">Descuento máximo que puede dar (%)</label><input class="inp num" id="pDesc" type="number" min="0" max="30" step="1"></div>
+      </div>
+      <p class="lbl">Qué cotizaciones ve</p>
+      <div id="pAlc"></div>
+      <p class="lbl" style="margin-top:14px">Qué puede hacer</p>
+      <div id="pPerms" class="pgrid"></div>
+      <p class="msg err" id="pMsg"></p>
+    </div>
+    <div class="df"><button class="btn ghost" type="button" id="pDel" hidden style="margin-right:auto">Eliminar perfil</button><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn acc" type="submit">Guardar perfil</button></div>
+  </form>
+</dialog>
+<dialog id="dClave" aria-labelledby="dclT">
+  <form id="fClave" novalidate>
+    <div class="dh"><h3 id="dclT">Cambiar mi contraseña</h3><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="db">
+      <div class="fld"><label for="clAct">Contraseña actual</label><input class="inp" id="clAct" type="password" autocomplete="current-password"></div>
+      <div class="fld"><label for="clNue">Nueva contraseña</label><input class="inp" id="clNue" type="password" autocomplete="new-password"><p class="hint">Mínimo 8 caracteres. Se cierran tus otras sesiones abiertas.</p></div>
+      <p class="msg err" id="clMsg"></p>
+    </div>
+    <div class="df"><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn acc" type="submit">Cambiar contraseña</button></div>
+  </form>
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -1330,7 +1410,7 @@ function aplicarCatalogo(c){
   if(c.config) S.config={...DEFAULT_CONFIG,...c.config};
 }
 async function cargarCatalogo(){
-  try{ aplicarCatalogo(await api('/api/catalogo')); S.loaded=true; fillTipoSelect(); applyCot(); homeInfo(); llenarRoles(); }
+  try{ aplicarCatalogo(await api('/api/catalogo')); S.loaded=true; fillTipoSelect(); applyCot(); homeInfo(); }
   catch(e){ console.error(e); S.loaded=true; toast('No pudimos cargar los precios. Revisa tu conexión y recarga la página.'); }
 }
 let SES=false, POLL=null, PEND_LEAD=null;
@@ -1339,23 +1419,44 @@ function guardarSes(x){ try{ if(x) sessionStorage.setItem('bs_ses',JSON.stringif
 const ROL_TXT = r => r==='corredor' ? 'corredor' : 'ejecutivo';
 function pintarAsist(){
   const x=sesGuardada();
-  document.querySelectorAll('[data-asist]').forEach(el=>{ el.hidden=!x; if(x) el.querySelector('span').innerHTML='<b>Cotización asistida.</b> Cotizas para un cliente como '+esc(x.nombre)+' ('+ROL_TXT(x.rol)+'). Queda a tu nombre en el CRM.'; });
+  document.querySelectorAll('[data-asist]').forEach(el=>{ el.hidden=!x; if(x) el.querySelector('span').innerHTML='<b>Cotización asistida.</b> Cotizas para un cliente como '+esc(x.nombre)+' ('+esc(x.perfilNombre||ROL_TXT(x.rol))+'). Queda a tu nombre en el CRM.'; });
   $('aConsWrap').querySelector('span').textContent = x ? 'El cliente autorizó revisar su historial de siniestros con su RUT y que lo contactemos por esta cotización.' : 'Autorizo a Bolívar Seguros a revisar mi historial de siniestros con mi RUT y a contactarme por esta cotización.';
   $('fConsWrap').querySelector('span').textContent = x ? 'El cliente autorizó revisar el historial de siniestros de la empresa y que lo contactemos por esta cotización.' : 'Autorizo a Bolívar Seguros a revisar el historial de siniestros de la empresa y a contactarme por esta cotización.';
 }
-function llenarRoles(){ const sel=$('loginRol'), v=sel.value; sel.innerHTML='<option value="ejecutivo">Ejecutivo de Bolívar</option>'+(S.corredores||[]).filter(r=>r.activo!==false).map(r=>'<option value="cor:'+esc(r.id)+'">Corredor · '+esc(r.nombre)+'</option>').join(''); if([...sel.options].some(o=>o.value===v)) sel.value=v; }
-function mostrarLogin(){ SES=false; clearInterval(POLL); guardarSes(null); llenarRoles(); $('crmApp').hidden=true; $('crmLogin').hidden=false; setTimeout(()=>$('loginPass').focus(),50); }
+async function llenarRoles(){
+  try{ const ord=['Administrador','Jefatura comercial','Ejecutivo de ventas','Corredor'], l=(await api('/api/login/demo')).sort((a,b)=>((ord.indexOf(a.perfil)+5)%5)-((ord.indexOf(b.perfil)+5)%5)); $('demoU').hidden=!l.length;
+    $('demoUL').innerHTML=l.map(u=>'<button class="chip" type="button" data-mail="'+esc(u.email)+'"><b>'+esc(u.perfil)+'</b> '+esc(u.email)+'</button>').join('');
+    $('demoUL').querySelectorAll('[data-mail]').forEach(b=>b.addEventListener('click',()=>{ $('loginMail').value=b.dataset.mail; $('loginPass').focus(); }));
+  }catch(e){ $('demoU').hidden=true; }
+}
+function mostrarLogin(){ SES=false; clearInterval(POLL); guardarSes(null); llenarRoles(); $('crmApp').hidden=true; $('crmLogin').hidden=false; setTimeout(()=>($('loginMail').value?$('loginPass'):$('loginMail')).focus(),50); }
+const ALC_TXT={todo:'Ve todas las cotizaciones',asignadas:'Ve las suyas y las que no tienen dueño',corredor:'Ve solo las de su corredora'};
+const PERM_TXT={gestionar:'Gestionar cotizaciones',asignar:'Mover cotizaciones a otra persona',campanas:'Crear y editar campañas',listas:'Listas de precios, vigencia y UF',corredores:'Corredores y comisiones',borrar:'Eliminar cosas',usuarios:'Usuarios y perfiles'};
+const PERM_DESC={gestionar:'Continuar cotizaciones, cambiar plan, deducible, descuento, estado y notas.',asignar:'Asignar una cotización a otro usuario o dejarla sin dueño.',campanas:'Crear, editar y duplicar campañas y sus enlaces.',listas:'Cambiar precios, encender o apagar tipos, la vigencia y el valor de la UF.',corredores:'Crear corredores y cambiar su lista, tipos y comisiones.',borrar:'Eliminar campañas, listas, corredores y cotizaciones SOAP.',usuarios:'Crear usuarios, cambiar perfiles y permisos.'};
+const ALC_DESC={todo:'Para jefaturas y administración.',asignadas:'Las asignadas a él, las que creó y las que aún no tienen dueño.',corredor:'Solo las cotizaciones y ventas de la corredora del usuario.'};
+const PERM = k => !!((S.ses||{}).permisos||{})[k];
 function aplicarSesion(x){
   S.ses=x; guardarSes(x);
-  const cor=x.rol==='corredor';
-  ['cotizadores','corredores','precios'].forEach(t=>{ const b=document.querySelector('.tab[data-t="'+t+'"]'); if(b) b.hidden=cor; });
-  $('grpRed').hidden=cor; if(cor && ['cotizadores','corredores','precios'].includes(TAB)){ TAB='lauto'; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t==='lauto'))); }
-  $('crmQuien').innerHTML='<b>'+esc(x.nombre)+'</b>'+(cor?'Corredor · ve solo lo suyo':'Ejecutivo de Bolívar')+' · descuento hasta '+x.descMax+'%';
+  const hide={cotizadores:!PERM('campanas'), precios:!PERM('listas'), corredores:!PERM('corredores'), usuarios:!PERM('usuarios')};
+  Object.entries(hide).forEach(([t,h])=>{ const b=document.querySelector('.tab[data-t="'+t+'"]'); if(b) b.hidden=h; });
+  $('grpRed').hidden=hide.corredores; $('grpAdm').hidden=hide.usuarios;
+  if(hide[TAB]){ TAB='resumen'; document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t==='resumen'))); }
+  $('dvDel').hidden=!(PERM('borrar') && x.alcance==='todo');
+  $('crmQuien').innerHTML='<b>'+esc(x.nombre)+'</b>'+esc(x.perfilNombre)+' · '+esc((ALC_TXT[x.alcance]||'').toLowerCase())+' · descuento hasta '+x.descMax+'%<button class="linkbtn" type="button" data-clave>Cambiar mi contraseña</button>';
+}
+$('crmQuien').addEventListener('click',e=>{ if(e.target.closest('[data-clave]')) openClave(); });
+const usrNom = id => ((S.usuarios||[]).find(u=>u.id===id)||{}).nombre || '';
+const asigTxt = v => v.asignadoA ? 'A cargo de '+(usrNom(v.asignadoA)||v.asignadoNombre||'otro usuario') : 'Sin asignar';
+function asigOpts(sel, v){
+  const us=(S.usuarios||[]).slice().sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre)));
+  const cur=v.asignadoA||''; const extra = cur && !us.some(u=>u.id===cur) ? '<option value="'+esc(cur)+'">'+esc(v.asignadoNombre||'Usuario inactivo')+'</option>' : '';
+  $(sel).innerHTML='<option value="">Sin asignar</option>'+extra+us.map(u=>'<option value="'+esc(u.id)+'">'+esc(u.nombre)+(u.id===(S.ses||{}).uid?' (tú)':'')+'</option>').join('');
+  $(sel).value=cur; $(sel).disabled=!PERM('asignar');
 }
 async function cargarCrm(){
   try{
     const d = await api('/api/crm/datos');
-    aplicarCatalogo(d); if(d.sesion) aplicarSesion(d.sesion); const todas=d.ventas||[]; S.ventas=todas.filter(v=>!v.producto||v.producto==='soap'); S.leads=todas.filter(v=>v.producto==='auto'||v.producto==='flota'); S.loaded=true;
+    aplicarCatalogo(d); S.usuarios=d.usuarios||[]; if(d.sesion) aplicarSesion(d.sesion); const todas=d.ventas||[]; S.ventas=todas.filter(v=>!v.producto||v.producto==='soap'); S.leads=todas.filter(v=>v.producto==='auto'||v.producto==='flota'); S.loaded=true;
     SES=true; $('crmLogin').hidden=true; $('crmApp').hidden=false;
     setMode('Conectado a la base del servidor. Se actualiza cada 20 segundos.');
     onData('ventas');
@@ -1365,11 +1466,11 @@ async function cargarCrm(){
 async function entrarCrm(){ if(SES){ renderCrm(); return; } await cargarCrm(); if(SES){ clearInterval(POLL); POLL=setInterval(()=>{ if(!$('v-crm').hidden && SES && !document.querySelector('dialog[open]')) cargarCrm(); },20000); } }
 $('fLogin').addEventListener('submit',async e=>{
   e.preventDefault(); msg('loginMsg','');
-  const rv=$('loginRol').value, cor=rv.startsWith('cor:');
-  try{ await api('/api/login',{method:'POST',body:{password:$('loginPass').value, rol:cor?'corredor':'ejecutivo', corredorId:cor?rv.slice(4):'', nombre:$('loginNom').value.trim()}}); $('loginPass').value=''; SES=false; await entrarCrm(); }
+  if(!$('loginMail').value.trim()){ msg('loginMsg','Escribe tu correo.','err'); $('loginMail').focus(); return; }
+  try{ await api('/api/login',{method:'POST',body:{email:$('loginMail').value.trim(), password:$('loginPass').value}}); $('loginPass').value=''; SES=false; await entrarCrm(); }
   catch(err){ msg('loginMsg',err.message||'No se pudo entrar.','err'); $('loginPass').select(); }
 });
-$('logoutBtn').addEventListener('click',async ()=>{ try{ await api('/api/logout',{method:'POST'}); }catch(e){} S.ventas=[]; S.leads=[]; S.ses=null; $('loginNom').value=''; document.querySelectorAll('.tab[data-t]').forEach(b=>b.hidden=false); mostrarLogin(); });
+$('logoutBtn').addEventListener('click',async ()=>{ try{ await api('/api/logout',{method:'POST'}); }catch(e){} S.ventas=[]; S.leads=[]; S.ses=null; document.querySelectorAll('.tab[data-t]').forEach(b=>b.hidden=false); mostrarLogin(); });
 
 /* ---------- Rutas ---------- */
 function route(){
@@ -1661,10 +1762,10 @@ function inPeriod(v){ if(!DAYS) return true; const from = DAYS===1 ? new Date(ne
 function cotName(code){ const c=cotByCode(code); return c?c.nombre:(code==='web'?DEFAULT_COT.nombre:code); }
 function renderCrm(){
   const pane={lauto:'leads',lflota:'leads'}[TAB]||TAB;
-  ['resumen','ventas','cotizadores','corredores','precios','leads'].forEach(t=>$('t-'+t).hidden = t!==pane);
+  ['resumen','ventas','cotizadores','corredores','precios','leads','usuarios'].forEach(t=>$('t-'+t).hidden = t!==pane);
   $('cntVentas').textContent=S.ventas.length||''; $('cntCot').textContent=S.cotizadores.length||''; $('cntCor').textContent=S.corredores.length||''; $('cntListas').textContent=S.listas.length?S.listas.length+1:'';
   const na=S.leads.filter(v=>v.producto==='auto').length, nf=S.leads.length-na; $('cntAuto').textContent=na||''; $('cntFlota').textContent=nf||'';
-  ({resumen:rResumen,ventas:rVentas,cotizadores:rCots,corredores:rCors,precios:rPrecios,lauto:rLeads,lflota:rLeads})[TAB]();
+  ({resumen:rResumen,ventas:rVentas,cotizadores:rCots,corredores:rCors,precios:rPrecios,lauto:rLeads,lflota:rLeads,usuarios:rUsuarios})[TAB]();
 }
 const AN_WON={soap:v=>v.estado==='pagado', auto:v=>['quiere_contratar','inspeccion','emitido'].includes(v.estado), flota:v=>['solicitud','evaluacion','propuesta','inspeccion','emitido'].includes(v.estado)};
 const ANIO_ORD=['2024 o más nuevo','2019 a 2023','2014 a 2018','2009 a 2013','2008 o anterior','Sin año'];
@@ -1673,8 +1774,8 @@ const corDe=v=>v.corredorId || (v.gestion&&v.gestion.corredorId) || ((cotByCode(
 const campDe=v=>PROD==='soap' ? cotName(v.cotizador||'web') : (v.cotizador==='crm' ? 'Cotización asistida (CRM)' : v.gestion ? 'Sitio, gestionada en el CRM' : 'Sitio web directo');
 function unidades(V){
   const won=AN_WON[PROD];
-  if(PROD==='flota') return V.flatMap(v=>(v.vehiculos||[]).map((x,i)=>({x, w:won(v), m:((v.items||[])[i]||{}).mensual||0, cor:corDe(v), camp:campDe(v), tipoN:TIPOS_AUTO[x.tipo]||x.tipo, rubro:FL.rubros[(v.empresa||{}).rubro]||(v.empresa||{}).rubro})));
-  return V.map(v=>{ const x=v.vehiculo||{}; return {x, w:won(v), m:v.total||0, cor:corDe(v), camp:campDe(v), tipoN: PROD==='soap'?((tarifa(x.tipo)||{}).nombre||x.tipo):(TIPOS_AUTO[x.tipo]||x.tipo)}; });
+  if(PROD==='flota') return V.flatMap(v=>(v.vehiculos||[]).map((x,i)=>({x, w:won(v), m:((v.items||[])[i]||{}).mensual||0, cor:corDe(v), camp:campDe(v), tipoN:TIPOS_AUTO[x.tipo]||x.tipo, rubro:FL.rubros[(v.empresa||{}).rubro]||(v.empresa||{}).rubro, asig:v.asignadoA?(usrNom(v.asignadoA)||v.asignadoNombre||'Otro'):'Sin asignar'})));
+  return V.map(v=>{ const x=v.vehiculo||{}; return {x, w:won(v), m:v.total||0, asig:v.asignadoA?(usrNom(v.asignadoA)||v.asignadoNombre||'Otro'):'Sin asignar', cor:corDe(v), camp:campDe(v), tipoN: PROD==='soap'?((tarifa(x.tipo)||{}).nombre||x.tipo):(TIPOS_AUTO[x.tipo]||x.tipo)}; });
 }
 function grupo(U,keyFn,opt){
   opt=opt||{}; const g={}; U.forEach(u=>{ const k=keyFn(u)||'Sin dato'; const o=g[k]=g[k]||{n:0,w:0,m:0}; o.n++; if(u.w){ o.w++; o.m+=u.m; } });
@@ -1729,6 +1830,7 @@ function rResumen(){
   const U=unidades(PROD==='soap'?V.filter(v=>v.estado!=='ya_tiene_soap'):V), unid=PROD==='flota'?'vehículos cotizados':'cotizaciones', gan={soap:'pagadas',auto:'quieren contratar',flota:'pidieron propuesta'}[PROD];
   $('anLeg').innerHTML='<span><i style="background:#b9dcef"></i>'+esc(unid)+'</span><span><i style="background:var(--brand)"></i>'+esc(gan)+'</span><span>Cifra: '+esc(gan)+' de '+esc(unid)+' · conversión · prima '+(PROD==='soap'?'pagada':'al mes')+' en pesos y UF</span>';
   const boxes=[['Por marca',u=>u.x.marca],['Por modelo',u=>[u.x.marca,u.x.modelo].filter(Boolean).join(' ')],['Por tipo de vehículo',u=>u.tipoN],['Por año del vehículo',u=>anioRango(u.x.anio),{sort:(a,b)=>ANIO_ORD.indexOf(a[0])-ANIO_ORD.indexOf(b[0]),top:9}],['Por corredor',u=>u.cor?((corById(u.cor)||{}).nombre||u.cor):'Bolívar directo'],[PROD==='soap'?'Por campaña':'Por origen',u=>u.camp]];
+  boxes.push(['Por responsable',u=>u.asig]);
   if(PROD==='flota') boxes.push(['Por rubro de la empresa',u=>u.rubro]);
   $('anal').innerHTML = boxes.map(b=>'<div class="box"><h3>'+esc(b[0])+'</h3>'+barras(grupo(U,b[1],b[2]))+'</div>').join('');
 }
@@ -1751,7 +1853,7 @@ function openVenta(id){
   $('dvSub').textContent=cotName(v.cotizador)+' · '+fdate(v.creadoEn)+(v.ejemplo?' · dato de ejemplo':'');
   $('dvKv').innerHTML=[['Cliente',[o.nombres,o.ap1,o.ap2].filter(Boolean).join(' ')||'Sin datos aún'],['RUT',o.rut||'—'],['Correo',o.email||'—'],['Celular',o.celular||'—'],['WhatsApp',v.waOptIn?'Pidió la póliza por WhatsApp':'No'],['Vehículo',[ve.tipoNombre,ve.marca,ve.modelo,ve.anio].filter(Boolean).join(' · ')||'—'],['Origen datos',{padron:'Padrón',manual:'Ingreso manual',padron_corregido:'Padrón corregido por el cliente'}[ve.fuente]||'—'],['Precio',(v.descuento?(clp(v.base)+' − '+clp(v.descuento)+' ('+pctTxt(v.descuentoPct)+') = '+cut(v.total)):cut(v.total))+(v.origenPrecio?' · '+v.origenPrecio:'')],['Corredor',v.corredorNombre?(v.corredorNombre+' · '+(v.comision?reglaTxt(v.comision)+(v.comision.origen?' ('+v.comision.origen.toLowerCase()+')':''):pctTxt(v.comisionPct))+' = '+clp(comDeVenta(v))):'—'],['Póliza',v.poliza||'—'],['Llegó hasta','Paso '+(v.pasoMax||1)+' de 3']].map(([k,x])=>'<dt>'+esc(k)+'</dt><dd>'+esc(x)+'</dd>').join('');
   $('dvEstado').innerHTML=Object.entries(ESTADOS).map(([k,l])=>'<option value="'+k+'"'+(k===v.estado?' selected':'')+'>'+esc(l)+'</option>').join('');
-  $('dvNota').value='';
+  $('dvNota').value=''; asigOpts('dvAsig',v); $('dvSave').disabled=!PERM('gestionar');
   const items=[...(v.historial||[]).map(h=>({t:h.t,txt:h.ev,k:'ev'})),...(v.notas||[]).map(n=>({t:n.t,txt:'Nota: '+n.txt,k:'n'}))].sort((a,b)=>a.t-b.t);
   $('dvTl').innerHTML=items.map(i=>'<li>'+esc(i.txt)+'<small>'+esc(fdate(i.t))+'</small></li>').join('')||'<li>Sin movimientos</li>';
   if(!$('dVenta').open) $('dVenta').showModal();
@@ -1761,6 +1863,7 @@ $('dvSave').addEventListener('click',async ()=>{
   const est=$('dvEstado').value, nota=$('dvNota').value.trim(); const now=Date.now(); const patch={actualizadoEn:now};
   if(est!==v.estado){ patch.estado=est; if(est==='pagado' && !v.pagadoEn) patch.pagadoEn=now; patch.historial=[...(v.historial||[]),{t:now,ev:'Estado cambiado a «'+ESTADOS[est]+'» en el CRM'}]; }
   if(nota) patch.notas=[...(v.notas||[]),{t:now,txt:nota}];
+  if(PERM('asignar') && $('dvAsig').value!==(v.asignadoA||'')){ patch.asignadoA=$('dvAsig').value; patch.asignadoNombre=usrNom(patch.asignadoA); }
   if(Object.keys(patch).length===1){ toast('No hay cambios que guardar.'); return; }
   if(await safe(()=>dbUpdate('ventas',v.id,patch),'Guardado.')){ $('dvNota').value=''; setTimeout(()=>openVenta(v.id),400); }
 });
@@ -2066,6 +2169,84 @@ $('lDel').addEventListener('click',async ()=>{
 });
 
 
+/* ---------- Usuarios y perfiles ---------- */
+let ADM=null, EDIT_USR=null, EDIT_PERF=null;
+async function rUsuarios(){
+  if(document.querySelector('#dUsr[open],#dPerf[open]')) return;
+  try{ ADM=await api('/api/crm/usuarios'); }catch(e){ $('usrtb').innerHTML='<tr><td colspan="6" class="empty">'+esc(e.message||'No se pudo cargar.')+'</td></tr>'; return; }
+  const pf=id=>ADM.perfiles.find(p=>p.id===id)||{};
+  $('cntUsr').textContent=ADM.usuarios.length||'';
+  const us=ADM.usuarios.slice().sort((a,b)=>(b.activo-a.activo)||String(a.nombre).localeCompare(String(b.nombre)));
+  $('usrtb').innerHTML=us.map(u=>'<tr data-id="'+esc(u.id)+'" tabindex="0"><td><b>'+esc(u.nombre)+'</b>'+(u.id===S.ses.uid?'<span class="sub2">Tú</span>':u.demo?'<span class="sub2">Usuario de prueba</span>':'')+'</td><td>'+esc(u.email)+'</td><td>'+esc(pf(u.perfilId).nombre||'Sin perfil')+'</td><td>'+esc(u.corredorId?((corById(u.corredorId)||{}).nombre||u.corredorId):'—')+'</td><td>'+esc(u.ultimoAcceso?fdate(u.ultimoAcceso):'Nunca')+'</td><td><span class="badge '+(u.activo?'b-pagado':'b-perdido')+'">'+(u.activo?'Activo':'Inactivo')+'</span></td></tr>').join('') || '<tr><td colspan="6" class="empty">Aún no hay usuarios.</td></tr>';
+  $('usrtb').querySelectorAll('tr[data-id]').forEach(tr=>{ const go=()=>openUsr(ADM.usuarios.find(u=>u.id===tr.dataset.id)); tr.addEventListener('click',go); tr.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); });
+  $('perfCards').innerHTML=ADM.perfiles.slice().sort((a,b)=>(b.permisos||[]).length-(a.permisos||[]).length).map(p=>{ const n=ADM.usuarios.filter(u=>u.perfilId===p.id).length;
+    return '<article class="box pc"><div class="top"><h3 title="'+esc(p.nombre)+'">'+esc(p.nombre)+'</h3><span class="badge b-cotizado">'+n+' usuario'+(n===1?'':'s')+'</span></div><p class="meta">'+esc(ALC_TXT[p.alcance]||'')+'</p><p class="dmax">Descuento hasta <b>'+(p.descMax||0)+'%</b></p><ul class="perms">'+Object.keys(PERM_TXT).map(k=>'<li class="'+((p.permisos||[]).includes(k)?'si':'no')+'">'+esc(PERM_TXT[k])+'</li>').join('')+'</ul><div class="acts1"><button class="btn sm ghost" type="button" data-perf="'+esc(p.id)+'">Editar perfil</button></div></article>'; }).join('');
+  $('perfCards').querySelectorAll('[data-perf]').forEach(b=>b.addEventListener('click',()=>openPerf(ADM.perfiles.find(p=>p.id===b.dataset.perf))));
+}
+function syncUsr(){ const p=(ADM.perfiles.find(x=>x.id===$('uPerf').value))||{}; $('uCorWrap').hidden=p.alcance!=='corredor'; $('uPerfHint').textContent=(ALC_TXT[p.alcance]||'')+'. Descuento hasta '+(p.descMax||0)+'%. Puede: '+((p.permisos||[]).map(k=>PERM_TXT[k].toLowerCase()).join(', ')||'solo mirar')+'.'; }
+function openUsr(u){
+  if(!ADM) return; EDIT_USR=u||null; $('duT').textContent=u?'Editar usuario':'Nuevo usuario';
+  $('uNom').value=u?u.nombre:''; $('uMail').value=u?u.email:''; $('uAct').checked=u?u.activo:true; $('uPass').value='';
+  $('uPassLbl').textContent=u?'Nueva contraseña (opcional)':'Contraseña inicial';
+  $('uPassHint').textContent=u?'Déjala en blanco para no cambiarla. Si la cambias, se cierran sus sesiones abiertas.':'Mínimo 8 caracteres. Compártela por un canal seguro; la persona la puede cambiar al entrar.';
+  $('uPerf').innerHTML=ADM.perfiles.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.nombre)+'</option>').join('');
+  $('uPerf').value=u?u.perfilId:(ADM.perfiles.some(p=>p.id==='ejecutivo')?'ejecutivo':(ADM.perfiles[0]||{}).id);
+  $('uCor').innerHTML='<option value="">Elige la corredora</option>'+S.corredores.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.nombre)+(r.activo===false?' (inactiva)':'')+'</option>').join(''); $('uCor').value=u?u.corredorId:'';
+  $('uDel').hidden=!u||u.id===S.ses.uid; $('uDel').dataset.armed=''; $('uDel').textContent='Eliminar usuario';
+  msg('uMsg',''); syncUsr(); $('dUsr').showModal(); setTimeout(()=>$('uNom').focus(),30);
+}
+$('uPerf').addEventListener('change',syncUsr);
+$('newUsr').addEventListener('click',()=>openUsr(null));
+$('fUsr').addEventListener('submit',async e=>{
+  e.preventDefault(); msg('uMsg','');
+  const nombre=$('uNom').value.trim(), email=$('uMail').value.trim().toLowerCase();
+  if(!nombre){ msg('uMsg','Escribe el nombre.','err'); $('uNom').focus(); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg('uMsg','Escribe un correo válido.','err'); $('uMail').focus(); return; }
+  const pass=$('uPass').value; if((!EDIT_USR||pass) && pass.length<8){ msg('uMsg','La contraseña debe tener al menos 8 caracteres.','err'); $('uPass').focus(); return; }
+  let id=EDIT_USR?EDIT_USR.id:(slug(nombre)||uid('u')); if(!EDIT_USR && ADM.usuarios.some(u=>u.id===id)) id=id+'-'+Date.now().toString(36).slice(-4);
+  try{ await api('/api/crm/usuarios/'+encodeURIComponent(id),{method:'PUT',body:{nombre,email,perfilId:$('uPerf').value,corredorId:$('uCor').value,activo:$('uAct').checked,password:pass}});
+    toast(EDIT_USR?'Usuario actualizado.':'Usuario creado: ya puede entrar con su correo.'); $('dUsr').close(); await cargarCrm(); }
+  catch(err){ msg('uMsg',err.message||'No se pudo guardar.','err'); }
+});
+$('uDel').addEventListener('click',async ()=>{
+  const u=EDIT_USR; if(!u) return;
+  if(!$('uDel').dataset.armed){ $('uDel').dataset.armed='1'; $('uDel').textContent='Confirmar: eliminar a '+u.nombre; return; }
+  try{ await api('/api/crm/usuarios/'+encodeURIComponent(u.id),{method:'DELETE'}); toast('Usuario eliminado.'); $('dUsr').close(); await cargarCrm(); }catch(err){ msg('uMsg',err.message||'No se pudo eliminar.','err'); }
+});
+function openPerf(p){
+  if(!ADM) return; EDIT_PERF=p||null; $('dpfT').textContent=p?'Editar perfil':'Nuevo perfil';
+  $('pNom').value=p?p.nombre:''; $('pDesc').value=p?p.descMax:10;
+  const alc=p?p.alcance:'asignadas';
+  $('pAlc').innerHTML=Object.entries(ALC_TXT).map(([k,l])=>'<label class="check"><input type="radio" name="pAlc" value="'+k+'"'+(k===alc?' checked':'')+'><span>'+esc(l)+'<small>'+esc(ALC_DESC[k])+'</small></span></label>').join('');
+  $('pPerms').innerHTML=Object.keys(PERM_TXT).map(k=>'<label class="check"><input type="checkbox" value="'+k+'"'+(p&&(p.permisos||[]).includes(k)?' checked':'')+'><span>'+esc(PERM_TXT[k])+'<small>'+esc(PERM_DESC[k])+'</small></span></label>').join('');
+  const n=p?ADM.usuarios.filter(u=>u.perfilId===p.id).length:0;
+  $('pDel').hidden=!p; $('pDel').disabled=n>0; $('pDel').title=n?'Lo usan '+n+' usuario(s): cámbiales el perfil primero.':''; $('pDel').dataset.armed=''; $('pDel').textContent='Eliminar perfil';
+  msg('pMsg',''); $('dPerf').showModal();
+}
+$('newPerf').addEventListener('click',()=>openPerf(null));
+$('fPerf').addEventListener('submit',async e=>{
+  e.preventDefault(); msg('pMsg','');
+  const nombre=$('pNom').value.trim(), d=Number($('pDesc').value);
+  if(!nombre){ msg('pMsg','Ponle un nombre al perfil.','err'); $('pNom').focus(); return; }
+  if(!(d>=0&&d<=30)){ msg('pMsg','El descuento máximo debe estar entre 0% y 30%.','err'); $('pDesc').focus(); return; }
+  let id=EDIT_PERF?EDIT_PERF.id:(slug(nombre)||uid('p')); if(!EDIT_PERF && ADM.perfiles.some(p=>p.id===id)) id=id+'-'+Date.now().toString(36).slice(-4);
+  const body={nombre, descMax:d, alcance:(document.querySelector('input[name=pAlc]:checked')||{}).value, permisos:[...$('pPerms').querySelectorAll('input:checked')].map(i=>i.value)};
+  try{ await api('/api/crm/perfiles/'+encodeURIComponent(id),{method:'PUT',body}); toast(EDIT_PERF?'Perfil actualizado.':'Perfil creado.'); $('dPerf').close(); await cargarCrm(); }
+  catch(err){ msg('pMsg',err.message||'No se pudo guardar.','err'); }
+});
+$('pDel').addEventListener('click',async ()=>{
+  const p=EDIT_PERF; if(!p) return;
+  if(!$('pDel').dataset.armed){ $('pDel').dataset.armed='1'; $('pDel').textContent='Confirmar: eliminar «'+p.nombre+'»'; return; }
+  try{ await api('/api/crm/perfiles/'+encodeURIComponent(p.id),{method:'DELETE'}); toast('Perfil eliminado.'); $('dPerf').close(); await cargarCrm(); }catch(err){ msg('pMsg',err.message||'No se pudo eliminar.','err'); }
+});
+function openClave(){ $('clAct').value=''; $('clNue').value=''; msg('clMsg',''); $('dClave').showModal(); setTimeout(()=>$('clAct').focus(),30); }
+$('fClave').addEventListener('submit',async e=>{
+  e.preventDefault(); msg('clMsg','');
+  if($('clNue').value.length<8){ msg('clMsg','La nueva contraseña debe tener al menos 8 caracteres.','err'); $('clNue').focus(); return; }
+  try{ await api('/api/crm/clave',{method:'POST',body:{actual:$('clAct').value,nueva:$('clNue').value}}); toast('Listo: tu contraseña cambió.'); $('dClave').close(); }
+  catch(err){ msg('clMsg',err.message||'No se pudo cambiar.','err'); }
+});
+
 /* ====================== MENÚ Y VISTAS ====================== */
 const VISTAS = {inicio:'v-home', soap:'v-cot', auto:'v-auto', flotas:'v-flota', crm:'v-crm'};
 const TITULOS = {inicio:'Bolívar Seguros · SOAP, seguro de auto y miniflotas (demo)', soap:'SOAP en línea: precio al instante con tu patente | Bolívar Seguros', auto:'Seguro de auto · Bolívar Seguros (demo)', flotas:'Miniflotas · Bolívar Seguros (demo)', crm:'CRM · Bolívar Seguros (demo)'};
@@ -2227,7 +2408,7 @@ function aCalcular(){
   if(!disp.some(p=>p.id===A.plan)) A.plan=(disp.find(p=>p.id===BP.AUTO.planDefecto)||disp[0]).id;
   const v=A.veh, n=Number(A.perfil.siniestros), g=A.res && A.res.gestion;
   $('a3Sub').textContent=[TIPOS_AUTO[v.tipo],v.marca,v.modelo,v.anio].filter(Boolean).join(' · ')+'. Valor referencial '+clp(A.q.valor)+'.';
-  $('aDesc').hidden=!A.desc; if(A.desc) $('aDesc').innerHTML='<b>Tienes '+A.desc+'% de descuento especial</b>'+(g&&g.nombre?', aplicado por '+esc(g.nombre)+' ('+ROL_TXT(g.rol)+')':'')+'. Ya está incluido en los precios.';
+  $('aDesc').hidden=!A.desc; if(A.desc) $('aDesc').innerHTML='<b>Tienes '+A.desc+'% de descuento especial</b>'+(g&&g.nombre?', aplicado por '+esc(g.nombre)+' ('+esc(g.perfil||ROL_TXT(g.rol))+')':'')+'. Ya está incluido en los precios.';
   $('aHist').innerHTML='<span aria-hidden="true">'+(n?'⚠':'✓')+'</span><span><b>'+(n===0?'Sin siniestros':n===1?'1 siniestro':'2 o más siniestros')+' en los últimos 3 años</b> según tu historial'+(A.res && A.res.historialFuente==='simulado'?' (simulado)':'')+'. '+(n?'Esto sube el precio.':'Por eso no tienes recargo.')+'</span>';
   $('aDed').innerHTML=BP.AUTO.deducibles.map(d=>'<button type="button" aria-pressed="'+(d===A.ded)+'" data-d="'+d+'">'+(d?'UF '+d:'Sin deducible')+'</button>').join('');
   $('aDed').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ A.ded=Number(b.dataset.d); aCalcular(); aSync(); }));
@@ -2482,14 +2663,17 @@ function rLeads(){
     ? kp('Flotas cotizadas',fl.length)+kp('Vehículos cotizados',fl.reduce((a,v)=>a+(v.vehiculos||[]).length,0))+kp('Pidieron propuesta',sol.length,'hl')+kp('Prima al mes de esas flotas',clp(primaFl),'',uf(primaFl))
     : kp('Cotizaciones de auto',au.length)+kp('Pidieron que se la enviaran',envio.length)+kp('Quieren contratar',quiere.length,'hl')+kp('Prima al mes de los que quieren contratar',clp(primaAu),'',uf(primaAu));
   const le=$('le'); if(le.options.length<=1) le.insertAdjacentHTML('beforeend',Object.entries(EST_LEAD).map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join(''));
+  const la=$('la'), curA=la.value; la.innerHTML='<option value="">Todos los responsables</option><option value="yo">A mi cargo</option><option value="sin">Sin asignar</option>'+(S.usuarios||[]).map(u=>'<option value="'+esc(u.id)+'">'+esc(u.nombre)+'</option>').join(''); la.value=[...la.options].some(o=>o.value===curA)?curA:'';
+  const a=la.value, okA=v=>!a||(a==='sin'?!v.asignadoA:a==='yo'?v.asignadoA===(S.ses||{}).uid:v.asignadoA===a);
   const q=$('lq').value.trim().toLowerCase(), p=$('lp').value, e=le.value;
-  const rows=S.leads.filter(v=>(!p||v.producto===p)&&(!e||v.estado===e)&&(!q||[v.folio,v.patente,leadNombre(v),(v.contacto||{}).nombre,(v.empresa||{}).rut,(v.vehiculos||[]).map(x=>x.patente).join(' ')].join(' ').toLowerCase().includes(q)));
-  $('ltb').innerHTML = rows.length ? rows.map(v=>'<tr data-id="'+esc(v.id)+'" tabindex="0"><td class="num">'+esc(v.folio||'—')+(v.ejemplo?'<span class="ex">ejemplo</span>':'')+'</td><td>'+esc(fdate(v.creadoEn))+'</td><td>'+(v.producto==='flota'?'Miniflota':'Auto')+'</td><td>'+esc(leadNombre(v))+'</td><td>'+esc(leadDetalle(v))+'</td><td class="org">'+esc(leadOrigen(v))+'</td><td class="r num">'+cuh(v.total)+(leadDesc(v)?'<div class="org">−'+leadDesc(v)+'%</div>':'')+'</td><td><span class="badge '+(BADGE_LEAD[v.estado]||'b-cotizado')+'">'+esc(EST_LEAD[v.estado]||v.estado)+'</span></td></tr>').join('') : '<tr><td colspan="8" class="empty">'+(S.leads.length?'Nada coincide con el filtro.':'Aún no hay cotizaciones de auto ni de flotas.')+'</td></tr>';
+  const rows=S.leads.filter(v=>(!p||v.producto===p)&&(!e||v.estado===e)&&okA(v)&&(!q||[v.folio,v.patente,leadNombre(v),(v.contacto||{}).nombre,(v.empresa||{}).rut,(v.vehiculos||[]).map(x=>x.patente).join(' ')].join(' ').toLowerCase().includes(q)));
+  $('ltb').innerHTML = rows.length ? rows.map(v=>'<tr data-id="'+esc(v.id)+'" tabindex="0"><td class="num">'+esc(v.folio||'—')+(v.ejemplo?'<span class="ex">ejemplo</span>':'')+'</td><td>'+esc(fdate(v.creadoEn))+'</td><td>'+(v.producto==='flota'?'Miniflota':'Auto')+'</td><td>'+esc(leadNombre(v))+'</td><td>'+esc(leadDetalle(v))+'</td><td class="org">'+esc(leadOrigen(v))+'<br><b>'+esc(asigTxt(v))+'</b></td><td class="r num">'+cuh(v.total)+(leadDesc(v)?'<div class="org">−'+leadDesc(v)+'%</div>':'')+'</td><td><span class="badge '+(BADGE_LEAD[v.estado]||'b-cotizado')+'">'+esc(EST_LEAD[v.estado]||v.estado)+'</span></td></tr>').join('') : '<tr><td colspan="8" class="empty">'+(S.leads.length?'Nada coincide con el filtro.':'Aún no hay cotizaciones de auto ni de flotas.')+'</td></tr>';
   $('ltb').querySelectorAll('tr[data-id]').forEach(tr=>{ tr.addEventListener('click',()=>openLead(tr.dataset.id)); tr.addEventListener('keydown',ev=>{ if(ev.key==='Enter') openLead(tr.dataset.id); }); });
 }
-['lq','lp','le'].forEach(id=>$(id).addEventListener('input',rLeads));
+['lq','lp','le','la'].forEach(id=>$(id).addEventListener('input',rLeads));
 function openLead(id){
   const v=S.leads.find(x=>x.id===id); if(!v) return; CUR_LEAD=id;
+  asigOpts('gAsig',v); $('gAsigHint').textContent=PERM('asignar')?'Muévela a quien deba seguirla.':'Tu perfil no permite moverla a otra persona.'; $('dlLSave').disabled=!PERM('gestionar');
   const c=v.contacto||{}, reg=k=>(REGIONES.find(r=>r[0]===k)||[k,k])[1];
   $('dlLT').textContent=(v.folio||'')+' · '+(v.producto==='flota'?'Miniflota':'Seguro de auto');
   $('dlLSub').textContent=leadNombre(v)+' · '+fdate(v.creadoEn)+' · '+leadOrigen(v)+(v.ejemplo?' · dato de ejemplo':'');
@@ -2527,7 +2711,7 @@ function gLlenar(v){
   }
   $('gDed').innerHTML=BP.AUTO.deducibles.map(d=>'<option value="'+d+'"'+(d===Number(v.deducible)?' selected':'')+'>'+(d?'UF '+d:'Sin deducible')+'</option>').join('');
   $('gDesc').value=leadDesc(v); $('gDesc').max=descMax();
-  $('gDescHint').textContent='Como '+ROL_TXT((S.ses||{}).rol)+', hasta '+descMax()+'%.';
+  $('gDescHint').textContent='Con tu perfil, hasta '+descMax()+'%.';
   msg('gMsg',''); gPreview(); gEnlaces(v);
 }
 function gDatos(){ const fl=!$('gFlota').hidden; const d={plan:$('gPlan').value, deducible:Number($('gDed').value), descuentoPct:Math.round(Number($('gDesc').value)||0)}; if(fl) Object.assign(d,{rc:Number($('gRc').value), gps:$('gGps').checked, recinto:$('gRec').checked}); return d; }
@@ -2557,7 +2741,7 @@ function gEnlaces(v){
 async function gGuardar(extra){
   const v=S.leads.find(x=>x.id===CUR_LEAD); if(!v) return null;
   const d=gDatos(); if(d.descuentoPct<0||d.descuentoPct>descMax()){ msg('gMsg','Puedes aplicar hasta '+descMax()+'%. Para más, pide aprobación a tu jefatura.','err'); $('gDesc').focus(); return null; }
-  const body={...d, estado:$('dlLEstado').value, nota:$('dlLNota').value.trim(), ...(extra||{})};
+  const body={...d, estado:$('dlLEstado').value, nota:$('dlLNota').value.trim(), ...(PERM('asignar')?{asignadoA:$('gAsig').value}:{}), ...(extra||{})};
   try{
     const r=await api('/api/crm/cotizaciones/'+encodeURIComponent(v.id),{method:'PUT',body});
     const i=S.leads.findIndex(x=>x.id===v.id); S.leads[i]=r; $('dlLNota').value=''; rLeads(); openLead(r.id); return r;
